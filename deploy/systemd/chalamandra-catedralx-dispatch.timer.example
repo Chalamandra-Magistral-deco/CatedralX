@@ -1,9 +1,15 @@
 [Unit]
 Description=Scan authorized CatedralX cycles for dispatch
+Documentation=file://@CATEDRALX_ROOT@/docs/CONTRATO_ARQUITECTONICO.md
 
 [Timer]
-OnBootSec=2min
-OnUnitActiveSec=60sec
+OnBootSec=3min
+OnUnitActiveSec=60s
+# Jitter para evitar sincronización de múltiples nodos
+RandomizedDelaySec=5s
+# Precisión de 1s es suficiente; permite agrupar timers
+AccuracySec=1s
+# Recupera ejecuciones perdidas si el sistema estuvo apagado
 Persistent=true
 Unit=chalamandra-catedralx-dispatch.service
 

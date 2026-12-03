@@ -1,18 +1,59 @@
 # Template only: replace every @PLACEHOLDER@ before installing as a systemd unit.
 [Unit]
 Description=Dispatch authorized CatedralX economic cycles to Agents API
+Documentation=file://@CATEDRALX_ROOT@/docs/CONTRATO_ARQUITECTONICO.md
 After=network-online.target
 Wants=network-online.target
+# Fail fast si la config o el state dir no existen
+ConditionPathExists=@CONFIG_FILE@
+ConditionPathIsDirectory=@STATE_DIR@
 
 [Service]
 Type=oneshot
 User=@SERVICE_USER@
+Group=@SERVICE_GROUP@
 WorkingDirectory=@CATEDRALX_ROOT@
 EnvironmentFile=@CONFIG_FILE@
-Environment=CHALAMANDRA_API_URL=http://127.0.0.1:8766
-ExecStart=/usr/bin/python3 @CATEDRALX_ROOT@/elite/bin/dispatch_authorized_cycles.py
+# NO poner secretos en Environment= (visibles en `systemctl show`)
+# CHALAMANDRA_CATEDRALX_JWT_SECRET y CHALAMANDRA_API_URL van en @CONFIG_FILE@
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 @CATEDRALX_ROOT@/elite/bin/dispatch_authorized_cycles.py \
+    --ledger-path @STATE_DIR@/impact_cycle.jsonl \
+    --dispatch-log-path @STATE_DIR@/dispatches.jsonl
+TimeoutStartSec=45s
+TimeoutStopSec=15s
+Restart=no
+
+# --- Hardening (grado bancario) ---
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+UMask=0077
 ReadWritePaths=@STATE_DIR@
+
+# --- Logs ---
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=catedralx-dispatch
+
+[Install]
+WantedBy=multi-user.target
