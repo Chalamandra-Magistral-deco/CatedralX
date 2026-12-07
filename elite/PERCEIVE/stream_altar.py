@@ -129,6 +129,13 @@ def fetch_binance_spot_observation(
     with urlopen(request, timeout=timeout_value) as response:
         if getattr(response, "status", 200) != 200:
             raise RuntimeError(f"market provider returned HTTP {response.status}")
+        # Defense in depth: reject non-JSON responses before parsing.
+        content_type = (response.headers.get("Content-Type") or "").lower().strip()
+        if not content_type.startswith("application/json"):
+            raise ValueError(
+                f"market provider returned unexpected Content-Type: {content_type!r} "
+                f"(expected application/json)"
+            )
         raw = response.read(MAX_PROVIDER_RESPONSE_BYTES + 1)
         if len(raw) > MAX_PROVIDER_RESPONSE_BYTES:
             raise ValueError("market provider response exceeds 2 MB")
