@@ -63,8 +63,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Unix timestamp to compare exp/iat against (for replay of historical authorize)",
     )
     parser.add_argument(
-        "--no-consume-nonce", action="store_true",
-        help="Read-only verification: nonce must have been claimed in the original authorize",
+        "--consume-nonce", action="store_true",
+        help="Claim the nonce (authorization flow). Default is preflight.",
+    )
+    parser.add_argument(
+        "--verify-replay", action="store_true",
+        help="Historical replay: require nonce to have already been claimed.",
     )
     parser.add_argument(
         "--amount", type=float, default=0.0,
@@ -93,12 +97,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.verify_at is not None:
         context["verify_at"] = args.verify_at
 
+    if args.consume_nonce and args.verify_replay:
+        print(json.dumps({"verified": False, "error": "--consume-nonce and --verify-replay are mutually exclusive"}))
+        return 2
+    consume = True if args.consume_nonce else (False if args.verify_replay else None)
+
     try:
         result = APPROVER_IDENTITY_VERIFIER(
             identity_assertion=assertion,
             identity_context=context,
             amount=args.amount,
-            consume_nonce=not args.no_consume_nonce,
+            consume_nonce=consume,
         )
     except PermissionError as exc:
         print(json.dumps({"verified": False, "error": str(exc)}, ensure_ascii=False))
