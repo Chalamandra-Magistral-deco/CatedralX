@@ -129,7 +129,7 @@ def _nonce_reclamado_ed25519(nonce: str, subject: str, cycle_id: str) -> bool:
         raise PermissionError("Identidad: no se pudo comprobar nonce previamente reclamado") from exc
 
 
-def _ed25519_approver_verifier(identity_assertion, identity_context, amount: float, *, consume_nonce: bool = True):
+def _ed25519_approver_verifier(identity_assertion, identity_context, amount: float, *, consume_nonce: bool | None = True):
     if isinstance(identity_assertion, str):
         try:
             assertion = json.loads(identity_assertion)
@@ -200,11 +200,15 @@ def _ed25519_approver_verifier(identity_assertion, identity_context, amount: flo
     except Exception as e:
         raise PermissionError("Identidad: firma Ed25519 invalida") from e
     nonce_cycle = str(cycle_id or "")
-    if consume_nonce:
+    if consume_nonce is True:
+        # Default: claim the nonce (authorization flow)
         if not _reclamar_nonce_atomico(nonce, subject.strip(), nonce_cycle):
             raise PermissionError("Identidad: nonce reutilizado (replay)")
-    elif not _nonce_reclamado_ed25519(nonce, subject.strip(), nonce_cycle):
-        raise PermissionError("Identidad: nonce no fue reclamado en la autorización original")
+    elif consume_nonce is False:
+        # Historical replay verification: nonce must have been claimed before
+        if not _nonce_reclamado_ed25519(nonce, subject.strip(), nonce_cycle):
+            raise PermissionError("Identidad: nonce no fue reclamado en la autorización original")
+    # consume_nonce is None: preflight only (signature + TTL + subject), do NOT touch the ledger
     return {"verified": True, "subject": subject.strip(), "permissions": sorted(permissions)}
 
 APPROVER_IDENTITY_VERIFIER = _ed25519_approver_verifier
