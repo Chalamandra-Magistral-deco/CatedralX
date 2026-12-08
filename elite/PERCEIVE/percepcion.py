@@ -11,13 +11,24 @@ from .sensors import normalize_market_payload
 
 def construir_sensory_input(payload: dict[str, Any], free_energy_prev: float = 0.0) -> SensoryInput:
     data = normalize_market_payload(payload)
-    return SensoryInput(
+    
+    # --- QUÍMICA: Extraemos la biología calculada en sensors.py ---
+    bio = data.get("sensores_biologicos", {})
+    trpv1 = bio.get("trpv1_respuesta_hill", 0.0)
+    bdnf = bio.get("bdnf_plasticidad", 1.0)
+
+    sensory = SensoryInput(
         precio_historico=data["historial_precios"],
         precio_actual=data["precio"],
         gap=data["gap"],
         inercia=data["inercia"],
         free_energy_prev=free_energy_prev,
     )
+    # Inyectamos los datos biológicos dinámicamente
+    sensory.trpv1_dolor = trpv1
+    sensory.bdnf_plasticidad = bdnf
+    
+    return sensory
 
 
 def validar_campos_gobernanza(snapshot: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
