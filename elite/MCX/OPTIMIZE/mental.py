@@ -1,4 +1,9 @@
-"""Operational fatigue proxy based on cycle count and risk pressure."""
+"""Fatiga Mental y Agotamiento Sináptico.
+
+Calcula el agotamiento del sistema basándose en el número de ciclos operados
+y los niveles de cortisol (estrés). Si la fatiga es alta, la energía
+disponible cae, forzando al organismo a descansar o reducir su actividad.
+"""
 def estado_mental(ciclos: int, cortisol: float) -> dict:
     if ciclos < 0:
         raise ValueError("ciclos must be non-negative")

@@ -1,4 +1,10 @@
-"""DSX enforcement gates. Consume SCX diagnostics; do not recalculate them."""
+"""GABA y el Veto Inhibitorio (Sistema Inmune).
+
+Actúa como el neurotransmisor inhibitorio principal. Si la corteza cerebral
+detecta disonancia cognitiva, falta de evidencia o pánico, este módulo
+bloquea la ejecución de la orden (Fail-Closed) y emite un token HMAC
+de corta duración si todo está en orden.
+"""
 from __future__ import annotations
 
 import hashlib

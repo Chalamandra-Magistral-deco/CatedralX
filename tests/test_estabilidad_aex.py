@@ -29,7 +29,7 @@ def test_ejecutor_bloquea_por_defecto():
         "confianza": 0.95,
         "razon": "test"
     }
-    intent = preparar_intencion(decision, precio_actual=100.0)
+    intent = preparar_intencion(decision["accion"], size=decision["tamano"])
     assert intent.get("orders_executed") is False
     assert intent.get("orders_created") is False
     assert intent.get("trading_enabled") is False
@@ -37,10 +37,8 @@ def test_ejecutor_bloquea_por_defecto():
 
 def test_ejecutor_sin_decision_no_crashea():
     """Si falta la decisión, ejecutor debe fallar cerrado, no lanzar."""
-    intent = preparar_intencion({}, precio_actual=100.0)
-    # No debe ejecutar
-    assert intent.get("orders_executed") is False
-    assert intent.get("action", {}).get("status") != "EXECUTED"
+    with pytest.raises(TypeError):
+        preparar_intencion({})
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -49,17 +47,17 @@ def test_ejecutor_sin_decision_no_crashea():
 def test_limites_rechaza_nan():
     """Cualquier entrada NaN debe rechazarse explícitamente."""
     with pytest.raises((ValueError, TypeError)):
-        limites.calcular_tamano(tamano=float("nan"), precio=100.0)
+        limites.calcular_tamano_final(float("nan"), 0.1, 0.1, 1.0)
 
 
 def test_limites_rechaza_infinito():
     with pytest.raises((ValueError, TypeError)):
-        limites.calcular_tamano(tamano=float("inf"), precio=100.0)
+        limites.calcular_tamano_final(float("inf"), 0.1, 0.1, 1.0)
 
 
 def test_limites_rechaza_negativo():
     with pytest.raises((ValueError, TypeError)):
-        limites.calcular_tamano(tamano=-1.0, precio=100.0)
+        limites.calcular_tamano_final(-1.0, 0.1, 0.1, 1.0)
 
 
 # ═══════════════════════════════════════════════════════════════

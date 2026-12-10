@@ -1,4 +1,10 @@
-"""Append-only results ledger; this module never places orders."""
+"""Insulina, Glucagón y el Libro de Resultados (Ledger).
+
+Gestiona el libro contable de las ganancias y pérdidas. Registra la energía
+ingresada (beneficio), calcula métricas de rendimiento (Sharpe, Drawdown)
+y autoriza el gasto metabólico adaptativo (consumo de créditos) solo después
+de que FEX valide un resultado real observado.
+"""
 from __future__ import annotations
 
 import json

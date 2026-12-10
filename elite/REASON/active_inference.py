@@ -164,3 +164,16 @@ class ActiveInferenceEngine:
 
 
 engine = ActiveInferenceEngine()
+
+
+def calcular_sorpresa_dopaminergica(engine: ActiveInferenceEngine, retornos: list[float], precio_actual: float, precio_previo: float) -> dict:
+    """
+    Traduce la inferencia activa a la señal de Dopamina / Error de Predicción.
+    Utilizado por la Tríada Temporal (Futuro).
+    """
+    diag = engine.inferir_detallado(retornos, precio_actual, precio_previo)
+    return {
+        "dopamina_sorpresa": diag.surprise,
+        "dopamina_energia_libre": diag.variational_free_energy,
+        "motor_actualizado": True
+    }

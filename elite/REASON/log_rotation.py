@@ -1,6 +1,8 @@
 """Housekeeping: rotación de logs append-only. Elimina residuos del sistema."""
 from __future__ import annotations
 
+import time
+
 import gzip
 import os
 import shutil
@@ -22,14 +24,14 @@ def rotate_jsonl(
         return {"rotated": False, "reason": "not_found", "path": str(target)}
 
     size = target.stat().st_size
-    age_days = (os.time() - target.stat().st_mtime) / 86400
+    age_days = (time.time() - target.stat().st_mtime) / 86400
 
     if size < max_size_bytes and age_days < max_age_days:
         return {"rotated": False, "reason": "under_threshold",
                 "size": size, "age_days": age_days}
 
     # Archivar: renombrar con timestamp y comprimir
-    timestamp = int(os.time())
+    timestamp = int(time.time())
     archived = target.with_name(f"{target.stem}.{timestamp}.jsonl")
     shutil.move(str(target), str(archived))
 
@@ -56,7 +58,7 @@ def prune_archives(
     if not target.is_dir():
         return {"deleted": [], "reason": "not_a_directory"}
 
-    now = os.time()
+    now = time.time()
     deleted = []
     for archive in target.glob("*.jsonl.gz"):
         age_days = (now - archive.stat().st_mtime) / 86400
@@ -65,3 +67,21 @@ def prune_archives(
             deleted.append(str(archive))
 
     return {"deleted": deleted, "count": len(deleted)}
+
+
+# ---------------------------------------------------------------------
+# MELATONINA: Consolidación nocturna y limpieza de residuos
+# ---------------------------------------------------------------------
+def secrecion_melatonina(log_path: Path | str, cache_dir: Path | str) -> dict:
+    """
+    Ejecuta la limpieza de residuos del organismo.
+    Basado en el blueprint de Homeostasis (Melatonina).
+    """
+    rotacion = rotate_jsonl(log_path, max_size_bytes=10 * 1024 * 1024, max_age_days=15)
+    limpieza = prune_archives(cache_dir, max_age_days=30)
+    
+    return {
+        "estado": "SUEÑO_REPARADOR",
+        "log_rotado": rotacion,
+        "basura_eliminada": limpieza["count"]
+    }

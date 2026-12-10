@@ -1,4 +1,9 @@
-"""Append-only ResultStore for DecisionResult and economic-opportunity results."""
+"""Relicario de la Catedral (ResultStore / Blockchain Local).
+
+Almacén inmutable (append-only) que guarda los `DecisionResult` y los resultados
+de oportunidades económicas. Cada registro se encadena con el hash del anterior,
+creando una cadena de bloques local que impide la manipulación del pasado.
+"""
 from __future__ import annotations
 
 import fcntl

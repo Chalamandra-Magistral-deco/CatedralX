@@ -3,6 +3,14 @@
 
 This command is deliberately opt-in. The canonical motor never dispatches tasks
 implicitly, avoiding recursion when Agents invokes CatedralX as a tool.
+
+Analogía biológica (descriptiva, no normativa):
+Nervio Eferente (Despacho a Agents).
+
+Transmite el paquete (DecisionResult o tarea) desde el Hemisferio Izquierdo
+hacia el Hemisferio Derecho. Usa autenticación JWT de corta duración,
+trazabilidad W3C y claves de idempotencia para evitar duplicados.
+Es la neurona motora que cruza el puente criptográfico hacia los músculos.
 """
 from __future__ import annotations
 

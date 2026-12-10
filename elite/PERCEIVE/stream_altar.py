@@ -18,8 +18,11 @@ from urllib.request import Request
 
 from .data_feeder import write_observation
 from .http_transport import open_no_redirect_request as urlopen
+from .radar_watcher import detectar_movimiento
 
-BINANCE_KLINES_URL = "https://data-api.binance.vision/api/v3/klines"
+# La Gárgola permite cambiar de proveedor sin tocar el código
+MARKET_API_URL = os.environ.get("CATEDRALX_MARKET_API_URL", "https://data-api.binance.vision/api/v3/klines")
+MARKET_PROVIDER = os.environ.get("CATEDRALX_MARKET_PROVIDER", "binance_spot_public")
 DEFAULT_SYMBOL = "BTCUSDT"
 DEFAULT_LIMIT = 60
 MIN_CLOSED_CANDLES = 30
@@ -92,11 +95,17 @@ def build_observation_from_klines(
     prices = [item[2] for item in closed]
     previous_close, latest_open, latest_close = prices[-2], closed[-1][1], prices[-1]
     observed_at = datetime.fromtimestamp(last_close_time / 1000, tz=UTC).isoformat()
+    
+    # --- CENTINELA SENSORIAL (Radar Watcher) ---
+    # Evaluación determinista antes de empaquetar el SensoryInput
+    alerta_radar = detectar_movimiento(prices, threshold=0.015) # 1.5% de fluctuación violenta
+    
     return {
         "historial_precios": prices, "precio": latest_close,
         "gap": latest_open / previous_close - 1.0,
         "inercia": latest_close / previous_close - 1.0,
-        "source": f"binance_spot_public:{symbol}:1m",
+        "radar_alerta": alerta_radar, # Inyectamos el veredicto del centinela
+        "source": f"{MARKET_PROVIDER}:{symbol}:1m",
         "observed_at": observed_at,
     }
 
@@ -122,7 +131,7 @@ def fetch_binance_spot_observation(
 
     query = urlencode({"symbol": chosen_symbol, "interval": "1m", "limit": limit})
     request = Request(
-        f"{BINANCE_KLINES_URL}?{query}",
+        f"{MARKET_API_URL}?{query}",
         headers={"Accept": "application/json", "User-Agent": "CatedralX-RSX/1.0"},
         method="GET",
     )

@@ -19,7 +19,7 @@ from REASON.affective import estado_afectivo, _AFFECTIVE_DEFAULTS
 from REASON.neurotransmisores import flujo_neto
 
 
-_HORMONAS_PATH = Path(__file__).parent.parent / "hormonas.json"
+_HORMONAS_PATH = Path(__file__).parent.parent.parent / "data" / "hormonas.json"
 
 
 def cargar_hormonas() -> dict[str, Any]:
@@ -74,10 +74,14 @@ def evaluar_flujo(hormonas: dict[str, float] | None = None) -> dict[str, Any]:
 
     # 3. Guards de umbral
     umbrales = config["umbrales"]
+    # Añadimos el guard de Adrenalina (Circuit Breaker - Imagen Telemetría)
+    adrenalina_actual = h.get("adrenalina_A", 0.4)
+    
     guards = {
         "gaba_ok": h.get("gaba_G", 0.4) <= umbrales["gaba_maximo_para_ejecutar"],
         "cortisol_ok": h.get("cortisol_C", 0.3) <= umbrales["cortisol_maximo_para_ejecutar"],
         "glutamato_ok": h.get("glutamato_E", 0.5) >= umbrales["glutamato_minimo_para_ejecutar"],
+        "adrenalina_ok": adrenalina_actual < 0.8, # Si supera 0.8, el circuito se rompe
     }
 
     # 4. Decisión final
@@ -98,6 +102,7 @@ def evaluar_flujo(hormonas: dict[str, float] | None = None) -> dict[str, Any]:
                 [] if flujo["ejecucion_permitida"] else ["flujo_insuficiente"]
             )
         ),
+        "circuit_breaker_alerta": adrenalina_actual >= 0.8,
     }
 
 

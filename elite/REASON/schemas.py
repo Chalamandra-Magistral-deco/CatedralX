@@ -1,4 +1,9 @@
-"""Data contracts exchanged by the reasoning orchestrator."""
+"""Contratos de Datos (Mensajería del Flujo Vital).
+
+Define las estructuras (SensoryInput, CathedralState) que viajan entre
+los órganos del organismo. Es la sangre que transporta la información
+desde PERCEIVE hasta REASON.
+"""
 
 from dataclasses import dataclass, field
 from typing import Any

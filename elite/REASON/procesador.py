@@ -256,8 +256,14 @@ class ProcesadorEndocrino:
         perception = inputs_entorno.get("percepcion_espacial", {})
         self.contexto = inputs_entorno.get("contexto", self.contexto)
         self.economic_feedback = inputs_entorno.get("economic_feedback", {})
+        # PRIORIDAD CUÁNTICA: Si la inferencia activa calculó la sorpresa, usamos esa.
+        # Si no, caemos en el fallback heurístico del free_energy clásico.
+        sorpresa_entrante = perception.get(
+            "active_inference_surprise", 
+            perception.get("free_energy", 0.0)
+        )
         self.actualizar({
-            "sorpresa": perception.get("free_energy", 0.0),
+            "sorpresa": sorpresa_entrante,
             "gap": perception.get("gap_detectado", 0.0),
             "inercia": perception.get("inercia", 0.0),
         })

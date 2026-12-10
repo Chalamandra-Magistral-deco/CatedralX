@@ -1,4 +1,10 @@
-"""System resource monitor for RAM and CPU availability."""
+"""Fusible Biológico y Homeostasis de Infraestructura.
+
+Monitorea el consumo de RAM y CPU. Si el sistema se está asfixiando,
+activa el Algoritmo de Reequilibrio Inverso: migra la carga a otros nodos,
+aplica throttling local o apaga los nodos ineficientes para evitar un
+colapso en cascada.
+"""
 
 import psutil
 

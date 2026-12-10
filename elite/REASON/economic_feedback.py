@@ -1,4 +1,9 @@
-"""Evidence-based business surplus allocation for CatedralX."""
+"""Motor de Creación y Retención de Valor (Metabolismo Económico).
+
+Distribuye el excedente económico: reinversión (Anolito), reservas (Catolito),
+commons y surplus compartido. Cierra el ciclo del Circuito Cerrado,
+convirtiendo el beneficio en recursos biológicos para el siguiente ciclo.
+"""
 from __future__ import annotations
 
 import math

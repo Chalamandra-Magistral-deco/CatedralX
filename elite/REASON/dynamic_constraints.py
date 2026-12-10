@@ -1,8 +1,9 @@
 """Fail-closed hard constraints for the CatedralX dynamic loop.
+(BLUEPRINT: Límites Homeostáticos / Inhibición GABAérgica)
 
-This module evaluates governance constraints only. It does not allocate money,
-create orders, or infer missing calibration values. Optional diagnostic metrics
-are reported as observations and do not silently become growth gates.
+Este módulo actúa como el "Sistema Inmune / GABA" a nivel macro-económico.
+Evalúa las restricciones de presupuesto y crecimiento del organismo.
+Si falta evidencia o una métrica está corrupta, bloquea el crecimiento.
 """
 from __future__ import annotations
 

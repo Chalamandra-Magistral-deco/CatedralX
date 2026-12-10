@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "schema": "chalamandra.hormonas/v1",
+  "descripcion": "Configuración canónica del tablero neuroquímico de CatedralX",
+  "hormonas": {
+    "dopamina_D": {
+      "default": 0.5,
+      "rango": [0, 1],
+      "rol": "motivacion_recompensa",
+      "modulo": "REASON/affective.py",
+      "nivel_evidencia": "A"
+    },
+    "cortisol_C": {
+      "default": 0.3,
+      "rango": [0, 1],
+      "rol": "estres_inhibe_plasticidad",
+      "modulo": "REASON/affective.py,REASON/procesador.py",
+      "nivel_evidencia": "A"
+    },
+    "serotonina_S": {
+      "default": 0.5,
+      "rango": [0, 1],
+      "rol": "estabilidad_sesgo",
+      "modulo": "REASON/affective.py",
+      "nivel_evidencia": "A"
+    },
+    "adrenalina_A": {
+      "default": 0.4,
+      "rango": [0, 1],
+      "rol": "alerta_circuit_breaker",
+      "modulo": "REASON/affective.py,DSX/DEFENSE/defense.py",
+      "nivel_evidencia": "A"
+    },
+    "melatonina_M": {
+      "default": 0.2,
+      "rango": [0, 1],
+      "rol": "recuperacion_consolidacion",
+      "modulo": "REASON/affective.py",
+      "nivel_evidencia": "A"
+    },
+    "gaba_G": {
+      "default": 0.4,
+      "rango": [0, 1],
+      "rol": "inhibicion_veto",
+      "modulo": "REASON/neurotransmisores.py",
+      "nivel_evidencia": "B",
+      "nota": "Implementado esta ronda. En el blueprint era narrativa pura."
+    },
+    "glutamato_E": {
+      "default": 0.5,
+      "rango": [0, 1],
+      "rol": "excitacion_drive",
+      "modulo": "REASON/neurotransmisores.py",
+      "nivel_evidencia": "B",
+      "nota": "Implementado esta ronda. En el blueprint era narrativa pura."
+    },
+    "noradrenalina_N": {
+      "default": 0.3,
+      "rango": [0, 1],
+      "rol": "atencion_focus",
+      "modulo": "REASON/neurotransmisores.py",
+      "nivel_evidencia": "B",
+      "nota": "Implementado esta ronda. En el blueprint era narrativa pura."
+    }
+  },
+  "umbrales": {
+    "flujo_minimo_ejecucion": 0.0,
+    "gaba_maximo_para_ejecutar": 0.7,
+    "cortisol_maximo_para_ejecutar": 0.7,
+    "glutamato_minimo_para_ejecutar": 0.3
+  }
+}

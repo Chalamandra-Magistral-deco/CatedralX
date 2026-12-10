@@ -1,4 +1,10 @@
-"""Deterministic central rule: hard vetoes + integer basis-point weighting."""
+"""Regla Central: Evaluación Multicriterio y Veto (Sistema Inmune).
+
+Aplica la ponderación de dimensiones (viabilidad, resiliencia, valor humano,
+distribución, evidencia). Si la evidencia es insuficiente (<8500 BP) o el
+score es bajo (<7000 BP), el sistema se bloquea (Fail-Closed). Es el
+equivalente al GABA (Inhibición) en la capa de gobernanza.
+"""
 from __future__ import annotations
 
 import hashlib

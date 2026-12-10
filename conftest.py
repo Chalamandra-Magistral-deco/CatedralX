@@ -25,3 +25,9 @@ def _test_hormonal_signing_key(monkeypatch):
     )
     monkeypatch.delenv("CATEDRALX_HORMONAS_KEYRING", raising=False)
     monkeypatch.delenv("CATEDRALX_HORMONAS_ACTIVE_KEY_ID", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_state(tmp_path, monkeypatch):
+    monkeypatch.setenv("CATEDRALX_STATE_PATH", str(tmp_path / "state" / "hormonas.json"))
+    monkeypatch.setenv("CATEDRALX_RESULT_STORE_PATH", str(tmp_path / "state" / "results.jsonl"))

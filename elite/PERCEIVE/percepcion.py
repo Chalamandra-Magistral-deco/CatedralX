@@ -1,4 +1,9 @@
-"""Translate validated RSX payloads into the SCX sensory contract."""
+"""Pórtico y Vitales (Los Pulmones / Transducción Sensorial).
+
+Traduce los datos validados (oxígeno) al contrato sensorial (SensoryInput).
+Inyecta la biología de los receptores (TRPV1, BDNF) antes de que la sangre
+llegue al Cerebro (REASON).
+"""
 from __future__ import annotations
 
 from copy import deepcopy

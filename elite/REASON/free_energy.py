@@ -1,7 +1,8 @@
-"""Predictive-discrepancy score used by the reasoning cycle.
+"""Predictive-discrepancy score (Dopamina).
 
-This bounded heuristic is not physical energy or a full variational free-energy
-objective. It compares a bounded trend prediction with observed market inputs.
+Este módulo representa la DOPAMINA en la Tríada Temporal (Futuro).
+Calcula el Error de Predicción (Sorpresa) y el TD Error para modular
+la motivación y la actualización de pesos del motor.
 """
 import math
 
@@ -74,3 +75,19 @@ def td_error(recompensa_t1: float, valor_s_t: float, valor_s_t1: float, gamma: f
     
     delta = recompensa_t1 + (gamma * valor_s_t1) - valor_s_t
     return float(delta)
+
+
+# ---------------------------------------------------------------------
+# DOPAMINA (Futuro / Recompensa)
+# ---------------------------------------------------------------------
+def impulso_dopaminergico(td_delta: float, sorpresa: float) -> dict:
+    """
+    Traduce el error de predicción a una señal de motivación.
+    Si el TD Error es positivo, hay recompensa y se libera dopamina.
+    """
+    motivacion = max(0.0, min(1.0, (td_delta + 1.0) / 2.0))
+    return {
+        "dopamina_liberada": motivacion,
+        "sorpresa_operacional": sorpresa,
+        "estado_motivacional": "MOTIVADO" if motivacion > 0.5 else "DESMOTIVADO"
+    }

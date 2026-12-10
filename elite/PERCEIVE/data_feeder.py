@@ -1,4 +1,9 @@
-"""Atomic snapshot writer. Callers must supply observed data."""
+"""Flujo Vital (Circulación / Bombeo de Oxígeno).
+
+Escribe el snapshot (oxígeno) de forma atómica y lo firma criptográficamente.
+Es el encargado de transportar la sangre (datos) desde el entorno hasta el
+Altar Central (REASON) sin corrupción.
+"""
 from __future__ import annotations
 
 import json

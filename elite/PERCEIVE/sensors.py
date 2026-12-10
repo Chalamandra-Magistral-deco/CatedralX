@@ -1,5 +1,9 @@
-"""Validate observed market observations; never invent missing prices.
-Implementa la Ecuación de Hill para la transducción sensorial (TRPV1).
+"""Transducción Sensorial (TRPV1 y BDNF).
+
+Valida los datos del mercado y calcula el dolor operacional (TRPV1)
+usando la Ecuación de Hill. Si el estrés es crónico, la plasticidad
+(BDNF) decae, bloqueando la asimilación de nuevas estrategias.
+Nunca inventa precios faltantes.
 """
 from __future__ import annotations
 import math

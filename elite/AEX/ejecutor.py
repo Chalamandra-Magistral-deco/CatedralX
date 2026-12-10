@@ -1,4 +1,11 @@
-"""Safe action gate: emits review-only intent and never sends orders."""
+"""Neurona Motora Final (Músculo de Revisión).
+
+El último filtro antes de la acción. Prepara la intención de la operación
+y aplica el bloqueo físico (Fail-Closed) si hay pánico o riesgo. Este módulo
+es un "botón de apagado" biológico: la función execute_order está
+deliberadamente vacía (DENIED) porque el Hemisferio Izquierdo NUNCA
+ejecuta órdenes reales; solo prepara el paquete para el Puente Contractual.
+"""
 
 from __future__ import annotations
 

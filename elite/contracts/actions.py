@@ -1,7 +1,12 @@
-"""Canonical signal vocabulary shared by reasoning, risk, action and feedback.
+"""Área de Broca (Normalización de Señales Motoras).
 
-This module only normalizes labels. It never authorizes, creates, or executes
-orders. Unknown labels must be rejected instead of guessed.
+Traduce los impulsos nerviosos (texto en español, inglés o legado) al lenguaje
+motor canónico: buy, sell o hold. Si la señal es ambigua o desconocida,
+la rechaza (Fail-Closed) para evitar que el músculo se mueva en una dirección
+no deseada.
+
+--- ADVERTENCIA TÉCNICA ---
+Solo normaliza etiquetas. Nunca autoriza, crea ni ejecuta órdenes.
 """
 
 from __future__ import annotations

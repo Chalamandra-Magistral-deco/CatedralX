@@ -1,5 +1,6 @@
-"""Estimador del exponente de Hurst mediante análisis R/S multiescala.
+"""Conciencia Fractal: Estimador del exponente de Hurst.
 Fórmula: E[R(n)/S(n)] ~ C * n^H
+Determina si el mercado está en Caos (H~0.5), Tendencia (H>0.5) o Reversión (H<0.5).
 """
 from typing import Union
 import numpy as np

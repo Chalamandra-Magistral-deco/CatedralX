@@ -1,5 +1,8 @@
-"""Homeostasis, regulación y primitivas de decisión para la capa MCX.
-Implementa las fórmulas de Nernst (VRFB) y Goldman-Hodgkin-Katz (Membrana).
+"""Homeostasis Metabólica (Batería Redox VRFB).
+
+Implementa las fórmulas de Nernst (Anolito/Catolito) y Goldman-Hodgkin-Katz
+(Potencial de Membrana). Regula el equilibrio biofísico del organismo,
+calculando la energía disponible y los umbrales de seguridad.
 """
 from __future__ import annotations
 import math

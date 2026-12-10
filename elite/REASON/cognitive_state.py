@@ -2,11 +2,11 @@
 # Originalmente marcado provisional en AUDITORIA_CONSOLIDACION_PERGAMINO.md.
 # Aprobado explícitamente por el Auditor (autor del Pergamino) el 2026-10-25.
 
-"""Evidence-aware cognitive state helpers for the CatedralX reasoning vector (SCX).
+"""Tríada Temporal (Mente Tiempo): Pasado, Presente y Futuro.
 
-Pure functions only: no network, persistence, model training, or financial execution.
-Unknown evidence stays unknown; heuristic strength is never relabeled as probability.
-Incluye la Tríada Temporal (Pasado, Presente, Futuro).
+Pasado: Glutamato + Cortisol (Memoria y Plasticidad).
+Presente: Noradrenalina + Serotonina (Atención y Control).
+Futuro: Dopamina + Error de Predicción (Motivación e Inferencia Bayesiana).
 """
 from __future__ import annotations
 

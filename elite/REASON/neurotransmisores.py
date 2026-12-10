@@ -1,14 +1,11 @@
 """
-Neurotransmisores del sistema excitatorio-inhibitorio.
+Neurotransmisores (Sinapsis Excitatoria-Inhibitoria).
 
-Implementa los 3 neurotransmisores que cierran el ciclo del blueprint:
-- Glutamato: drive excitatorio (abre canales catiónicos)
-- GABA: veto inhibitorio (abre canales de Cl-)
-- Noradrenalina: modulador de atención (focus por evento)
-
-Honestidad (nivel B): la topología funcional es real (excitación vs
-inhibición), pero los coeficientes NO están calibrados con datos
-biológicos. No se debe presentar como "simulación neuroquímica literal".
+Implementa los 3 neurotransmisores del Corazón Biomimético:
+- Glutamato: Acelerador excitatorio (drive base).
+- GABA: Freno inhibitorio (veto).
+- Noradrenalina: Modulador de alerta y atención.
+Calcula el flujo neto que determina si el sistema está EXCITADO o INHIBIDO.
 """
 from __future__ import annotations
 

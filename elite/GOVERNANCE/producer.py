@@ -12,8 +12,8 @@ ESTADO_DATOS = {
     "precio_base": BLOCKED,
     "costo_infra": BLOCKED,
     "horas_ahorradas": BLOCKED,
-    "tipo": "PRD",
-    "tiene_backup": True,
+    "tipo": BLOCKED,
+    "tiene_backup": BLOCKED,
     "casos_exito": 0,
     "fuente_datos": "PENDIENTE — Simulador Económico",
     "ultima_revision": "2026-12-06"
@@ -35,8 +35,17 @@ def calcular_dimensiones_centrales(datos):
     else:
         salida["human_value_bp"] = BLOCKED
 
-    salida["distribution_bp"] = 10000 if datos.get("tipo") == "PRD" else 5000
-    salida["resilience_bp"] = 10000 if datos.get("tiene_backup") else 0
+    tipo = datos.get("tipo")
+    if isinstance(tipo, str) and tipo != BLOCKED:
+        salida["distribution_bp"] = 10000 if tipo == "PRD" else 5000
+    else:
+        salida["distribution_bp"] = BLOCKED
+
+    backup = datos.get("tiene_backup")
+    if isinstance(backup, bool):
+        salida["resilience_bp"] = 10000 if backup else 0
+    else:
+        salida["resilience_bp"] = BLOCKED
 
     casos = datos.get("casos_exito", 0)
     if isinstance(casos, (int, float)) and casos > 0:

@@ -1,8 +1,8 @@
-"""Synthetic Chalamandra Core integration across existing vectors.
+"""Ciclo Maestro (Latido Autopoiético Sintético).
 
-Uses SCX diagnostics, a non-authoritative DSX cognitive gate, MSX provenance
-and optional read-only FEX feedback evaluation. This is not the production
-market-data loop, independent acceptance verifier, or executor.
+Integra SCX (coherencia), DSX (guards de seguridad), MSX (provenance) y
+FEX (feedback). Es el ciclo de prueba del organismo. Valida el flujo completo
+(Sístole/Diástole) sin ejecutar órdenes reales.
 """
 from __future__ import annotations
 

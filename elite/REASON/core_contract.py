@@ -1,8 +1,9 @@
-"""Chalamandra Core v1: deterministic, synthetic, non-executing master cycle.
+"""Contrato de Oportunidad (Homeostasis Económica / Circuito Cerrado).
 
-This module is additive and deliberately does not call exchanges, brokers, order
-writers, network services, or persistent state paths. DSX is represented by an
-explicit independent gate result; a missing/invalid gate fails closed.
+Evalúa oportunidades de negocio declaradas. Calcula escenarios (conservador,
+base, optimista) y genera un 'evaluation_hash' criptográfico. No ejecuta
+acciones, no mueve dinero, no toca exchanges. Es el puente entre la
+intención y la validación independiente.
 """
 from __future__ import annotations
 

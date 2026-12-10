@@ -1,4 +1,9 @@
-"""Deterministic synthetic affective profile; not a biological measurement or decision policy."""
+"""Telemetría de Estado (Eje HPA y Regulación Neuroquímica).
+
+Calcula el perfil afectivo a partir de las concentraciones hormonales.
+Define estados como ALERTA_MÁXIMA, TENSIÓN, CONFIANZA o ESTABILIDAD.
+Este perfil es observacional y no autoriza decisiones por sí mismo.
+"""
 from __future__ import annotations
 
 import math
