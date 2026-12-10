@@ -31,3 +31,7 @@ def _test_hormonal_signing_key(monkeypatch):
 def _isolated_state(tmp_path, monkeypatch):
     monkeypatch.setenv("CATEDRALX_STATE_PATH", str(tmp_path / "state" / "hormonas.json"))
     monkeypatch.setenv("CATEDRALX_RESULT_STORE_PATH", str(tmp_path / "state" / "results.jsonl"))
+    monkeypatch.setenv(
+        "CATEDRALX_ENERGY_LEDGER_PATH",
+        str(tmp_path / "state" / "energy-ledger.jsonl"),
+    )
