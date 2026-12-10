@@ -88,3 +88,5 @@ volumes/
 # contratos JSON/YAML, configuración del proyecto,
 # Dockerfile, README.md, LICENSE ni políticas .snyk.
 # ==================================================
+data/hormonas.json
+elite/hormonas.json
