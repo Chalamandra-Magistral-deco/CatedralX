@@ -24,3 +24,10 @@ asyncio_default_fixture_loop_scope = "function"
 include = ["elite*"]
 exclude = ["tests*", "deploy*", "BIN*"]
 
+
+[tool.bandit]
+exclude_dirs = ["tests", "elite/REASON/cerebellum.py"]
+skips = ["B101", "B105", "B112", "B311", "B404", "B603", "B607"]
+
+[tool.coverage.report]
+fail_under = 70

@@ -21,7 +21,7 @@ def snapshot_path() -> Path:
     if env_path:
         return Path(env_path).expanduser()
     # Preferencia por memoria compartida si existe (Linux/Docker)
-    default_shm = Path("/dev/shm/cathedral_snapshot.json")
+    default_shm = Path("/dev/shm/cathedral_snapshot.json")  # nosec B108  # shm intencional con fallback; escrito atómicamente + chmod 0600
     if default_shm.parent.exists():
         return default_shm
     # Fallback para entornos sin /dev/shm (Termux, macOS, etc.)
