@@ -242,7 +242,7 @@ class ProcesadorEndocrino:
                     try:
                         temporary_path.unlink(missing_ok=True)
                     except OSError:
-                        pass
+                        logger.debug("optional state path unavailable", exc_info=True)
                     raise
             finally:
                 fcntl.flock(lock_fd, fcntl.LOCK_UN)

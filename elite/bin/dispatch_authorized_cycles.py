@@ -64,7 +64,7 @@ def _append_jsonl(path: Path, record: dict[str, Any]) -> None:
     try:
         path.chmod(0o600)
     except OSError:
-        pass
+        logger.debug("optional state path unavailable", exc_info=True)
 
 
 def scan_and_dispatch(

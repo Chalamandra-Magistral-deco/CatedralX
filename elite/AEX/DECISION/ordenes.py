@@ -58,7 +58,7 @@ def _reclamar_nonce_atomico(nonce: str, subject: str, cycle_id: str) -> bool:
                 try:
                     os.chmod(p, 0o600)
                 except Exception:
-                    pass
+                    logger.exception("nonce verification failed")
                 f.seek(0)
                 for lineno, line in enumerate(f.read().splitlines(), 1):
                     if not line.strip():

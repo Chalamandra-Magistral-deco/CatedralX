@@ -90,3 +90,9 @@ volumes/
 # ==================================================
 data/hormonas.json
 elite/hormonas.json
+bandit-report.json
+architecture-map.json
+architecture-relations.json
+gitleaks-report.json
+test.venous.jsonl
+test.ledger.jsonl

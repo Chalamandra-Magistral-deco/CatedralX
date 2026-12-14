@@ -58,10 +58,10 @@ def write_observation(payload: dict[str, Any], path: str | Path | None = None) -
         try:
             os.close(fd)
         except OSError:
-            pass
+            logger.debug("optional path unavailable", exc_info=True)
         try:
             os.unlink(temporary_name)
         except OSError:
-            pass
+            logger.debug("optional path unavailable", exc_info=True)
         raise
     return target

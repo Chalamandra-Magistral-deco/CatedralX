@@ -81,7 +81,7 @@ def _provenance_time(timestamp: Any, fallback: str) -> str:
         try:
             return datetime.fromtimestamp(float(timestamp), UTC).isoformat()
         except (OverflowError, OSError, ValueError):
-            pass
+            return fallback
     return fallback
 
 

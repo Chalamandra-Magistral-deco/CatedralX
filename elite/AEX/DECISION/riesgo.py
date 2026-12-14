@@ -26,7 +26,19 @@ class _DecisionMemory:
         self.estadisticas: dict[str, float] = {"ganancia_acumulada": 0.0}
 
 
-memoria = _DecisionMemory()
+_memoria: _DecisionMemory | None = None
+
+def get_memoria() -> _DecisionMemory:
+    global _memoria
+    if _memoria is None:
+        __memoria: _DecisionMemory | None = None
+
+def get_memoria() -> _DecisionMemory:
+    global _memoria
+    if _memoria is None:
+        _memoria = _DecisionMemory()
+    return _memoria
+    return _memoria
 
 
 def _finite_number(value: Any) -> float | None:
