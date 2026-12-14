@@ -445,9 +445,57 @@ class Orchestrator:
             aex_risk_flags.append("dsx_authorization_invalid_or_expired")
         # Review-only handoff is always HOLD with zero size; preserve the analytical
         # signal separately so it cannot be mistaken for an actionable order.
-        aex_intent = preparar_intencion(
-            "hold", size=0.0, panic=panic_active, risk_flags=aex_risk_flags,
+        # ─── INTEGRACIÓN DEL OPERADOR BIOLÓGICO (AEX) ───
+        from AEX.DECISION.operador import ensamblar_operacion
+        from MCX.OPTIMIZE.kelly_vince import kelly_clasico
+
+        neuro = cognitive.get("flujo_neural", {})
+        cortisol_ok = neuro.get("cortisol_ok", True)
+        agresividad = neuro.get("agresividad_base", 0.0)
+
+        confianza = float(signal_strength)
+        size_kelly = kelly_clasico(max(0.1, confianza), 2.0, 1.0)
+        size_kelly_adapted = size_kelly * (1.0 - cognitive.get("carga_mental", 0.5))
+        size_mcx = agresividad
+        size_dsx = 1.0 if cortisol_ok else 0.0
+        size_fe = max(0.0, 1.0 - cognitive.get("free_energy", 0.5))
+        size_expo = 0.1
+
+        aex_intent = ensamblar_operacion(
+            score_direccional=float(signal_strength),
+            confianza=confianza,
+            fase=str(financial.get("regime", "LATERAL")),
+            size_kelly=size_kelly,
+            size_kelly_adapted=size_kelly_adapted,
+            size_mcx=size_mcx,
+            size_dsx=size_dsx,
+            size_fe=size_fe,
+            size_expo=size_expo,
         )
+        aex_intent["status"] = "BLOCKED_REVIEW_ONLY"
+        original_decision = aex_intent.get("decision", "HOLD")
+        block_reasons = []
+        if original_decision == "HOLD":
+            block_reasons.append("hold_signal")
+        if panic_active:
+            block_reasons.append("panic_active")
+        if dsx_final["blocked"]:
+            block_reasons.append("dsx_final_gate_blocked")
+        if not dsx_signature_valid:
+            block_reasons.append("dsx_authorization_invalid_or_expired")
+        if not block_reasons:
+            block_reasons.append("review_required_before_execution")
+        aex_intent["block_reasons"] = block_reasons
+        if aex_intent.get("review_required") or not aex_intent.get("ejecucion_autorizada", False):
+            if "explicit_authorization_missing" not in aex_intent["block_reasons"]:
+                aex_intent["block_reasons"].append("explicit_authorization_missing")
+        if panic_active or dsx_final["blocked"] or not dsx_signature_valid:
+            aex_intent["decision"] = "HOLD"
+            aex_intent["decision_canonical"] = "hold"
+            aex_intent["size_final"] = 0.0
+            aex_intent["review_required"] = False
+            aex_intent["requiere_autorizacion_explicita"] = False
+        # ─── FIN DEL PARCHE ───
         aex_intent["requested_signal"] = decision
         # AEX only receives a review intent. This path never calls generar_orden/execute_order.
         cognitive["operational_policy"]["fex_report_status"] = (

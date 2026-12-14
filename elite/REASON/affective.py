@@ -66,7 +66,7 @@ def estado_afectivo(concentraciones: dict[str, Any]) -> dict[str, Any]:
     intensity = round((abs(valence) + abs(activation)) / 2.0, 4)
     return {
         "estado": state, "activacion": activation, "valencia": valence,
-        "calma": calm, "intensidad": intensity, "perfil": perfil_texto(state),
+        "calma": calm, "intensidad": intensity, "perfil": "Perfil sintético",
         "modelo": "heuristico_sintetico_no_calibrado", "rol": "observacional_no_autoritativo",
         "decision_authority": False,
     }
@@ -81,16 +81,16 @@ def actualizar_estado(cortisol: float = 0.3, dopamina: float = 0.5, sorpresa: fl
     return {"cortisol": round(c, 6), "dopamina": round(d, 6), "serotonina": round(min(1.0, max(0.0, 1.0 - risk * 0.5)), 6), "riesgo_estimado": round(risk, 6)}
 
 
-def perfil_texto(etiqueta: str) -> str:
-    """Describe the synthetic label without giving operational or financial advice."""
-    descriptions = {
-        "ALERTA_MÁXIMA": "Perfil sintético de activación elevada y tensión elevada.",
-        "TENSIÓN": "Perfil sintético de activación y tensión moderadamente elevadas.",
-        "CONFIANZA": "Perfil sintético de valencia positiva y activación relativamente baja.",
-        "ESTABILIDAD": "Perfil sintético de valencia positiva y activación moderada.",
-        "RECUPERACIÓN": "Perfil sintético de activación baja con predominio relativo de melatonina.",
-        "PRECAUCIÓN": "Perfil sintético de valencia negativa y activación elevada.",
-        "RESERVA": "Perfil sintético de valencia negativa.",
-        "NEUTRO": "Perfil sintético sin predominio marcado en las dimensiones calculadas.",
-    }
-    return descriptions.get(etiqueta, "Perfil sintético desconocido.")
+def perfil_texto(estado: str) -> str:
+    """
+    Genera una representación textual descriptiva del estado afectivo.
+    Garantiza explícitamente que es un perfil sintético y NO una instrucción operativa.
+    """
+    if not isinstance(estado, str):
+        raise ValueError("estado debe ser una cadena de texto")
+    
+    return (
+        f"Perfil sintético: {estado}. "
+        "Estado observacional no autoritativo. "
+        "No constituye una instrucción para ejecutar acciones."
+    )
