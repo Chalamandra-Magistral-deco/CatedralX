@@ -20,7 +20,7 @@ from typing import Any
 
 from .actions import normalizar_senal
 
-_TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
+_TRACE_ID_RE = re.compile(r"^(?!0{32})[0-9a-f]{32}$")
 _EVALUATION_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 _CONTRACT_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -104,7 +104,6 @@ def build_decision_result(
     elif (
         not isinstance(trace_candidate, str)
         or not _TRACE_ID_RE.fullmatch(trace_candidate)
-        or trace_candidate == "0" * 32
     ):
         raise ValueError("trace_id explícito inválido; se rechaza para no romper la correlación")
 
