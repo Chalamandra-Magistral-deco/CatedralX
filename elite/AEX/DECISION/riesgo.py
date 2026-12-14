@@ -31,13 +31,7 @@ _memoria: _DecisionMemory | None = None
 def get_memoria() -> _DecisionMemory:
     global _memoria
     if _memoria is None:
-        __memoria: _DecisionMemory | None = None
-
-def get_memoria() -> _DecisionMemory:
-    global _memoria
-    if _memoria is None:
         _memoria = _DecisionMemory()
-    return _memoria
     return _memoria
 
 
@@ -82,7 +76,7 @@ def verificar_seguridad(
 
     try:
         daily_result = _finite_number(
-            memoria.estadisticas.get("ganancia_acumulada", 0.0)
+            get_memoria().estadisticas.get("ganancia_acumulada", 0.0)
         )
     except (AttributeError, TypeError):
         daily_result = None
