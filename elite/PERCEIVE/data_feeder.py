@@ -17,7 +17,15 @@ from .snapshot_signing import sign_snapshot_payload, snapshots_require_signature
 
 
 def snapshot_path() -> Path:
-    return Path(os.environ.get("CATEDRALX_SNAPSHOT_PATH", "/dev/shm/cathedral_snapshot.json")).expanduser()
+    env_path = os.environ.get("CATEDRALX_SNAPSHOT_PATH")
+    if env_path:
+        return Path(env_path).expanduser()
+    # Preferencia por memoria compartida si existe (Linux/Docker)
+    default_shm = Path("/dev/shm/cathedral_snapshot.json")
+    if default_shm.parent.exists():
+        return default_shm
+    # Fallback para entornos sin /dev/shm (Termux, macOS, etc.)
+    return Path.home() / ".local" / "state" / "chalamandra" / "catedralx" / "cathedral_snapshot.json"
 
 
 def write_observation(payload: dict[str, Any], path: str | Path | None = None) -> Path:
