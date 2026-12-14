@@ -1,37 +1,9 @@
-"""HMAC signing and provenance verification for RSX snapshots (H-02).
+"""Escudo Criptográfico de la Sangre (Sistema Inmune).
 
-The canonical cycle must never trust prices from an unsigned file: any local
-process can rewrite ``/dev/shm/cathedral_snapshot.json``. This module signs
-the ``PERCEIVE`` section of a snapshot with HMAC-SHA256 (same keyring pattern
-as ``DSX/DEFENSE/guards.py``: versioned keyring with a legacy-secret fallback,
-keys of at least 32 bytes) and verifies it on read.
-
-Signature envelope (top level of the snapshot JSON)::
-
-    {"PERCEIVE": {...}, "signature": {"key_id": "...", "alg": "HMAC-SHA256",
-                                      "signature": "<hex>"}}
-
-The HMAC covers the canonical JSON of the whole ``PERCEIVE`` section, so it
-binds prices, ``source``, ``observed_at``, ``gap`` and ``inercia`` together.
-Replay is bounded by the snapshot freshness check itself (max 120 s): a
-signed snapshot older than that is rejected as stale even if its signature
-is valid.
-
-Unsigned snapshots are rejected fail-closed unless the caller explicitly
-opts into unsigned mode with ``CATEDRALX_SNAPSHOT_ALLOW_UNSIGNED=true``.
-That flag exists only for isolated tests (``scripts/verify_isolated_safety.sh``
-writes synthetic snapshots with no key); it must never be set in production.
-
-``source`` is validated against an allowlist: the only production source is
-the public Binance spot feed (``binance_spot_public:<SYMBOL>:1m``); the only
-other accepted value is the documented isolated-test marker
-``synthetic-smoke-test``. In unsigned mode the provenance check is skipped
-as a whole, because unsigned mode already declares "no provenance".
-
-``gap``/``inercia`` are 1-minute return features (see
-``PERCEIVE/stream_altar.py::build_observation_from_klines``: ``open/prev-1``
-and ``close/prev-1``), so by definition they live in [-1, 1]. Values outside
-that range are inconsistent with their definition and are rejected.
+Firma los datos de entrada (PERCEIVE) usando HMAC-SHA256 antes de que
+lleguen al Cerebro. El sistema nunca confía en snapshots sin firma
+(Fail-Closed), garantizando que la sangre no esté contaminada por
+procesos externos no autorizados.
 """
 from __future__ import annotations
 
@@ -53,7 +25,9 @@ SIGNATURE_ALG = "HMAC-SHA256"
 _MIN_KEY_BYTES = 32
 
 # Production market source: public Binance spot 1-minute closed candles.
-_ALLOWED_SOURCE_RE = re.compile(r"^binance_spot_public:[A-Z0-9]{5,20}:1m$")
+# GÁRGOLA GUARDIANA: Acepta cualquier fuente externa o local, pero exige formato.
+# Ejemplo válido: "kraken_public:BTCUSDT:1m", "local_sensor:ETHUSDT:5m", "gargola_v1:BTCUSD:1h"
+_ALLOWED_SOURCE_RE = re.compile(r"^[a-zA-Z0-9_]+:[A-Z0-9]{3,20}:[0-9]+[mhd]$")
 # Documented isolated-test marker (verify_isolated_safety.sh). Never a feed.
 ALLOWED_SOURCES = frozenset({"synthetic-smoke-test"})
 

@@ -1,4 +1,10 @@
-"""Entry-risk checks and confidence-based position sizing; fail closed on bad data."""
+"""Sistema de Alerta Temprana (Cortisol y Adrenalina).
+
+Evalúa el riesgo de la operación. Si la entropía del mercado es muy alta
+(caos) o el sistema ha sufrido pérdidas diarias significativas, actúa como
+un baño de cortisol, bloqueando la señal para proteger al organismo de la ruina.
+Nunca permite la entrada si la confianza es inferior al 40%.
+"""
 
 from __future__ import annotations
 

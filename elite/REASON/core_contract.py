@@ -1,8 +1,9 @@
-"""Chalamandra Core v1: deterministic, synthetic, non-executing master cycle.
+"""Contrato de Oportunidad (Homeostasis Económica / Circuito Cerrado).
 
-This module is additive and deliberately does not call exchanges, brokers, order
-writers, network services, or persistent state paths. DSX is represented by an
-explicit independent gate result; a missing/invalid gate fails closed.
+Evalúa oportunidades de negocio declaradas. Calcula escenarios (conservador,
+base, optimista) y genera un 'evaluation_hash' criptográfico. No ejecuta
+acciones, no mueve dinero, no toca exchanges. Es el puente entre la
+intención y la validación independiente.
 """
 from __future__ import annotations
 
@@ -293,6 +294,23 @@ def evaluate_economic_opportunity(payload: Mapping[str, Any]) -> dict[str, Any]:
         by_name[name] = (revenue_factor, cost_factor)
     if set(by_name) != _OPPORTUNITY_SCENARIOS:
         raise ValueError("faltan escenarios conservative, base u optimistic.")
+
+    # ─── VALIDACIÓN DE COHERENCIA DE ESCENARIOS ───
+    # El escenario conservador debe ser el peor (ingresos bajos, costos altos),
+    # y el optimista el mejor (ingresos altos, costos bajos).
+    cons_rev, cons_cost = by_name["conservative"]
+    base_rev, base_cost = by_name["base"]
+    opt_rev, opt_cost = by_name["optimistic"]
+    if not (cons_rev <= base_rev <= opt_rev):
+        raise ValueError(
+            "Los multiplicadores de ingresos deben ser: conservative <= base <= optimistic. "
+            f"Recibido: conservative={cons_rev}, base={base_rev}, optimistic={opt_rev}"
+        )
+    if not (cons_cost >= base_cost >= opt_cost):
+        raise ValueError(
+            "Los multiplicadores de costos deben ser: conservative >= base >= optimistic. "
+            f"Recibido: conservative={cons_cost}, base={base_cost}, optimistic={opt_cost}"
+        )
 
     funding_gap = max(0.0, capital_required - available_capital)
     results = {}

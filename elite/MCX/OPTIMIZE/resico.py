@@ -1,9 +1,9 @@
-"""
-resico.py — Resistencia y consolidación del sistema
-Chalamandra Magistral DecoX · CatedralX
+"""Tejido Adiposo y Memoria Muscular (Resistencia y Consolidación).
 
-Mide la capacidad del sistema para absorber perturbaciones
-y mantener su estado estable sin degradarse.
+Mide la capacidad del sistema para absorber perturbaciones (resistencia).
+Los ciclos exitosos consolidan la estructura (aprendizaje y cicatrización),
+mientras que la fatiga y el riesgo la debilitan. También estima la reserva
+de energía a largo plazo.
 """
 from __future__ import annotations
 

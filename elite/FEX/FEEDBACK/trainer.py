@@ -1,4 +1,10 @@
-"""Gradient-descent trainer for a single logistic model."""
+"""Plasticidad Sináptica (BDNF / Entrenador SGD).
+
+Ajusta los pesos (conexiones neuronales) basándose en el error de predicción.
+Implementa el Descenso de Gradiente Estocástico (SGD) y la pérdida logística
+para que el organismo se adapte a las nuevas condiciones y no repita los
+mismos errores del pasado.
+"""
 
 import numpy as np
 

@@ -1,8 +1,13 @@
-"""
-Append-only prediction/outcome ledger and offline evaluation.
+"""Memoria de Trabajo (Hipocampo / Consolidación de Datos).
 
-Outcomes are labeled from observed prices at fixed horizons. This module
-computes reports only; it never retrains a model or submits orders.
+Registra predicciones y resultados observados. Calcula métricas de rendimiento
+y matrices de confusión para evaluar la precisión del organismo en diferentes
+horizontes temporales. No entrena el modelo; solo consolida la evidencia
+para que el sistema aprenda del pasado.
+
+--- ADVERTENCIA TÉCNICA ---
+Este módulo solo calcula reportes offline. Nunca reentrena un modelo ni
+envía órdenes.
 """
 from __future__ import annotations
 

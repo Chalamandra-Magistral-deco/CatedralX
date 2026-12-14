@@ -1,4 +1,9 @@
-"""Projective cross-ratio features for a price series."""
+"""Geometría Anarmónica (Conciencia Fractal).
+
+Calcula la razón cruzada (projective cross-ratio) de la serie de precios.
+Es el lente topológico que permite al Cerebro (REASON) detectar
+estructuras elípticas o hiperbólicas en el caos del mercado.
+"""
 
 
 def analyze(precios: list[float]) -> tuple[float, float]:

@@ -1,8 +1,7 @@
-"""Angular market state with a two-state extended Kalman filter.
+"""Dinámica de Rotación: Estado angular del mercado (EKF).
 
-The output is a heuristic diagnostic, not a physical angular measurement or
-a calibrated probability. Input and carried filter state are validated before
-they can influence a cycle.
+Utiliza un Filtro de Kalman Extendido para estimar la velocidad angular,
+la precesión y la estabilidad del mercado. Alimenta al módulo de Conciencia Fractal.
 """
 from __future__ import annotations
 

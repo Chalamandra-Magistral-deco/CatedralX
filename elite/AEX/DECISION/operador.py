@@ -1,7 +1,10 @@
-"""Final decision assembly after directional and risk filters.
+"""Ensamblador de Operaciones (Neurona Motora Final).
 
-The output expresses an analysis intent only. This module is not an executor
-and must never claim that a live trade is authorized.
+Toma las señales del cerebro y las restricciones del sistema inmune para
+ensamblar la intención de la operación final. Aplica histéresis (si el score
+es bajo, se convierte en HOLD) y recuerda explícitamente que esta neurona
+NO puede cruzar la sinapsis sin la firma criptográfica de Ed25519
+(ejecucion_autorizada: False).
 """
 
 from __future__ import annotations

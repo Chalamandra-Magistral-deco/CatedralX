@@ -1,4 +1,9 @@
-"""BTC/gold ratio from caller-supplied observed prices."""
+"""Poder Real (Conversión de Valor y Metabolismo).
+
+Mide la capacidad de compra real del capital (ej. ratio BTC/Oro). 
+Representa la energía metabólica disponible a largo plazo, ajustando el
+valor nominal por el poder adquisitivo real.
+"""
 import math
 
 

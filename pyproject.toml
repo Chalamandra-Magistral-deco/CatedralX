@@ -18,7 +18,9 @@ test = [
 [tool.pytest.ini_options]
 pythonpath = ["elite"]
 testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.setuptools.packages.find]
 include = ["elite*"]
 exclude = ["tests*", "deploy*", "BIN*"]
+

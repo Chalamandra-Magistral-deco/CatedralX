@@ -1,8 +1,14 @@
-"""Durable append-only MSX ledger for virtual energy transactions.
+"""Libro Contable de ATP (ADN Mitocondrial / Ledger de Energía).
 
-Each line is canonical JSON with a SHA-256 hash chained to the previous line.
-This is tamper-evident, not signed or an authorization mechanism. A malformed
-or broken chain fails closed; the ledger is never silently reset.
+Registro inmutable de todas las transacciones de energía (créditos de cómputo)
+del sistema. Cada línea está encadenada criptográficamente con la anterior,
+creando una cadena de bloques local que impide la manipulación del pasado.
+Garantiza que no haya "energía gratis" y que cada ciclo haya pagado su precio.
+
+--- ADVERTENCIA TÉCNICA ---
+Este libro es a prueba de manipulación (tamper-evident), pero no está firmado
+ni autoriza ejecuciones por sí mismo. Si la cadena se rompe, el sistema se
+bloquea (Fail-Closed).
 """
 from __future__ import annotations
 

@@ -14,7 +14,11 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from DSX.DEFENSE import defense
-from DSX.DEFENSE.guardian_ram import hay_suficiente_recurso
+from DSX.DEFENSE.guardian_ram import (
+    NodoInfraestructura, calcular_reequilibrio,
+    uso_ram_porcentaje, uso_cpu_porcentaje,
+    hay_suficiente_recurso,  # compatibilidad con test_resource_monitor.py
+)
 from REASON.orchestrator import execute_cycle
 from REASON.schemas import SensoryInput
 
@@ -38,10 +42,22 @@ class BunkerDaemon:
     async def heartbeat(self) -> None:
         logger.info("RSX heartbeat started")
         while True:
-            if not hay_suficiente_recurso():
-                logger.warning("Resources constrained; pausing for 30 seconds")
+            # --- FÍSICA: ALGORITMO DE REEQUILIBRIO INVERSO ---
+            # Monitoreo Continuo de Infraestructura
+            nodo_local = NodoInfraestructura(
+                nodo_id="local_node",
+                uso_ram=uso_ram_porcentaje() / 100.0,
+                uso_cpu=uso_cpu_porcentaje() / 100.0
+            )
+            reequilibrio = calcular_reequilibrio([nodo_local])
+            
+            if reequilibrio["accion"] == "THROTTLING":
+                logger.warning("Saturación crítica. Throttling local activado: %s", reequilibrio)
                 await asyncio.sleep(30)
                 continue
+            elif reequilibrio["accion"] == "MIGRAR":
+                logger.info("Reequilibrio: Migrando carga a %s", reequilibrio["nodo_destino"])
+                # (Aquí iría la lógica de red real)
             try:
                 self._ciclo()
             except asyncio.CancelledError:

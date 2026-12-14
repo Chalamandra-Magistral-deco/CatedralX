@@ -177,7 +177,13 @@ class ProcesadorEndocrino:
             raise ValueError("hormonas.json corrupto: concentraciones inválidas") from exc
 
     def actualizar(self, inputs: dict[str, Any]) -> dict[str, float]:
-        """Advance hormone concentrations by one homeostatic step."""
+        """
+        Avanza las concentraciones hormonales un paso homeostático.
+        
+        Física/Química (Eje HPA): dC/dt = S - lambda * C
+        Donde S es la señal de estrés (sorpresa/gap) y lambda es la tasa de aclaramiento.
+        En tiempo discreto: C_t = C_{t-1} + (S - lambda * C_{t-1}) * dt
+        """
         sorpresa = min(abs(float(inputs.get("sorpresa", 0.0))), 2.0)
         gap = min(abs(float(inputs.get("gap", 0.0))), 0.05)
         inercia = min(abs(float(inputs.get("inercia", 0.0))), 1.0)
@@ -250,8 +256,14 @@ class ProcesadorEndocrino:
         perception = inputs_entorno.get("percepcion_espacial", {})
         self.contexto = inputs_entorno.get("contexto", self.contexto)
         self.economic_feedback = inputs_entorno.get("economic_feedback", {})
+        # PRIORIDAD CUÁNTICA: Si la inferencia activa calculó la sorpresa, usamos esa.
+        # Si no, caemos en el fallback heurístico del free_energy clásico.
+        sorpresa_entrante = perception.get(
+            "active_inference_surprise", 
+            perception.get("free_energy", 0.0)
+        )
         self.actualizar({
-            "sorpresa": perception.get("free_energy", 0.0),
+            "sorpresa": sorpresa_entrante,
             "gap": perception.get("gap_detectado", 0.0),
             "inercia": perception.get("inercia", 0.0),
         })

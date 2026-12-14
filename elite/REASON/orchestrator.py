@@ -22,11 +22,16 @@ from PERCEIVE.data_feeder import snapshot_path as rsx_snapshot_path
 
 from . import anharmonic, cerebellum, free_energy, geometry, gyroscope, hurst_analyzer, mental_power
 from .dynamic_constraints import DynamicConstraintInputs, evaluate_dynamic_constraints
+from .economic_feedback import evaluate_economic_cycle
 from .financial_engine import analyze_financial_market
 from .hamiltonian import HamiltonianEngine
+from MCX.OPTIMIZE.homeostasis import BateriaVanadioReal
+from .active_inference import ActiveInferenceEngine
 from .procesador import TransductorEndocrino
 from .report_composition import build_cognitive_report
 from .schemas import CathedralState, SensoryInput
+from .cognitive_state import calcular_triada_temporal
+from .neurotransmisores import flujo_neto
 from .state_paths import canonical_state_path
 
 SNAPSHOT_PATH = rsx_snapshot_path()  # CANONICO RSX desde data_feeder - consolidado Paso2
@@ -52,6 +57,46 @@ def construir_neurovector(
     ]
 
 
+
+
+def _build_economic_feedback(fex_report: dict | None) -> dict[str, Any]:
+    """Construye el feedback económico desde el reporte FEX si contiene datos verificables."""
+    if not isinstance(fex_report, dict):
+        return {
+            "status": "not_evaluated",
+            "reason": "verified_business_ledger_not_provided",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+    econ = fex_report.get("economic_data")
+    if not isinstance(econ, dict):
+        return {
+            "status": "not_evaluated",
+            "reason": "economic_data_not_present_in_fex_report",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+    try:
+        result = evaluate_economic_cycle(
+            revenue_received=float(econ.get("revenue_received", 0)),
+            operating_costs=float(econ.get("operating_costs", 0)),
+            obligations=float(econ.get("obligations", 0)),
+            fair_compensation=float(econ.get("fair_compensation", 0)),
+            currency=str(econ.get("currency", "MXN")),
+            period=str(econ.get("period", "2026-10")),
+            trace_id=fex_report.get("trace_id"),
+        )
+        result["money_moved"] = False
+        result["payments_executed"] = False
+        return result
+    except (ValueError, TypeError) as exc:
+        return {
+            "status": "blocked",
+            "reason": f"economic_feedback_error: {type(exc).__name__}",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+
 class Orchestrator:
     def __init__(self, fex_report_provider: Any = None) -> None:
         # FEX evidence must come from an explicit provider; never fabricate governance metrics.
@@ -64,6 +109,8 @@ class Orchestrator:
         self._regime_history: list[str] = []
         self._decision_history: list[str] = []
         self.hamiltonian_engine = HamiltonianEngine()
+        self.bateria_vrfb = BateriaVanadioReal()
+        self.active_inference_engine = ActiveInferenceEngine()
 
     def _leer_snapshot_percibido(self) -> dict[str, Any]:
         try:
@@ -175,6 +222,22 @@ class Orchestrator:
 
         volatility = float(np.std(np.diff(np.log(np.maximum(prices[-20:], 1e-12)))) if len(prices) > 20 else 0.01)
         retorno = float(np.log(max(prices[-1], 1e-12) / max(prices[-2], 1e-12))) if len(prices) > 1 else 0.0
+        
+        # --- CUÁNTICA (Futuro): Inferencia Activa ---
+        retornos_recientes = list(np.diff(np.log(np.maximum(prices[-20:], 1e-12)))) if len(prices) > 20 else [-0.01, 0.01]
+        precio_previo = prices[-2] if len(prices) > 1 else current
+        try:
+            diag_cuantico = self.active_inference_engine.inferir_detallado(
+                retornos_recientes=retornos_recientes,
+                precio_actual=current,
+                precio_previo=precio_previo,
+            )
+            sorpresa_cuantica = diag_cuantico.surprise
+            fe_cuantica = diag_cuantico.variational_free_energy
+        except Exception:
+            sorpresa_cuantica = 0.0
+            fe_cuantica = 0.0
+
         fe = free_energy.free_energy(
             prediccion_tendencia=0.5 + (h_val - 0.5),
             realidad_gap=abs(gap),
@@ -203,6 +266,80 @@ class Orchestrator:
                 "sentimiento_riesgo": cognitive_load,
             }
         )
+
+        # --- TRÍADA TEMPORAL Y FLUJO NEURAL ---
+        # Extraemos las hormonas actuales del torrente sanguíneo (procesador)
+        estado_hormonal = self.transductor.leer_estado_actual().get("concentracion_actual", {})
+        
+        # La Conciencia Fractal (Hurst) inyecta dopamina o cortisol
+        if h_val < 0.5:
+            # H < 0.5 -> Estrés / Cortisol alto
+            estado_hormonal["cortisol_C"] = min(1.0, estado_hormonal.get("cortisol_C", 0.3) + 0.1)
+            estado_hormonal["dopamina_D"] = max(0.0, estado_hormonal.get("dopamina_D", 0.5) - 0.1)
+        elif h_val > 0.5:
+            # H > 0.5 -> Euforia / Dopamina alta
+            estado_hormonal["dopamina_D"] = min(1.0, estado_hormonal.get("dopamina_D", 0.5) + 0.1)
+            estado_hormonal["cortisol_C"] = max(0.0, estado_hormonal.get("cortisol_C", 0.3) - 0.1)
+        
+        # --- CORAZÓN VRFB (Batería de Vanadio) ---
+        # La batería se recarga/descarga con la química del ciclo
+        self.bateria_vrfb.inyectar_electrolitos(
+            dopamina=estado_hormonal.get('dopamina_D', 0.5),
+            cortisol=estado_hormonal.get('cortisol_C', 0.3),
+            serotonina=estado_hormonal.get('serotonina_S', 0.5),
+            volatilidad=volatility,
+            gap=gap
+        )
+        estado_bateria = self.bateria_vrfb.estado_bateria()
+        
+        # SI EL CORAZÓN DICE QUE NO HAY ENERGÍA, FORZAMOS HOLD
+        if not estado_bateria.get("ejecucion", False):
+            financial["risk_flags"] = list(financial.get("risk_flags", []))
+            if "vrfb_energy_gate_blocked" not in financial["risk_flags"]:
+                financial["risk_flags"].append("vrfb_energy_gate_blocked")
+            financial["signal"] = "hold"
+            financial["combined_signal"] = "lateral"
+            financial["regime"] = "VRFB_ENERGY_HOLD"
+            financial["signal_strength"] = 0.0
+            financial["decision_reason"] = (
+                "Bloqueo por agotamiento energético o voltaje insuficiente en la batería VRFB."
+            )
+
+        
+        neural_block = False
+
+        # Calculamos la Tríada Temporal
+        triada = calcular_triada_temporal(estado_hormonal, error_prediccion=fe)
+        
+        # Calculamos el Flujo Neural (Sinapsis)
+        neuro_flujo = flujo_neto(
+            glutamato=estado_hormonal.get('glutamato_E', 0.6),
+            noradrenalina=estado_hormonal.get('noradrenalina_N', 0.5),
+            dopamina=estado_hormonal.get('dopamina_D', 0.5),
+            gaba=estado_hormonal.get('gaba_G', 0.4),
+            cortisol=estado_hormonal.get('cortisol_C', 0.3),
+            serotonina=estado_hormonal.get('serotonina_S', 0.5)
+        )
+        
+        # Guardamos esto en el paquete de cognición para la trazabilidad
+        # (Se inyectará más abajo en package["cognicion"])
+        
+        # FILTRO DE SEGURIDAD NEURAL:
+        # Si el flujo es INHIBIDO o el futuro está DESMOTIVADO, forzamos HOLD.
+        # --- GOBERNANZA NEURAL ---
+        # Según la imagen "Neurobiología del Tiempo", el HOLD es obligatorio si falla el futuro o el flujo.
+        if neuro_flujo["estado"] == "INHIBIDO" or triada["futuro_prediccion"]["estado"] == "DESMOTIVADO":
+            financial["risk_flags"] = list(financial.get("risk_flags", []))
+            if "neural_flow_inhibited" not in financial["risk_flags"]:
+                financial["risk_flags"].append("neural_flow_inhibited")
+            financial["signal"] = "hold"
+            financial["combined_signal"] = "lateral"
+            financial["regime"] = "NEURAL_INHIBITION_HOLD"
+            financial["signal_strength"] = 0.0
+            financial["decision_reason"] = (
+                "Bloqueo por homeostasis química: flujo neural inhibido o futuro desmotivado."
+            )
+            neural_block = True
 
         # Hamiltonian protection is a review/hold gate, not an order to flatten:
         # position and portfolio context are not available to this analysis-only motor.
@@ -261,6 +398,9 @@ class Orchestrator:
         )
         cognitive["operational_policy"]["dsx_guard"] = dsx_gate
         cognitive["operational_policy"]["hard_block"] = dsx_gate["blocked"]
+        if neural_block:
+            cognitive["operational_policy"]["hard_block"] = True
+            cognitive["operational_policy"]["status"] = "neural_inhibition"
         # A measured contradiction is a hold/review gate, never an order.
         if dsx_gate["blocked"]:
             decision = "hold"
@@ -305,9 +445,57 @@ class Orchestrator:
             aex_risk_flags.append("dsx_authorization_invalid_or_expired")
         # Review-only handoff is always HOLD with zero size; preserve the analytical
         # signal separately so it cannot be mistaken for an actionable order.
-        aex_intent = preparar_intencion(
-            "hold", size=0.0, panic=panic_active, risk_flags=aex_risk_flags,
+        # ─── INTEGRACIÓN DEL OPERADOR BIOLÓGICO (AEX) ───
+        from AEX.DECISION.operador import ensamblar_operacion
+        from MCX.OPTIMIZE.kelly_vince import kelly_clasico
+
+        neuro = cognitive.get("flujo_neural", {})
+        cortisol_ok = neuro.get("cortisol_ok", True)
+        agresividad = neuro.get("agresividad_base", 0.0)
+
+        confianza = float(signal_strength)
+        size_kelly = kelly_clasico(max(0.1, confianza), 2.0, 1.0)
+        size_kelly_adapted = size_kelly * (1.0 - cognitive.get("carga_mental", 0.5))
+        size_mcx = agresividad
+        size_dsx = 1.0 if cortisol_ok else 0.0
+        size_fe = max(0.0, 1.0 - cognitive.get("free_energy", 0.5))
+        size_expo = 0.1
+
+        aex_intent = ensamblar_operacion(
+            score_direccional=float(signal_strength),
+            confianza=confianza,
+            fase=str(financial.get("regime", "LATERAL")),
+            size_kelly=size_kelly,
+            size_kelly_adapted=size_kelly_adapted,
+            size_mcx=size_mcx,
+            size_dsx=size_dsx,
+            size_fe=size_fe,
+            size_expo=size_expo,
         )
+        aex_intent["status"] = "BLOCKED_REVIEW_ONLY"
+        original_decision = aex_intent.get("decision", "HOLD")
+        block_reasons = []
+        if original_decision == "HOLD":
+            block_reasons.append("hold_signal")
+        if panic_active:
+            block_reasons.append("panic_active")
+        if dsx_final["blocked"]:
+            block_reasons.append("dsx_final_gate_blocked")
+        if not dsx_signature_valid:
+            block_reasons.append("dsx_authorization_invalid_or_expired")
+        if not block_reasons:
+            block_reasons.append("review_required_before_execution")
+        aex_intent["block_reasons"] = block_reasons
+        if aex_intent.get("review_required") or not aex_intent.get("ejecucion_autorizada", False):
+            if "explicit_authorization_missing" not in aex_intent["block_reasons"]:
+                aex_intent["block_reasons"].append("explicit_authorization_missing")
+        if panic_active or dsx_final["blocked"] or not dsx_signature_valid:
+            aex_intent["decision"] = "HOLD"
+            aex_intent["decision_canonical"] = "hold"
+            aex_intent["size_final"] = 0.0
+            aex_intent["review_required"] = False
+            aex_intent["requiere_autorizacion_explicita"] = False
+        # ─── FIN DEL PARCHE ───
         aex_intent["requested_signal"] = decision
         # AEX only receives a review intent. This path never calls generar_orden/execute_order.
         cognitive["operational_policy"]["fex_report_status"] = (
@@ -350,6 +538,10 @@ class Orchestrator:
                 "modo": "ANALISIS_FINANCIERO",
             }]
 
+        cognitive["triada_temporal"] = triada
+        cognitive["flujo_neural"] = neuro_flujo
+        
+        cognitive["estado_bateria_vrfb"] = estado_bateria
         package: dict[str, Any] = {
             "cycle_id": cycle_id,
             "timestamp": int(time.time()),
@@ -387,6 +579,9 @@ class Orchestrator:
                 "gap_detectado": round(gap, 6),
                 "inercia": round(inertia, 6),
                 "free_energy": round(fe, 4),
+                "vrfb_potencial": estado_bateria.get("potencial_celda"),
+                "active_inference_surprise": round(sorpresa_cuantica, 4),
+                "active_inference_free_energy": round(fe_cuantica, 4),
                 "analisis_financiero": financial,
                 "dynamic_constraints": constraints_report,
                 "growth_allowed": constraints_report["growth_allowed"],

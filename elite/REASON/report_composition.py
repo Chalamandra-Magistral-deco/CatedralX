@@ -1,7 +1,8 @@
-"""Composition boundary joining SCX diagnostics with FEX memory and MSX provenance.
+"""Cuerpo Calloso: Ensamblador del Contrato de Circuito Cerrado.
 
-SCX calculations remain in cognitive_state.py. This module is the explicit
-integration layer; it does not enforce decisions or authorize financial execution.
+Integra los diagnósticos de SCX (coherencia, contraevidencia, metacognición)
+con la memoria de FEX y la procedencia de MSX. Empaqueta el 'Evidence Ledger'
+que viajará a través del Puente Contractual hacia Agents.
 """
 from __future__ import annotations
 
