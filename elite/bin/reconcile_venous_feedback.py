@@ -39,8 +39,11 @@ def main() -> int:
         print(json.dumps({"status": "error", "reason": "venous_file_not_found"}))
         return 2
 
-    processed = 0
+    applied = 0
+    skipped = 0
+    conflicts = 0
     errors = []
+
     with args.venous_file.open("r", encoding="utf-8") as f:
         for line_num, line in enumerate(f, 1):
             if not line.strip():
@@ -55,19 +58,30 @@ def main() -> int:
                 continue
             cycle_id = event["cycle_id"]
             try:
-                registrar_evento(
+                result = registrar_evento(
                     event["event_type"],
                     event["payload"],
                     path=args.ledger_path,
                     cycle_id=cycle_id,
                 )
-                processed += 1
+                status = result.get("status")
+                if status == "applied":
+                    applied += 1
+                elif status == "skipped_idempotent":
+                    skipped += 1
+                elif status == "conflict":
+                    conflicts += 1
+                    errors.append(f"line_{line_num}_conflict")
+                else:
+                    errors.append(f"line_{line_num}_unknown_result")
             except Exception as exc:
                 errors.append(f"line_{line_num}_{type(exc).__name__}")
 
     print(json.dumps({
         "status": "ok" if not errors else "partial",
-        "processed": processed,
+        "applied": applied,
+        "skipped_idempotent": skipped,
+        "conflicts": conflicts,
         "errors": errors,
     }, ensure_ascii=False, indent=2))
     return 0 if not errors else 1
