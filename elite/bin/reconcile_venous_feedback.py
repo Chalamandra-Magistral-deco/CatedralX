@@ -56,22 +56,35 @@ def main() -> int:
             if not verify_venous_event(event):
                 errors.append(f"line_{line_num}_signature_invalid")
                 continue
-            cycle_id = event["cycle_id"]
+            cycle_id = event.get("cycle_id")
+            event_type = event.get("event_type")
+            payload = event.get("payload")
+            if not isinstance(cycle_id, str) or not cycle_id:
+                errors.append(f"line_{line_num}_missing_cycle_id")
+                continue
+            if not isinstance(event_type, str) or not event_type or not isinstance(payload, dict):
+                errors.append(f"line_{line_num}_invalid_payload")
+                continue
             try:
                 result = registrar_evento(
-                    event["event_type"],
-                    event["payload"],
+                    event_type,
+                    payload,
                     path=args.ledger_path,
                     cycle_id=cycle_id,
                 )
-                status = result.get("status")
-                if status == "applied":
+                if isinstance(result, str) and result == cycle_id:
                     applied += 1
-                elif status == "skipped_idempotent":
-                    skipped += 1
-                elif status == "conflict":
-                    conflicts += 1
-                    errors.append(f"line_{line_num}_conflict")
+                elif isinstance(result, dict):
+                    status = result.get("status")
+                    if status == "applied":
+                        applied += 1
+                    elif status == "skipped_idempotent":
+                        skipped += 1
+                    elif status == "conflict":
+                        conflicts += 1
+                        errors.append(f"line_{line_num}_conflict")
+                    else:
+                        errors.append(f"line_{line_num}_unknown_result")
                 else:
                     errors.append(f"line_{line_num}_unknown_result")
             except Exception as exc:
