@@ -18,6 +18,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from .validation import is_finite_number as _finite_number
+
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _TRACE_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -130,8 +132,7 @@ def _validate_decision_result(record: dict[str, Any]) -> None:
         raise ValueError("DecisionResult.contract_hash ausente o inválido")
 
 
-def _finite_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+
 
 
 def _aware_timestamp(value: Any, field: str) -> None:

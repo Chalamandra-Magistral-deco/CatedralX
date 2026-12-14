@@ -16,17 +16,15 @@ from collections.abc import Mapping
 from datetime import datetime
 from typing import Any, TypeGuard
 
+from contracts.validation import is_finite_number as _finite_number
+
+
 SCHEMA_VERSION = "chalamandra-core/1.0"
 MODES = {"RESEARCH", "BACKTEST", "PAPER", "LIVE"}
 LIVE_DEFAULT_ENABLED = False
 
 
-def _finite_number(value: Any) -> TypeGuard[float]:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(float(value))
-    )
+
 
 
 def _digest(value: Any) -> str:
