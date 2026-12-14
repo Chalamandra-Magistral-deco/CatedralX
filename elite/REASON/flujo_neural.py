@@ -27,7 +27,27 @@ def cargar_hormonas() -> dict[str, Any]:
     """Carga hormonas.json. Si no existe, usa los defaults de affective.py."""
     try:
         with _HORMONAS_PATH.open("r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        # Adaptador: canonico usa concentracion_actual, legacy usa hormonas
+        if isinstance(data, dict) and "hormonas" not in data and "concentracion_actual" in data:
+            conc = data.get("concentracion_actual") or {}
+            # Fusionamos los defaults de affective.py con lo leído en disco.
+            # Así no perdemos las nuevas hormonas (GABA, Glutamato, Noradrenalina)
+            # si el archivo en disco es legacy.
+            merged = {k: {"default": float(v)} for k, v in _AFFECTIVE_DEFAULTS.items()}
+            for k, v in conc.items():
+                if isinstance(v, (int, float)):
+                    merged[k] = {"default": float(v)}
+            return {
+                "hormonas": merged,
+                "umbrales": data.get("umbrales", {
+                    "flujo_minimo_ejecucion": 0.0,
+                    "gaba_maximo_para_ejecutar": 0.7,
+                    "cortisol_maximo_para_ejecutar": 0.7,
+                    "glutamato_minimo_para_ejecutar": 0.3,
+                }),
+            }
+        return data
     except (FileNotFoundError, json.JSONDecodeError):
         return {
             "hormonas": {

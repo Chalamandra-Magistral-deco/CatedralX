@@ -16,7 +16,8 @@ if str(BASE_DIR) not in sys.path:
 from DSX.DEFENSE import defense
 from DSX.DEFENSE.guardian_ram import (
     NodoInfraestructura, calcular_reequilibrio,
-    uso_ram_porcentaje, uso_cpu_porcentaje
+    uso_ram_porcentaje, uso_cpu_porcentaje,
+    hay_suficiente_recurso,  # compatibilidad con test_resource_monitor.py
 )
 from REASON.orchestrator import execute_cycle
 from REASON.schemas import SensoryInput

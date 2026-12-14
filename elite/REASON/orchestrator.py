@@ -22,6 +22,7 @@ from PERCEIVE.data_feeder import snapshot_path as rsx_snapshot_path
 
 from . import anharmonic, cerebellum, free_energy, geometry, gyroscope, hurst_analyzer, mental_power
 from .dynamic_constraints import DynamicConstraintInputs, evaluate_dynamic_constraints
+from .economic_feedback import evaluate_economic_cycle
 from .financial_engine import analyze_financial_market
 from .hamiltonian import HamiltonianEngine
 from MCX.OPTIMIZE.homeostasis import BateriaVanadioReal
@@ -55,6 +56,46 @@ def construir_neurovector(
         float(energia_libre),
     ]
 
+
+
+
+def _build_economic_feedback(fex_report: dict | None) -> dict[str, Any]:
+    """Construye el feedback económico desde el reporte FEX si contiene datos verificables."""
+    if not isinstance(fex_report, dict):
+        return {
+            "status": "not_evaluated",
+            "reason": "verified_business_ledger_not_provided",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+    econ = fex_report.get("economic_data")
+    if not isinstance(econ, dict):
+        return {
+            "status": "not_evaluated",
+            "reason": "economic_data_not_present_in_fex_report",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+    try:
+        result = evaluate_economic_cycle(
+            revenue_received=float(econ.get("revenue_received", 0)),
+            operating_costs=float(econ.get("operating_costs", 0)),
+            obligations=float(econ.get("obligations", 0)),
+            fair_compensation=float(econ.get("fair_compensation", 0)),
+            currency=str(econ.get("currency", "MXN")),
+            period=str(econ.get("period", "2026-10")),
+            trace_id=fex_report.get("trace_id"),
+        )
+        result["money_moved"] = False
+        result["payments_executed"] = False
+        return result
+    except (ValueError, TypeError) as exc:
+        return {
+            "status": "blocked",
+            "reason": f"economic_feedback_error: {type(exc).__name__}",
+            "money_moved": False,
+            "payments_executed": False,
+        }
 
 class Orchestrator:
     def __init__(self, fex_report_provider: Any = None) -> None:

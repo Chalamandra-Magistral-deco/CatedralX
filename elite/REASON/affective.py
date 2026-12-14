@@ -1,14 +1,7 @@
-"""Telemetría de Estado (Eje HPA y Regulación Neuroquímica).
-
-Calcula el perfil afectivo a partir de las concentraciones hormonales.
-Define estados como ALERTA_MÁXIMA, TENSIÓN, CONFIANZA o ESTABILIDAD.
-Este perfil es observacional y no autoriza decisiones por sí mismo.
-"""
+"""Deterministic synthetic affective profile; not a biological measurement or decision policy."""
 from __future__ import annotations
-
 import math
 from typing import Any
-
 
 _AFFECTIVE_DEFAULTS = {
     "oxitocina_O": 0.5,
@@ -17,11 +10,13 @@ _AFFECTIVE_DEFAULTS = {
     "cortisol_C": 0.3,
     "adrenalina_A": 0.4,
     "melatonina_M": 0.2,
+    # Neurotransmisores excitatorio-inhibitorios (flujo_neural.py)
+    "gaba_G": 0.4,
+    "glutamato_E": 0.5,
+    "noradrenalina_N": 0.3,
 }
 
-
 def _normalized_concentration(name: str, value: Any) -> float:
-    """Accept only finite real numeric concentrations in the normalized [0, 1] domain."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} debe ser un número real normalizado entre 0 y 1")
     numeric = float(value)
@@ -29,15 +24,7 @@ def _normalized_concentration(name: str, value: Any) -> float:
         raise ValueError(f"{name} debe ser finito y estar entre 0 y 1")
     return numeric
 
-
 def estado_afectivo(concentraciones: dict[str, Any]) -> dict[str, Any]:
-    """Return a descriptive synthetic profile from normalized internal concentrations.
-
-    The coefficients and labels are heuristic and uncalibrated. The result is
-    observability metadata only: it must not gate, recommend, or authorize actions.
-    Missing concentration keys use documented defaults; supplied invalid values
-    fail closed. Unknown keys are ignored to preserve forward compatibility.
-    """
     if not isinstance(concentraciones, dict):
         raise ValueError("concentraciones debe ser un diccionario")
 
@@ -53,16 +40,10 @@ def estado_afectivo(concentraciones: dict[str, Any]) -> dict[str, Any]:
     melatonin = values["melatonina_M"]
 
     activation = round(adrenaline * 0.6 + cortisol * 0.35 + dopamine * 0.05, 4)
-    valence = round(
-        oxytocin * 0.4 + serotonin * 0.4 + dopamine * 0.2 - cortisol * 0.2, 4
-    )
+    valence = round(oxytocin * 0.4 + serotonin * 0.4 + dopamine * 0.2 - cortisol * 0.2, 4)
     valence = max(-1.0, min(1.0, valence))
 
-    calm = round(
-        serotonin * 0.35 + oxytocin * 0.35 + melatonin * 0.3
-        - adrenaline * 0.25 - cortisol * 0.15,
-        4,
-    )
+    calm = round(serotonin * 0.35 + oxytocin * 0.35 + melatonin * 0.3 - adrenaline * 0.25 - cortisol * 0.15, 4)
     calm = max(-1.0, min(1.0, calm))
 
     if cortisol > 0.7 and adrenaline > 0.7:
@@ -84,16 +65,20 @@ def estado_afectivo(concentraciones: dict[str, Any]) -> dict[str, Any]:
 
     intensity = round((abs(valence) + abs(activation)) / 2.0, 4)
     return {
-        "estado": state,
-        "activacion": activation,
-        "valencia": valence,
-        "calma": calm,
-        "intensidad": intensity,
-        "perfil": perfil_texto(state),
-        "modelo": "heuristico_sintetico_no_calibrado",
-        "rol": "observacional_no_autoritativo",
+        "estado": state, "activacion": activation, "valencia": valence,
+        "calma": calm, "intensidad": intensity, "perfil": perfil_texto(state),
+        "modelo": "heuristico_sintetico_no_calibrado", "rol": "observacional_no_autoritativo",
         "decision_authority": False,
     }
+
+def actualizar_estado(cortisol: float = 0.3, dopamina: float = 0.5, sorpresa: float = 0.0, volatilidad: float = 0.0) -> dict[str, float]:
+    values = [cortisol, dopamina, sorpresa, volatilidad]
+    if not all(math.isfinite(float(v)) for v in values):
+        raise ValueError("affective inputs must be finite")
+    risk = min(1.0, max(0.0, abs(float(sorpresa)) * 0.25 + abs(float(volatilidad)) * 5.0))
+    c = min(1.0, max(0.0, 0.7 * float(cortisol) + 0.3 * risk))
+    d = min(1.0, max(0.0, 0.8 * float(dopamina) + 0.2 * (1.0 - risk)))
+    return {"cortisol": round(c, 6), "dopamina": round(d, 6), "serotonina": round(min(1.0, max(0.0, 1.0 - risk * 0.5)), 6), "riesgo_estimado": round(risk, 6)}
 
 
 def perfil_texto(etiqueta: str) -> str:
@@ -109,16 +94,3 @@ def perfil_texto(etiqueta: str) -> str:
         "NEUTRO": "Perfil sintético sin predominio marcado en las dimensiones calculadas.",
     }
     return descriptions.get(etiqueta, "Perfil sintético desconocido.")
-
-
-def actualizar_estado(cortisol: float = 0.3, dopamina: float = 0.5, sorpresa: float = 0.0,
-                      volatilidad: float = 0.0) -> dict[str, float]:
-    values = [cortisol, dopamina, sorpresa, volatilidad]
-    if not all(math.isfinite(float(v)) for v in values):
-        raise ValueError("affective inputs must be finite")
-    risk = min(1.0, max(0.0, abs(float(sorpresa)) * 0.25 + abs(float(volatilidad)) * 5.0))
-    c = min(1.0, max(0.0, 0.7 * float(cortisol) + 0.3 * risk))
-    d = min(1.0, max(0.0, 0.8 * float(dopamina) + 0.2 * (1.0 - risk)))
-    return {"cortisol": round(c, 6), "dopamina": round(d, 6),
-            "serotonina": round(min(1.0, max(0.0, 1.0 - risk * 0.5)), 6),
-            "riesgo_estimado": round(risk, 6)}

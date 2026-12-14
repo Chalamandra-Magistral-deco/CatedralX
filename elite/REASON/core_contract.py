@@ -295,6 +295,23 @@ def evaluate_economic_opportunity(payload: Mapping[str, Any]) -> dict[str, Any]:
     if set(by_name) != _OPPORTUNITY_SCENARIOS:
         raise ValueError("faltan escenarios conservative, base u optimistic.")
 
+    # ─── VALIDACIÓN DE COHERENCIA DE ESCENARIOS ───
+    # El escenario conservador debe ser el peor (ingresos bajos, costos altos),
+    # y el optimista el mejor (ingresos altos, costos bajos).
+    cons_rev, cons_cost = by_name["conservative"]
+    base_rev, base_cost = by_name["base"]
+    opt_rev, opt_cost = by_name["optimistic"]
+    if not (cons_rev <= base_rev <= opt_rev):
+        raise ValueError(
+            "Los multiplicadores de ingresos deben ser: conservative <= base <= optimistic. "
+            f"Recibido: conservative={cons_rev}, base={base_rev}, optimistic={opt_rev}"
+        )
+    if not (cons_cost >= base_cost >= opt_cost):
+        raise ValueError(
+            "Los multiplicadores de costos deben ser: conservative >= base >= optimistic. "
+            f"Recibido: conservative={cons_cost}, base={base_cost}, optimistic={opt_cost}"
+        )
+
     funding_gap = max(0.0, capital_required - available_capital)
     results = {}
     for name in ("conservative", "base", "optimistic"):
