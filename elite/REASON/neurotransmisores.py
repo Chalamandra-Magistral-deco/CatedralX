@@ -116,7 +116,6 @@ def atencion_por_evento(
     
     Fórmula: N(t) = base + magnitud × 0.5^(t/half_life)
     
-    Es la misma ecuación que decay_gain en homeostasis_lqr.py.
     """
     base = _unit("noradrenalina_base", noradrenalina_base)
     mag = _unit("magnitud_evento", magnitud_evento)
