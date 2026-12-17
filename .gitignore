@@ -96,7 +96,8 @@ architecture-relations.json
 gitleaks-report.json
 test.venous.jsonl
 test.ledger.jsonl
-auditoria/
+
+# Audit artifacts
 
 # Audit artifacts
 auditoria/
