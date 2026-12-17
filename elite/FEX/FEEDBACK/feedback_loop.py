@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from contracts.actions import normalizar_senal
+from ..GOVERNANCE.producer import calcular_dimensiones_centrales
 
 SCHEMA_VERSION = 1
 HORIZONS_SECONDS = {"1m": 60, "5m": 300, "15m": 900, "1h": 3600}
@@ -490,3 +491,8 @@ def resumir_memoria_decisiones(decisions: list[str], max_history: int = 50) -> d
         "ciclos_observados": len(history),
         "evidence_status": "computed_from_observed_decisions" if history else "no_history",
     }
+
+
+def dimensiones_gobernanza(datos: Any) -> Any:
+    """Unified FEX bridge delegating governance dimension metrics to GOVERNANCE/producer.py."""
+    return calcular_dimensiones_centrales(datos)

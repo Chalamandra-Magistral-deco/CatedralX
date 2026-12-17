@@ -11,6 +11,10 @@ import json
 import os
 from pathlib import Path
 from typing import Sequence
+from .mental import estado_mental
+from .poder_real import ratio_btc_oro
+from .sentiment_engine import analizar_sentimiento
+from .system_entropy import limite_degradacion, orden_sostenido, tasa_entropia
 
 
 def ledger_path() -> Path:
@@ -141,4 +145,16 @@ def financiar_analisis_adaptativo(
         "ledger_record_hash": ledger_record["record_hash"],
         "orders_created": False,
         "orders_executed": False,
+    }
+
+
+def contexto_homeostatico_mcx() -> dict[str, object]:
+    """Unified MCX/OPTIMIZE entry point connecting mental, poder_real, sentiment_engine and system_entropy."""
+    return {
+        "estado_mental": estado_mental,
+        "ratio_btc_oro": ratio_btc_oro,
+        "analizar_sentimiento": analizar_sentimiento,
+        "tasa_entropia": tasa_entropia,
+        "orden_sostenido": orden_sostenido,
+        "limite_degradacion": limite_degradacion,
     }
