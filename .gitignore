@@ -96,3 +96,4 @@ architecture-relations.json
 gitleaks-report.json
 test.venous.jsonl
 test.ledger.jsonl
+auditoria/
