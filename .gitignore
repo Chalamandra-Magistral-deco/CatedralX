@@ -97,3 +97,6 @@ gitleaks-report.json
 test.venous.jsonl
 test.ledger.jsonl
 auditoria/
+
+# Audit artifacts
+auditoria/
