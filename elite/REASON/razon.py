@@ -48,7 +48,7 @@ def main() -> int:
         freshness = validate_snapshot_payload(snapshot)
         if not freshness["healthy"]:
             raise ValueError("Snapshot rechazado: " + str(freshness["reason"]))
-        sensory = from_snapshot(snapshot)
+        sensory = from_snapshot(snapshot, freshness=freshness)
         trace_id = os.getenv("CATEDRALX_TRACE_ID") or uuid.uuid4().hex
         state = execute_cycle(sensory, trace_id=trace_id)
     except (OSError, ValueError, TypeError) as exc:

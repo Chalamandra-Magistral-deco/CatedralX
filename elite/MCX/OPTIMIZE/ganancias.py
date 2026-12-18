@@ -97,6 +97,61 @@ def sharpe_ratio(
         return 0.0
     return (media - tasa_sin_riesgo) / desviacion
 
+
+def _outcome_ya_registrado(feedback_path, prediction_id, horizon, outcome):
+    """True si FEX ya anclo el mismo outcome; conflict si difiere."""
+    from datetime import datetime
+
+    target = Path(feedback_path).expanduser()
+    if not target.exists():
+        return False
+
+    def same_time(a, b):
+        try:
+            da = datetime.fromisoformat(str(a).replace("Z", "+00:00"))
+            db = datetime.fromisoformat(str(b).replace("Z", "+00:00"))
+            return da == db
+        except Exception:
+            return str(a) == str(b)
+
+    for line in target.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except Exception:
+            continue
+        if not isinstance(record, dict):
+            continue
+        if record.get("record_type") != "outcome":
+            continue
+        if record.get("prediction_id") != prediction_id:
+            continue
+
+        stored = record.get("outcome") if isinstance(record.get("outcome"), dict) else {}
+        stored_horizon = record.get("horizon") or stored.get("horizon")
+        if stored_horizon != horizon:
+            continue
+
+        stored_price = stored.get("observed_price")
+        incoming_price = outcome.get("observed_price")
+        if not isinstance(stored_price, (int, float)) or not isinstance(incoming_price, (int, float)):
+            raise ValueError("conflict: outcome existente sin precio comparable")
+        if abs(float(stored_price) - float(incoming_price)) > 1e-12:
+            raise ValueError("conflict: outcome existente difiere en observed_price")
+        if stored.get("source") != outcome.get("source"):
+            raise ValueError("conflict: outcome existente difiere en source")
+        if not same_time(stored.get("observed_at"), outcome.get("observed_at")):
+            raise ValueError("conflict: outcome existente difiere en observed_at")
+
+        if "neutral_threshold_pct" in outcome and "neutral_threshold_pct" in stored:
+            if abs(float(stored["neutral_threshold_pct"]) - float(outcome["neutral_threshold_pct"])) > 1e-12:
+                raise ValueError("conflict: outcome existente difiere en neutral_threshold_pct")
+
+        return True
+
+    return False
+
 def financiar_analisis_adaptativo(
     *,
     prediction_id: str,
@@ -113,7 +168,7 @@ def financiar_analisis_adaptativo(
     The stable cycle ID prevents a second debit for the same prediction/horizon.
     """
     from ENERGY.resource_governor import consume_adaptive_budget
-    from FEX.FEEDBACK.feedback_loop import registrar_resultado
+    from FEX.FEEDBACK.feedback_loop import registrar_resultado as fex_registrar_outcome
 
     if not isinstance(prediction_id, str) or not prediction_id.strip():
         raise ValueError("prediction_id requerido")
@@ -121,24 +176,43 @@ def financiar_analisis_adaptativo(
         raise ValueError("horizon requerido")
     if not isinstance(feedback_path, (str, Path)) or not str(feedback_path).strip():
         raise ValueError("feedback_path explícito requerido")
+    if not isinstance(outcome, dict):
+        raise ValueError("outcome debe ser un objeto")
 
-    # This append happens only after FEX has validated a real, horizon-matured
-    # observed-price outcome. Any validation error exits before resource spend.
-    registrar_resultado(
-        prediction_id,
-        {**outcome, "horizon": horizon},
-        path=feedback_path,
-    )
+    # 1. FEX valida y ancla el outcome real.
+    #    Si ya existia el mismo outcome, el reintento continua hacia ENERGY.
+    #    Si existia uno distinto, es conflict y NO hay gasto.
+    try:
+        fex_registrar_outcome(
+            prediction_id,
+            {**outcome, "horizon": horizon},
+            path=feedback_path,
+        )
+        fex_outcome_status = "applied"
+    except ValueError as exc:
+        if "Ya existe un resultado etiquetado" not in str(exc):
+            raise
+        if not _outcome_ya_registrado(feedback_path, prediction_id, horizon, outcome):
+            raise
+        fex_outcome_status = "skipped_idempotent"
+
+    # 2. Solo despues de FEX, MCX solicita consumo presupuestario.
+    #    FEX es verdad de outcome. ENERGY es verdad de creditos.
     cycle_id = f"mcx-outcome:{prediction_id}:{horizon}"
+
+    # 3. Consumo presupuestario adaptativo.
     receipt, snapshot, ledger_record = consume_adaptive_budget(
         cycle_id, amount=amount
     )
+
     return {
         "status": "ADAPTIVE_ANALYSIS_AUTHORIZED",
         "prediction_id": prediction_id,
         "horizon": horizon,
         "cycle_id": cycle_id,
         "unit": "virtual_compute_credit",
+        "fex_outcome_validated": True,
+        "fex_outcome_status": fex_outcome_status,
         "credits_spent": receipt.amount,
         "adaptive_balance": receipt.balance,
         "ledger_sequence": ledger_record["sequence"],

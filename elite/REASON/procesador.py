@@ -5,6 +5,7 @@ import hmac
 import json
 import os
 import tempfile
+from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -207,8 +208,8 @@ class ProcesadorEndocrino:
             "timestamp": datetime.now(UTC).isoformat(),
             "concentracion_actual": {key: round(float(_s(value)), 4) for key, value in self.conc.items()},
             "estres_critico": self.conc["cortisol_C"] > 0.7,
-            "contexto": self.contexto,
-            "economic_feedback": getattr(self, "economic_feedback", {}),
+            "contexto": deepcopy(self.contexto),
+            "economic_feedback": deepcopy(getattr(self, "economic_feedback", {})),
         }
         integrity = _sign_state(data)
         if integrity is not None:
@@ -249,7 +250,7 @@ class ProcesadorEndocrino:
         finally:
             os.close(lock_fd)
         self._estado = data
-        return data
+        return deepcopy(data)
 
     def volcar_estado_quimico(self, inputs_entorno: dict[str, Any]) -> None:
         """Compatibility entry point used by the reasoning orchestrator."""
@@ -270,7 +271,7 @@ class ProcesadorEndocrino:
         self.guardar()
 
     def leer_estado_actual(self) -> dict[str, Any]:
-        return self._estado
+        return deepcopy(self._estado)
 
 
 def procesar_estado_integrado(inputs_entorno: dict[str, Any]) -> dict[str, Any]:

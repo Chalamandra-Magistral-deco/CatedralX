@@ -105,5 +105,5 @@ def test_public_execute_cycle_uses_financial_layer_and_persists_outside_repo(tmp
 def test_runtime_input_refuses_to_synthesize_missing_market_prices() -> None:
     from REASON.orchestrator import Orchestrator
 
-    with pytest.raises(ValueError, match="No hay historial de precios observado"):
+    with pytest.raises(ValueError, match="missing price history"):
         Orchestrator()._construir_sensory_input({"PERCEIVE": {}})

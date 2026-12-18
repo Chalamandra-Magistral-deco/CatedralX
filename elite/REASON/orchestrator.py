@@ -118,43 +118,15 @@ class Orchestrator:
         except (FileNotFoundError, json.JSONDecodeError):
             return {}
 
-    def _construir_sensory_input(self, datos_percibidos: dict[str, Any]) -> SensoryInput:
-        perceive = datos_percibidos.get("PERCEIVE", {})
-        if not isinstance(perceive, dict):
-            raise ValueError("PERCEIVE debe ser un objeto con precios observados.")
-        raw_prices = perceive.get("historial_precios", [])
-        if not isinstance(raw_prices, list) or not raw_prices:
-            raise ValueError("No hay historial de precios observado; se cancela el ciclo sin datos sintéticos.")
-        precios: list[float] = []
-        for index, value in enumerate(raw_prices):
-            if isinstance(value, bool):
-                raise ValueError(f"historial_precios[{index}] debe ser positivo y finito.")
-            price = float(value)
-            if not math.isfinite(price) or price <= 0:
-                raise ValueError(f"historial_precios[{index}] debe ser positivo y finito.")
-            precios.append(price)
-        precio_actual = float(perceive.get("precio", precios[-1]))
-        if not math.isfinite(precio_actual) or precio_actual <= 0:
-            raise ValueError("PERCEIVE.precio debe ser positivo y finito.")
-        if not precios or precios[-1] != precio_actual:
-            precios.append(precio_actual)
-        if len(precios) < 30:
-            raise ValueError(f"Historial insuficiente: se requieren al menos 30 precios; hay {len(precios)}.")
-        gap = float(perceive.get("gap", 0.0))
-        inercia = float(perceive.get("inercia", 0.0))
-        if not math.isfinite(gap) or not math.isfinite(inercia):
-            raise ValueError("gap e inercia deben ser valores finitos.")
-        from PERCEIVE.percepcion import validar_campos_gobernanza
-        dynamic_constraints, central_dimensions_bp = validar_campos_gobernanza(datos_percibidos)
-        return SensoryInput(
-            precio_historico=precios,
-            precio_actual=precio_actual,
-            gap=gap,
-            inercia=inercia,
-            free_energy_prev=self.ultimo_fe,
-            dynamic_constraints=dynamic_constraints,
-            central_dimensions_bp=central_dimensions_bp,
-        )
+    def _construir_sensory_input(
+        self,
+        datos_percibidos: dict[str, Any],
+        freshness: dict[str, Any] | None = None,
+    ) -> SensoryInput:
+        """Build sensory input through the canonical PERCEIVE contract."""
+        from PERCEIVE.percepcion import from_snapshot
+
+        return from_snapshot(datos_percibidos, self.ultimo_fe, freshness=freshness)
 
     def ejecutar_ciclo(
         self, entrada: SensoryInput, cycle_id: str | None = None
@@ -293,7 +265,7 @@ class Orchestrator:
         estado_bateria = self.bateria_vrfb.estado_bateria()
         
         # SI EL CORAZÓN DICE QUE NO HAY ENERGÍA, FORZAMOS HOLD
-        if not estado_bateria.get("ejecucion", False):
+        if not estado_bateria.get("energia_ok", False):
             financial["risk_flags"] = list(financial.get("risk_flags", []))
             if "vrfb_energy_gate_blocked" not in financial["risk_flags"]:
                 financial["risk_flags"].append("vrfb_energy_gate_blocked")
@@ -542,6 +514,13 @@ class Orchestrator:
         cognitive["flujo_neural"] = neuro_flujo
         
         cognitive["estado_bateria_vrfb"] = estado_bateria
+        cognitive["sensores_biologicos"] = {
+            "trpv1_dolor": float(entrada.trpv1_dolor),
+            "bdnf_plasticidad": float(entrada.bdnf_plasticidad),
+            "plasticidad_bloqueada": bool(entrada.plasticidad_bloqueada),
+            "radar_alerta": entrada.radar_alerta,
+            "authority": "diagnostic_evidence_not_gate",
+        }
         package: dict[str, Any] = {
             "cycle_id": cycle_id,
             "timestamp": int(time.time()),
@@ -580,6 +559,10 @@ class Orchestrator:
                 "inercia": round(inertia, 6),
                 "free_energy": round(fe, 4),
                 "vrfb_potencial": estado_bateria.get("potencial_celda"),
+                "trpv1_dolor": float(entrada.trpv1_dolor),
+                "bdnf_plasticidad": float(entrada.bdnf_plasticidad),
+                "plasticidad_bloqueada": bool(entrada.plasticidad_bloqueada),
+                "radar_alerta": entrada.radar_alerta,
                 "active_inference_surprise": round(sorpresa_cuantica, 4),
                 "active_inference_free_energy": round(fe_cuantica, 4),
                 "analisis_financiero": financial,
@@ -637,7 +620,7 @@ class Orchestrator:
                     time.sleep(2)
                     continue
 
-                entrada = self._construir_sensory_input(datos)
+                entrada = self._construir_sensory_input(datos, freshness=freshness)
                 estado = execute_cycle(entrada)
                 hurst = estado.percepcion_espacial.get("hurst", 0.5)
                 print(
@@ -823,14 +806,23 @@ def think(
         raw_prices.append(current)
     gap_value = float(sensory_input.gap)
     inertia_value = float(sensory_input.inercia)
-    if not math.isfinite(gap_value) or not math.isfinite(inertia_value):
-        raise ValueError("gap e inercia deben ser valores finitos.")
+    if (
+        not math.isfinite(gap_value)
+        or not math.isfinite(inertia_value)
+        or not -1.0 <= gap_value <= 1.0
+        or not -1.0 <= inertia_value <= 1.0
+    ):
+        raise ValueError("gap e inercia deben ser finitos y estar en [-1, 1].")
 
     entrada = SensoryInput(
         precio_historico=raw_prices,
         precio_actual=current,
         gap=gap_value,
         inercia=inertia_value,
+        trpv1_dolor=float(getattr(sensory_input, "trpv1_dolor", 0.0)),
+        bdnf_plasticidad=float(getattr(sensory_input, "bdnf_plasticidad", 1.0)),
+        plasticidad_bloqueada=bool(getattr(sensory_input, "plasticidad_bloqueada", False)),
+        radar_alerta=getattr(sensory_input, "radar_alerta", None),
         free_energy_prev=sensory_input.free_energy_prev,
         dynamic_constraints=dict(sensory_input.dynamic_constraints),
         central_dimensions_bp=dict(sensory_input.central_dimensions_bp),

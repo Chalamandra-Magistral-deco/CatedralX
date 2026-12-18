@@ -191,6 +191,11 @@ class BateriaVanadioReal:
         self.ciclos = 0
         self.anolito = {"V2": 0.5, "V3": 0.5}
         self.catolito = {"VO2": 0.5, "VO2_plus": 0.5}
+        self.serotonina = 0.5
+        self.volatilidad = 0.0
+        self.gap = 0.0
+        self.potencial_celda = calcular_nernst(self.anolito["V3"], self.catolito["VO2_plus"])
+        self.perdida = 0.25
 
     def inyectar_electrolitos(self, dopamina, cortisol, serotonina, volatilidad, gap):
         self.ciclos += 1
@@ -199,13 +204,24 @@ class BateriaVanadioReal:
         self.catolito["VO2_plus"] = _bounded(cortisol, "cortisol", 0.3)
         self.catolito["VO2"] = 1.0 - self.catolito["VO2_plus"]
         
+        self.serotonina = _bounded(serotonina, "serotonina", 0.5)
+        self.volatilidad = float(volatilidad)
+        self.gap = float(gap)
+        if self.volatilidad != self.volatilidad or abs(self.volatilidad) == float("inf"):
+            raise ValueError("volatilidad no finita")
+        if self.gap != self.gap or abs(self.gap) == float("inf"):
+            raise ValueError("gap no finito")
         self.potencial_celda = calcular_nernst(dopamina, cortisol)
         self.perdida = round(0.25 * (0.5 ** (self.ciclos / 96)), 6)
 
     def estado_bateria(self):
         modo = estado_homeostatico(
-            {"dopamina_D": self.anolito["V3"], "cortisol_C": self.catolito["VO2_plus"]},
-            {"volatilidad": 0.01, "gap": 0.0}
+            {
+                "dopamina_D": self.anolito["V3"],
+                "cortisol_C": self.catolito["VO2_plus"],
+                "serotonina_S": self.serotonina,
+            },
+            {"volatilidad": self.volatilidad, "gap": self.gap}
         )
         return {
             "anolito": self.anolito,
@@ -213,5 +229,13 @@ class BateriaVanadioReal:
             "potencial_celda": round(self.potencial_celda, 4),
             "perdida_autodescarga": self.perdida,
             "modo": modo["modo_operativo"],
-            "ejecucion": modo["orders_allowed"]
+            "modo_base": modo["modo_base"],
+            "beta_precision": modo["beta_precision"],
+            "sensibilidad": modo["sensibilidad"],
+            "ghk_membrana_mV": modo["ghk_membrana_mV"],
+            "agresividad_base": modo["agresividad_base"],
+            "umbral_minimo": modo["umbral_minimo"],
+            "energia_ok": modo["operaciones_permitidas"],
+            "ejecucion": modo["operaciones_permitidas"],
+            "orders_allowed": modo["orders_allowed"],
         }

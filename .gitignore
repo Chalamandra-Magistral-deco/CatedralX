@@ -102,3 +102,4 @@ test.ledger.jsonl
 # Audit artifacts
 auditoria/
 architecture-map.json
+config/worker.env

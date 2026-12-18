@@ -73,6 +73,10 @@ def _read_records(target: Path) -> list[dict[str, Any]]:
     return records
 
 
+def feedback_path(path: str | Path | None = None) -> Path:
+    """Ruta canonica del ledger FEX de predicciones y outcomes."""
+    return _target_path(path)
+
 def _append_record(target: Path, record: dict[str, Any]) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("a", encoding="utf-8") as stream:

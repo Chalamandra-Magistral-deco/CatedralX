@@ -89,6 +89,7 @@ def normalize_market_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "historial_precios": prices, "precio": current,
         "gap": features["gap"], "inercia": features["inercia"],
         "source": source, "observed_at": observed_at,
+        "radar_alerta": payload.get("radar_alerta") if isinstance(payload.get("radar_alerta"), dict) else None,
         "sensores_biologicos": {
             "trpv1_respuesta_hill": round(trpv1, 4),
             "bdnf_plasticidad": round(plasticidad, 4),
