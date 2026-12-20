@@ -26,7 +26,8 @@ REPO_AGENTS   = HOME / "chalamandra/repos/chalamandra-agent-engine"
 SCAN_EXTS = {".py", ".js", ".ts", ".tsx", ".jsx", ".json", ".yaml", ".yml",
              ".toml", ".env", ".sh", ".ini", ".cfg", ".md", ".txt"}
 SKIP_DIRS  = {".git", "node_modules", "__pycache__", ".venv", "venv",
-              "dist", "build", ".mypy_cache", ".pytest_cache", ".tox"}
+              "dist", "build", ".mypy_cache", ".pytest_cache", ".tox",
+              "K_interfaz"}
 SKIP_FILES = {"package-lock.json", "yarn.lock", "poetry.lock", "pnpm-lock.yaml",
               ".gitleaksignore", ".gitleaksigore", ".gitignore", ".DS_Store"}
 MAX_FILE_BYTES      = 2_000_000
@@ -95,8 +96,16 @@ def scan(path: Path, patterns):
             hits += 1
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="K interface frontier scanner (CatedralX ↔ Agents, expediente 3).",
+    )
+    ap.add_argument("--output-dir", default=None,
+                    help="Directorio de salida (default: ./K_interfaz)")
+    args = ap.parse_args()
+
     cwd = Path.cwd()
-    out_dir = cwd / "K_interfaz"
+    out_dir = Path(args.output_dir) if args.output_dir else cwd / "K_interfaz"
     out_dir.mkdir(exist_ok=True)
 
     report = {
