@@ -1,0 +1,2 @@
+ecr_id,artefacto,artefacto_hash,actor_creador,actor_aprobador,estado,ruta,fecha_creacion,fecha_aprobacion,nota
+3,scripts/K_interface_frontier.py,0bac1283a5d7aa8d8c6075efd960fca3b8b88a64c3a7c656e513768b19f04104,Chalamandra Magistral,Chalamandra Magistral,APROBADO,WIP→REVIEW→BASELINE,2026-12-19,2026-12-20,"Expediente 3: scanner interfaz CatedralX↔Agents. Tags: cx-signed(60626da), cx-refactor(94fef45), cx-restored(331ea8d)"
