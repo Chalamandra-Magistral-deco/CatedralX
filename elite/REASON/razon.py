@@ -70,24 +70,6 @@ def main() -> int:
             "money_moved": False,
             "payments_executed": False,
         }
-    elif False:
-        try:
-            economic_feedback = evaluate_economic_cycle(
-                revenue_received=float(economic_data.get("revenue_received", 0)),
-                operating_costs=float(economic_data.get("operating_costs", 0)),
-                obligations=float(economic_data.get("obligations", 0)),
-                fair_compensation=float(economic_data.get("fair_compensation", 0)),
-                currency=str(economic_data.get("currency", "MXN")),
-                period=str(economic_data.get("period", "2026-10")),
-                trace_id=trace_id,
-            )
-        except (ValueError, TypeError) as exc:
-            economic_feedback = {
-                "status": "blocked",
-                "reason": f"economic_feedback_error: {type(exc).__name__}",
-                "money_moved": False,
-                "payments_executed": False,
-            }
 
     result = {
         "status": "ANALYSIS_COMPLETE",
