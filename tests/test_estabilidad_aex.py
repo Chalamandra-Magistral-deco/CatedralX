@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pytest
 from elite.AEX.ejecutor import preparar_intencion
-from elite.AEX.DECISION import limites, delta_neutral
+from elite.AEX.DECISION import limites
 
 
 # ═══════════════════════════════════════════════════════════════
