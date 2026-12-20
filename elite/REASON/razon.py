@@ -14,7 +14,7 @@ if str(ELITE_DIR) not in sys.path:
 
 from contracts.builder import build_decision_result
 from MSX.provenance import build_provenance
-from REASON.fex_feedback_adapter import record_prediction, evaluate_ledger
+from REASON.fex_feedback_adapter import record_prediction
 from contracts.result_store import append_result
 from DSX.DEFENSE import defense
 from FEX.FEEDBACK.feedback_loop import registrar_prediccion
