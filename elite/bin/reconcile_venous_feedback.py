@@ -51,6 +51,8 @@ def _canonical_event_bytes(event: dict) -> bytes:
     ).encode("utf-8")
 
 def verify_venous_event(event: dict, verify_key: VerifyKey | None = None) -> bool:
+    if not isinstance(event, dict):
+        return False
     try:
         key = verify_key if verify_key is not None else load_venous_verify_key()
         signature_hex = event.get("signature")
