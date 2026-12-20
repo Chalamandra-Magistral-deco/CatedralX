@@ -1,4 +1,9 @@
-"""Data contracts exchanged by the reasoning orchestrator."""
+"""Contratos de Datos (Mensajería del Flujo Vital).
+
+Define las estructuras (SensoryInput, CathedralState) que viajan entre
+los órganos del organismo. Es la sangre que transporta la información
+desde PERCEIVE hasta REASON.
+"""
 
 from dataclasses import dataclass, field
 from typing import Any
@@ -32,11 +37,21 @@ class ReasonState:
 class SensoryInput:
     precio_historico: list[float]
     precio_actual: float
+    # ─── Metadatos de procedencia (P2-1) ───
+    observed_at: str | None = None
+    source_id: str | None = None
+    snapshot_signature: str | None = None
+    snapshot_age_seconds: float | None = None
+    snapshot_key_id: str | None = None
+    # ─── Existentes ───
     gap: float = 0.0
     inercia: float = 0.0
+    trpv1_dolor: float = 0.0
+    bdnf_plasticidad: float = 1.0
+    plasticidad_bloqueada: bool = False
+    radar_alerta: dict[str, Any] | None = None
     free_energy_prev: float = 0.0
     dynamic_constraints: dict[str, Any] = field(default_factory=dict)
-    # Explicit upstream governance scores; empty means uncalibrated and blocks acceptance.
     central_dimensions_bp: dict[str, Any] = field(default_factory=dict)
 
 

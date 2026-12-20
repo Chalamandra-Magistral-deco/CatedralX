@@ -1,4 +1,9 @@
-"""Flag unusually large single-step observed price changes."""
+"""Receptores de Dolor (TRPV1 / Detección de Volatilidad).
+
+Detecta picos abruptos de precio que actúan como estímulo doloroso.
+Si el cambio supera el umbral, el sistema activa el protocolo de estrés
+(Eje HPA) para proteger el organismo.
+"""
 from __future__ import annotations
 
 import math

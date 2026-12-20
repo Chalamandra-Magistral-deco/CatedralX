@@ -1,4 +1,9 @@
-"""Shared standard-library HTTP transport with redirects disabled."""
+"""Tuberías de Transporte (Plomería / Ley de Poiseuille).
+
+Transporte HTTP seguro con redirecciones deshabilitadas. Representa el
+flujo laminar y las tuberías por donde viaja la sangre (datos) desde
+el entorno hasta el organismo. Evita desvíos (redirects) maliciosos.
+"""
 from __future__ import annotations
 
 import math

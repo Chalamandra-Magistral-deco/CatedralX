@@ -1,8 +1,9 @@
-"""Deterministic, analysis-only financial layer for CatedralX.
+"""Motor Financiero (Transducción Sensorial / TRPV1).
 
-This module computes descriptive price/return statistics and a conservative
-momentum classification. The classification is a heuristic, not a calibrated
-probability or a trading instruction. It never places or simulates orders.
+Calcula estadísticas descriptivas del mercado. La expansión de volatilidad
+actúa como el estímulo de dolor (TRPV1) que dispara el Eje HPA (Cortisol).
+Genera una clasificación heurística (buy/sell/hold) para revisión.
+Nunca ejecuta órdenes ni simula operaciones.
 """
 from __future__ import annotations
 

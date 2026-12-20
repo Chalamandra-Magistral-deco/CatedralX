@@ -28,4 +28,15 @@ class HamiltonianEngine:
     compute = calcular_hamiltoniano
 
 
+    def evaluar_modo_proteccion(self, estado: dict, umbral: float = 45.0) -> dict:
+        """Evalúa si la energía del sistema excede el umbral de protección (Fase 3)."""
+        H = self.calcular_hamiltoniano(estado)
+        proteccion_activa = H > umbral
+        return {
+            "hamiltoniano": H,
+            "modo": "PROTECCION" if proteccion_activa else "NORMAL",
+            "umbral": umbral,
+            "alerta": proteccion_activa
+        }
+
 engine = HamiltonianEngine()

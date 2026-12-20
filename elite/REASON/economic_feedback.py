@@ -1,7 +1,15 @@
-"""Evidence-based business surplus allocation for CatedralX."""
+"""Motor de Creación y Retención de Valor (Metabolismo Económico).
+
+Distribuye el excedente económico: reinversión (Anolito), reservas (Catolito),
+commons y surplus compartido. Cierra el ciclo del Circuito Cerrado,
+convirtiendo el beneficio en recursos biológicos para el siguiente ciclo.
+"""
 from __future__ import annotations
 
+import hashlib
+import json
 import math
+import re
 from typing import Any
 
 DEFAULT_ALLOCATION = {"reinvestment": 0.50, "commons": 0.20, "reserves": 0.20, "shared_surplus": 0.10}
@@ -17,12 +25,28 @@ def _nonnegative_finite(name: str, value: float) -> float:
         raise ValueError(f"{name} debe ser un número finito no negativo.")
     return parsed
 
-def evaluate_economic_cycle(*, revenue_received: float, operating_costs: float, obligations: float, fair_compensation: float, currency: str, period: str, allocation: dict[str, float] | None = None) -> dict[str, Any]:
+_PERIOD_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+
+
+def evaluate_economic_cycle(
+    *,
+    revenue_received: float,
+    operating_costs: float,
+    obligations: float,
+    fair_compensation: float,
+    currency: str,
+    period: str,
+    allocation: dict[str, float] | None = None,
+    trace_id: str | None = None,
+) -> dict[str, Any]:
     """Calculate a proposed surplus allocation; it never moves money."""
     if not isinstance(currency, str) or not currency.strip():
         raise ValueError("currency es obligatoria (por ejemplo, MXN o USD).")
-    if not isinstance(period, str) or not period.strip():
-        raise ValueError("period es obligatorio (por ejemplo, 2026-10).")
+    if not isinstance(period, str) or not _PERIOD_RE.match(period.strip()):
+        raise ValueError("period debe tener formato YYYY-MM (por ejemplo, 2026-10).")
+    if trace_id is not None:
+        if not isinstance(trace_id, str) or not re.match(r"^[0-9a-f]{32}$", trace_id) or trace_id == "0" * 32:
+            raise ValueError("trace_id debe ser un W3C trace ID hexadecimal de 32 caracteres.")
     revenue = _nonnegative_finite("revenue_received", revenue_received)
     costs = _nonnegative_finite("operating_costs", operating_costs)
     obligations_value = _nonnegative_finite("obligations", obligations)
@@ -40,8 +64,9 @@ def evaluate_economic_cycle(*, revenue_received: float, operating_costs: float, 
     distributable = max(0.0, net_surplus)
     allocations = {key: round(distributable * rate, 2) for key, rate in parsed_rates.items()}
     allocations["reinvestment"] = round(allocations["reinvestment"] + round(distributable - sum(allocations.values()), 2), 2)
-    return {
+    result = {
         "schema_version": "1.0",
+        "trace_id": trace_id,
         "status": "surplus_available" if net_surplus > 0 else ("break_even" if math.isclose(net_surplus, 0.0, abs_tol=0.005) else "deficit"),
         "currency": currency.strip().upper(), "period": period.strip(),
         "basis": "verified_received_revenue_minus_costs_obligations_and_fair_compensation",
@@ -54,3 +79,10 @@ def evaluate_economic_cycle(*, revenue_received: float, operating_costs: float, 
         "value_created_measurement": "not_provided", "social_impact_measurement": "not_provided",
         "money_moved": False, "payments_executed": False, "accounting_advice": False,
     }
+    # Sello criptográfico: hash de todo el resultado excepto el propio hash.
+    canonical = json.dumps(
+        {k: v for k, v in result.items() if k != "economic_feedback_hash"},
+        sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False,
+    ).encode("utf-8")
+    result["economic_feedback_hash"] = hashlib.sha256(canonical).hexdigest()
+    return result

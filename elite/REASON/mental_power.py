@@ -1,4 +1,9 @@
-"""Bounded cognitive-load estimate for the endocrine decision layer."""
+"""Medidor de Carga Mental (Eje HPA).
+
+Calcula la carga cognitiva combinando el estrés (cortisol) y la sorpresa
+(free_energy). Este valor es el que se muestra en el blueprint como
+"Carga Mental" dentro del Modo Protección.
+"""
 
 
 def evaluate_stress(cortisol: float, free_energy: float) -> float:

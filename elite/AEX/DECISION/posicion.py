@@ -1,4 +1,9 @@
-"""Hysteresis filter for noisy action scores."""
+"""Histéresis Sináptica (Filtro de Ruido).
+
+Aplica una banda muerta a las decisiones. Si la señal es débil, mantiene
+la decisión anterior. Evita que la neurona motora dispare compulsivamente
+ante el ruido del mercado (chattering).
+"""
 
 
 def decision_con_histeresis(

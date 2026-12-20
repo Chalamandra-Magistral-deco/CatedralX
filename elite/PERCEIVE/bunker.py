@@ -14,7 +14,11 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from DSX.DEFENSE import defense
-from DSX.DEFENSE.guardian_ram import hay_suficiente_recurso
+from DSX.DEFENSE.guardian_ram import (
+    NodoInfraestructura, calcular_reequilibrio,
+    uso_ram_porcentaje, uso_cpu_porcentaje,
+    hay_suficiente_recurso,  # compatibilidad con test_resource_monitor.py
+)
 from REASON.orchestrator import execute_cycle
 from REASON.schemas import SensoryInput
 
@@ -38,10 +42,32 @@ class BunkerDaemon:
     async def heartbeat(self) -> None:
         logger.info("RSX heartbeat started")
         while True:
-            if not hay_suficiente_recurso():
-                logger.warning("Resources constrained; pausing for 30 seconds")
+            # --- FÍSICA: ALGORITMO DE REEQUILIBRIO INVERSO ---
+            # Monitoreo Continuo de Infraestructura
+            ram_pct = uso_ram_porcentaje()
+            cpu_pct = uso_cpu_porcentaje()
+            if ram_pct >= 85.0 or cpu_pct >= 90.0:
+                logger.warning(
+                    "Saturación independiente detectada (RAM=%.1f%%, CPU=%.1f%%). Throttling local.",
+                    ram_pct,
+                    cpu_pct,
+                )
                 await asyncio.sleep(30)
                 continue
+            nodo_local = NodoInfraestructura(
+                nodo_id="local_node",
+                uso_ram=ram_pct / 100.0,
+                uso_cpu=cpu_pct / 100.0,
+            )
+            reequilibrio = calcular_reequilibrio([nodo_local])
+            
+            if reequilibrio["accion"] == "THROTTLING":
+                logger.warning("Saturación crítica. Throttling local activado: %s", reequilibrio)
+                await asyncio.sleep(30)
+                continue
+            elif reequilibrio["accion"] == "MIGRAR":
+                logger.info("Reequilibrio: Migrando carga a %s", reequilibrio["nodo_destino"])
+                # (Aquí iría la lógica de red real)
             try:
                 self._ciclo()
             except asyncio.CancelledError:

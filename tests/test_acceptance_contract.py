@@ -345,7 +345,15 @@ def _run_real_orchestrator_cycle(monkeypatch, tmp_path, *, provider=None, panic=
 def test_acceptance_real_orchestrator_blocks_missing_fex_and_aex_handoff(monkeypatch, tmp_path):
     state, package = _run_real_orchestrator_cycle(monkeypatch, tmp_path, provider=None)
     policy = package["cognicion"]["operational_policy"]
-    assert state.decision == "buy"
+    
+    # FAIL-CLOSED VERIFICATION:
+    # El motor financiero pudo haber emitido "buy", pero como no hay FEX provider,
+    # el Orquestador debe forzar el "hold" por seguridad.
+    assert state.decision == "hold", "El sistema debió bloquear la decisión por falta de FEX"
+    assert policy["hard_block"] is True, "El sistema debió activar el bloqueo duro"
+    # El sistema tiene múltiples capas de Fail-Closed. Puede bloquearse por falta de FEX
+    # o por inhibición neural (si el flujo GABA es mayor al Glutamato en los datos mock).
+    assert policy["status"] in ["hold_for_review", "neural_inhibition"], "El estado debió quedar bloqueado por seguridad"
     assert policy["fex_report_status"] == "missing_fail_closed"
     assert policy["dsx_final_gate"]["blocked"] is True
     assert "sustainability_report_missing" in policy["dsx_final_gate"]["reasons"]

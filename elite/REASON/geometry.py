@@ -1,4 +1,9 @@
-"""Topological market regime from anharmonic structure and gyroscope dynamics."""
+"""Topological market regime (Conciencia Fractal).
+
+Determina el régimen del mercado (HIPERBOLICO, ELIPTICO, PARABOLICO)
+utilizando la estructura anarmónica y la dinámica del giroscopio.
+Este régimen dicta el estado afectivo del organismo (Calma, Estrés, Euforia).
+"""
 
 from typing import Any
 

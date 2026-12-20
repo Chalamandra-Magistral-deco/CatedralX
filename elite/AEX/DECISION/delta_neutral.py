@@ -1,4 +1,9 @@
-"""Delta-neutral hedge recommendations for the execution layer."""
+"""Mecanismo de Defensa (Homeostasis Direccional).
+
+Calcula el delta neto de una posición y recomienda coberturas (hedges)
+para neutralizarlo. Es el equivalente biológico a mantener el equilibrio
+físico ante un empujón externo, evitando caídas por movimientos bruscos.
+"""
 
 import time
 from typing import Any

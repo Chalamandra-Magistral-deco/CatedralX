@@ -1,9 +1,8 @@
-"""
-Shannon entropy over categorical observations, measured in bits.
-Chalamandra Magistral DecoX · CatedralX
+"""Entropía de Información (Caos de Shannon).
 
-Mide la incertidumbre o diversidad de un conjunto de observaciones.
-Mayor valor = más desorden / menos predecible.
+Mide la incertidumbre y el desorden de las observaciones del mercado.
+Una alta entropía indica ruido; una baja entropía indica una estructura
+clara y predecible (orden biológico).
 """
 from __future__ import annotations
 

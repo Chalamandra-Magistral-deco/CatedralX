@@ -1,0 +1,61 @@
+# Template only: replace every @PLACEHOLDER@ before installing as a systemd unit.
+[Unit]
+Description=Reconcile signed venous feedback from Agents into CatedralX ledger
+Documentation=file://@CATEDRALX_ROOT@/docs/CONTRATO_ARQUITECTONICO.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=@CONFIG_FILE@
+ConditionPathIsDirectory=@STATE_DIR@
+
+[Service]
+Type=oneshot
+User=@SERVICE_USER@
+Group=@SERVICE_GROUP@
+WorkingDirectory=@CATEDRALX_ROOT@
+EnvironmentFile=@CONFIG_FILE@
+# Requiere CHALAMANDRA_VENOUS_PUBLIC_KEY (hex 64) en @CONFIG_FILE@ para
+# verificar las firmas Ed25519 de los eventos venosos de Agents.
+# Debe ser distinta de CHALAMANDRA_VERIFIER_PUBLIC_KEY: el verifier autoriza
+# decisiones; la clave venosa solo autentica el retorno de ejecución.
+# Sin fallback al verifier: si falta o coincide, el servicio falla cerrado.
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 @CATEDRALX_ROOT@/elite/bin/reconcile_venous_feedback.py \
+    --venous-file @STATE_DIR@/impact_cycle.jsonl.venous.jsonl \
+    --ledger-path @STATE_DIR@/impact_cycle.jsonl
+TimeoutStartSec=45s
+TimeoutStopSec=15s
+Restart=no
+
+# --- Hardening (idéntico al dispatch) ---
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+UMask=0077
+ReadWritePaths=@STATE_DIR@
+
+# --- Logs ---
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=catedralx-venous
+
+[Install]
+WantedBy=multi-user.target

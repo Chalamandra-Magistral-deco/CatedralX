@@ -1,6 +1,6 @@
 {
-  "sagrada_version": "4.4",
-  "estado": "Snapshot estructural de main anclado al commit de origen indicado (corregido 2026-11-23 tras verificación directa de archivos y ejecución real de la suite); no equivale a un HEAD posterior ni demuestra despliegue operativo.",
+  "sagrada_version": "4.5",
+  "estado": "Snapshot estructural de main anclado al commit de origen indicado (corregido 2026-12-14 tras verificación directa de archivos y ejecución real de la suite); no equivale a un HEAD posterior ni demuestra despliegue operativo.",
   "fuente_de_verdad": {
     "repositorio": "Chalamandra-Magistral-deco/CatedralX",
     "rama": "main",
@@ -8,8 +8,8 @@
     "tree_sha": null,
     "tree_entries": 217,
     "tracked_files": 185,
-    "python_files": 126,
-    "captured_at": "2026-11-23",
+    "python_files": 160,
+    "captured_at": "2026-12-14",
     "conteo_scope": "Snapshot recursivo no truncado del árbol Git del commit indicado; tree_entries incluye archivos y directorios versionados; tracked_files cuenta blobs; python_files cuenta archivos .py. Los commits documentales posteriores pueden mover HEAD sin cambiar este inventario de código.",
     "nota_version_4_4": "Corrige contra la versión 4.3: completa las listas de archivos de RSX/SCX/CONTRACTS/CLI (que en 4.3 eran selecciones parciales, no inventarios exhaustivos, excepto en MCX y DSX que ya eran completas) y actualiza el conteo de pruebas al valor real ejecutado en este commit. tree_sha queda sin verificar en esta pasada (no se recalculó por separado) — regenerar si se necesita con exactitud."
   },
@@ -196,7 +196,7 @@
     "docker": "Imagen CLI puntual; ejecuta catedral status y termina.",
     "compose": "Ejecución puntual; no publica puerto 5050 ni levanta API/Agents/worker.",
     "endpoint_loopback": "elite/bin/inyector-vitral existe como herramienta opcional en 127.0.0.1:5050; no forma parte del contenedor CLI.",
-    "ci": "407 pruebas ejecutadas y aprobadas por verificación directa (pytest) contra el commit 62c0214d63f24cc1f5d3670e703baa70c64f2315 el 2026-11-23. Build de imagen Docker y validación de docker-compose NO fueron re-ejecutados en esta pasada — ese dato se hereda sin reverificar del pipeline de GitHub Actions.",
+    "ci": "622 pruebas ejecutadas y aprobadas por verificación directa (pytest) contra el árbol de trabajo actual el 2026-12-14. Build de imagen Docker y validación de docker-compose NO fueron re-ejecutados en esta pasada — ese dato se hereda sin reverificar del pipeline de GitHub Actions.",
     "ci_nota_version_4_4": "354 pruebas en 4.3 (commit dd863ae9) y 372 en ESTADO_PRODUCCION.md son cifras correctas para sus propios commits, no errores — la suite creció 53 y 35 pruebas respectivamente desde entonces.",
     "trading_enabled": false,
     "orders_created": false,

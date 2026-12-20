@@ -1,7 +1,11 @@
-"""Append-only, human-governed cycle for value, impact, and reinvestment proposals.
+"""Lóbulo Frontal y Memoria a Largo Plazo (Ciclo Económico).
 
-This ledger records evidence and approvals; it does not move money, place orders,
-change model parameters, or claim causal impact from correlation alone.
+Libro mayor (ledger) de solo lectura que registra propuestas de valor, impacto
+y reinversión. Registra evidencia y aprobaciones humanas, asegurando que el
+organismo no olvide sus decisiones pasadas.
+
+--- ADVERTENCIA TÉCNICA ---
+No mueve dinero, no coloca órdenes ni cambia parámetros del modelo.
 """
 
 from __future__ import annotations

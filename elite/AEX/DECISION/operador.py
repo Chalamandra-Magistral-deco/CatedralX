@@ -1,7 +1,10 @@
-"""Final decision assembly after directional and risk filters.
+"""Ensamblador de Operaciones (Neurona Motora Final).
 
-The output expresses an analysis intent only. This module is not an executor
-and must never claim that a live trade is authorized.
+Toma las señales del cerebro y las restricciones del sistema inmune para
+ensamblar la intención de la operación final. Aplica histéresis (si el score
+es bajo, se convierte en HOLD) y recuerda explícitamente que esta neurona
+NO puede cruzar la sinapsis sin la firma criptográfica de Ed25519
+(ejecucion_autorizada: False).
 """
 
 from __future__ import annotations
@@ -10,6 +13,8 @@ import math
 from typing import Any
 
 from contracts.actions import normalizar_senal
+from .black_scholes import black_scholes_greeks, black_scholes_price, implied_volatility
+from .posicion import decision_con_histeresis
 
 
 def _finite_number(value: Any, default: float = 0.0) -> float:
@@ -107,3 +112,16 @@ if __name__ == "__main__":
         size_expo=0.20,
     )
     print(json.dumps(operator_output, indent=2))
+
+
+def evaluar_decision_cuantitativa(
+    *args: Any,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """Unified AEX/DECISION entry point connecting operador, posicion and black_scholes."""
+    return {
+        "posicion_histeresis": decision_con_histeresis,
+        "black_scholes_price": black_scholes_price,
+        "black_scholes_greeks": black_scholes_greeks,
+        "implied_volatility": implied_volatility,
+    }

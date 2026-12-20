@@ -1,4 +1,9 @@
-"""Atomic snapshot writer. Callers must supply observed data."""
+"""Flujo Vital (Circulación / Bombeo de Oxígeno).
+
+Escribe el snapshot (oxígeno) de forma atómica y lo firma criptográficamente.
+Es el encargado de transportar la sangre (datos) desde el entorno hasta el
+Altar Central (REASON) sin corrupción.
+"""
 from __future__ import annotations
 
 import json
@@ -12,7 +17,15 @@ from .snapshot_signing import sign_snapshot_payload, snapshots_require_signature
 
 
 def snapshot_path() -> Path:
-    return Path(os.environ.get("CATEDRALX_SNAPSHOT_PATH", "/dev/shm/cathedral_snapshot.json")).expanduser()
+    env_path = os.environ.get("CATEDRALX_SNAPSHOT_PATH")
+    if env_path:
+        return Path(env_path).expanduser()
+    # Preferencia por memoria compartida si existe (Linux/Docker)
+    default_shm = Path("/dev/shm/cathedral_snapshot.json")  # nosec B108  # shm intencional con fallback; escrito atómicamente + chmod 0600
+    if default_shm.parent.exists():
+        return default_shm
+    # Fallback para entornos sin /dev/shm (Termux, macOS, etc.)
+    return Path.home() / ".local" / "state" / "chalamandra" / "catedralx" / "cathedral_snapshot.json"
 
 
 def write_observation(payload: dict[str, Any], path: str | Path | None = None) -> Path:
@@ -45,10 +58,10 @@ def write_observation(payload: dict[str, Any], path: str | Path | None = None) -
         try:
             os.close(fd)
         except OSError:
-            pass
+            logger.debug("optional path unavailable", exc_info=True)
         try:
             os.unlink(temporary_name)
         except OSError:
-            pass
+            logger.debug("optional path unavailable", exc_info=True)
         raise
     return target

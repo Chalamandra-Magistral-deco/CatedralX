@@ -1,13 +1,8 @@
-"""
-Advanced transparent sentiment engine — domain-aware lexicon with intensifiers
-Chalamandra Magistral DecoX · CatedralX
+"""Corteza Sensorial Secundaria (Análisis de Sentimiento).
 
-Mejoras sobre la versión básica:
-  ✅ Palabras con peso diferente (no todas valen lo mismo)
-  ✅ Intensificadores: "sube mucho" pesa más que "sube"
-  ✅ Negaciones: "no sube" invierte el significado
-  ✅ Emojis y signos de exclamación aumentan intensidad
-  ✅ Puntuación desglosada + confianza
+Procesa textos crudos (noticias, redes) usando un léxico ponderado y reglas
+heurísticas (negaciones, intensificadores, emojis) para clasificar el
+sentimiento del mercado como Positivo, Neutro o Negativo.
 """
 from __future__ import annotations
 import re

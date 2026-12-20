@@ -1,8 +1,12 @@
-"""Virtual vanadium-flow-inspired resource battery for CatedralX.
+"""Tanque de ATP (Batería de Flujo de Vanadio Virtual).
 
-This is a software resource budget, not a physical/electrochemical battery.
-Energy units are abstract compute-budget units. Capacity and power are kept
-separate, and resources are never replenished without an explicit charge.
+Simula una batería de flujo redox para almacenar y distribuir la energía
+(recursos de cómputo) del organismo. Mantiene la separación entre capacidad
+y potencia, y nunca se recarga sin una orden explícita.
+
+--- ADVERTENCIA TÉCNICA ---
+Es un presupuesto de software, no una batería electroquímica real.
+Las unidades son abstractas.
 """
 from __future__ import annotations
 

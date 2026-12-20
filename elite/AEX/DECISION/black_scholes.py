@@ -1,4 +1,10 @@
-"""Black-Scholes option pricing and implied-volatility utilities."""
+"""Visión de Futuro (Cálculo de Griegas).
+
+Modelo matemático para calcular el precio teórico de las opciones y sus
+sensibilidades (Delta, Gamma, Theta, Vega). Permite anticipar el movimiento
+del mercado y medir la exposición al riesgo, funcionando como un órgano
+sensorial de visión a futuro.
+"""
 
 import math
 

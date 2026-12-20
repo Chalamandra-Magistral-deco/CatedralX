@@ -1,4 +1,9 @@
-"""Canonical external paths used by CatedralX components."""
+"""Rutas de Estado (Aislamiento del Estado Endócrino).
+
+Define la ubicación de hormonas.json. El archivo debe vivir fuera del
+repositorio de código para proteger la soberanía del estado químico
+frente a modificaciones accidentales.
+"""
 from __future__ import annotations
 
 import os
