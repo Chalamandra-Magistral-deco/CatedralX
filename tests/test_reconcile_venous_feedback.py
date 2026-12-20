@@ -74,3 +74,88 @@ def test_rejects_tampered_payload():
     event = signed_event(VENOUS_KEY)
     event["payload"]["outcome"] = "rejected"
     assert module.verify_venous_event(event) is False
+
+def _ledger_row(event_type, payload):
+    return {
+        "schema_version": 1,
+        "event_id": f"test-{event_type}",
+        "cycle_id": "cycle-test-001",
+        "event_type": event_type,
+        "recorded_at_epoch": 1760000000,
+        "payload": payload,
+        "controls": {"money_moved": False},
+    }
+
+def _run_cli(monkeypatch, capsys, tmp_path, ledger_rows, venous_events):
+    import sys
+    ledger = tmp_path / "impact_cycle.jsonl"
+    venous = tmp_path / "impact_cycle.jsonl.venous.jsonl"
+    ledger.write_text(
+        "".join(json.dumps(r) + "\n" for r in ledger_rows), encoding="utf-8"
+    )
+    venous.write_text(
+        "".join(json.dumps(e) + "\n" for e in venous_events), encoding="utf-8"
+    )
+    before = ledger.read_bytes()
+    monkeypatch.setattr(sys, "argv", [
+        "reconcile_venous_feedback.py",
+        "--venous-file", str(venous),
+        "--ledger-path", str(ledger),
+    ])
+    code = module.main()
+    result = json.loads(capsys.readouterr().out)
+    return code, result, ledger, before
+
+VERIFY_PAYLOAD = {
+    "evidence": "e", "result": "r",
+    "verified_at": "2026-12-20T00:00:00+00:00",
+}
+FEEDBACK_PAYLOAD = {"lesson": "l", "next_action": "n"}
+
+def _venous_pair():
+    return [
+        signed_event(VENOUS_KEY, event_type="verify", payload=dict(VERIFY_PAYLOAD)),
+        signed_event(VENOUS_KEY, event_type="feedback", payload=dict(FEEDBACK_PAYLOAD)),
+    ]
+
+def test_cli_rerun_is_idempotent(monkeypatch, capsys, tmp_path):
+    rows = [
+        _ledger_row("verify", dict(VERIFY_PAYLOAD)),
+        _ledger_row("feedback", dict(FEEDBACK_PAYLOAD)),
+    ]
+    code, result, ledger, before = _run_cli(
+        monkeypatch, capsys, tmp_path, rows, _venous_pair()
+    )
+    assert code == 0
+    assert result["applied"] == 0
+    assert result["skipped_idempotent"] == 2
+    assert result["errors"] == []
+    assert ledger.read_bytes() == before
+
+def test_cli_conflict_on_different_payload(monkeypatch, capsys, tmp_path):
+    rows = [
+        _ledger_row("verify", dict(VERIFY_PAYLOAD)),
+        _ledger_row("feedback", {"lesson": "otra", "next_action": "n"}),
+    ]
+    code, result, ledger, before = _run_cli(
+        monkeypatch, capsys, tmp_path, rows, _venous_pair()
+    )
+    assert code == 1
+    assert result["skipped_idempotent"] == 1
+    assert result["conflicts"] == 1
+    assert result["errors"] == ["line_2_conflict"]
+    assert ledger.read_bytes() == before
+
+def test_cli_duplicate_line_in_same_file(monkeypatch, capsys, tmp_path):
+    rows = [_ledger_row("authorize", {"approved": True})]
+    event = signed_event(
+        VENOUS_KEY, event_type="verify", payload=dict(VERIFY_PAYLOAD)
+    )
+    code, result, ledger, before = _run_cli(
+        monkeypatch, capsys, tmp_path, rows, [event, dict(event)]
+    )
+    assert code == 0
+    assert result["applied"] == 1
+    assert result["skipped_idempotent"] == 1
+    lines = [json.loads(l) for l in ledger.read_text().splitlines() if l.strip()]
+    assert [r["event_type"] for r in lines] == ["authorize", "verify"]

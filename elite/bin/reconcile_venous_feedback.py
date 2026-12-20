@@ -88,6 +88,17 @@ def main() -> int:
     )
 
     ledger_path = args.ledger_path or default_ledger_path()
+    existing_events: dict[tuple[str, str], dict] = {}
+    if ledger_path.exists():
+        with ledger_path.open("r", encoding="utf-8") as lf:
+            for raw in lf:
+                if not raw.strip():
+                    continue
+                row = json.loads(raw)
+                cid = row.get("cycle_id")
+                etype = row.get("event_type")
+                if isinstance(cid, str) and isinstance(etype, str):
+                    existing_events[(cid, etype)] = row.get("payload", {})
     applied = 0
     skipped = 0
     conflicts = 0
@@ -114,6 +125,14 @@ def main() -> int:
             if not isinstance(event_type, str) or not event_type or not isinstance(payload, dict):
                 errors.append(f"line_{line_num}_invalid_payload")
                 continue
+            key = (cycle_id, event_type)
+            if key in existing_events:
+                if existing_events[key] == payload:
+                    skipped += 1
+                else:
+                    conflicts += 1
+                    errors.append(f"line_{line_num}_conflict")
+                continue
             try:
                 result = registrar_evento(
                     event_type,
@@ -122,6 +141,7 @@ def main() -> int:
                     cycle_id=cycle_id,
                 )
                 if isinstance(result, str) and result == cycle_id:
+                    existing_events[key] = payload
                     applied += 1
                 elif isinstance(result, dict):
                     status = result.get("status")
