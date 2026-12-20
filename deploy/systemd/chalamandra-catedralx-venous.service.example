@@ -13,8 +13,11 @@ User=@SERVICE_USER@
 Group=@SERVICE_GROUP@
 WorkingDirectory=@CATEDRALX_ROOT@
 EnvironmentFile=@CONFIG_FILE@
-# Requiere CHALAMANDRA_VERIFIER_PUBLIC_KEY (hex 64) en @CONFIG_FILE@ para
-# verificar las firmas Ed25519 de los eventos venosos.
+# Requiere CHALAMANDRA_VENOUS_PUBLIC_KEY (hex 64) en @CONFIG_FILE@ para
+# verificar las firmas Ed25519 de los eventos venosos de Agents.
+# Debe ser distinta de CHALAMANDRA_VERIFIER_PUBLIC_KEY: el verifier autoriza
+# decisiones; la clave venosa solo autentica el retorno de ejecución.
+# Sin fallback al verifier: si falta o coincide, el servicio falla cerrado.
 Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=/usr/bin/python3 @CATEDRALX_ROOT@/elite/bin/reconcile_venous_feedback.py \

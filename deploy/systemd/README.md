@@ -18,7 +18,8 @@ Do not install these examples verbatim, and do not assume any former VM, usernam
 
 `chalamandra-catedralx-venous.service.example` + `chalamandra-catedralx-venous.timer.example` are templates, not installable units. Same placeholder rules as dispatch, plus:
 
-- `@CONFIG_FILE@` must also contain `CHALAMANDRA_VERIFIER_PUBLIC_KEY` (hex 64) for Ed25519 verification. Without it, every event is rejected as `signature_invalid`.
+- `@CONFIG_FILE@` must also contain `CHALAMANDRA_VENOUS_PUBLIC_KEY` (hex 64) for Ed25519 verification of Agents venous events. It must differ from `CHALAMANDRA_VERIFIER_PUBLIC_KEY`; there is no fallback to the verifier key.
+- Without `CHALAMANDRA_VENOUS_PUBLIC_KEY`, or if it matches the verifier key, the service fails closed with `venous_key_config_invalid` before touching the ledger.
 - Input: `@STATE_DIR@/impact_cycle.jsonl.venous.jsonl` (written by Agents, one signed JSON per line).
 - Ledger: `@STATE_DIR@/impact_cycle.jsonl`.
 - Script: `elite/bin/reconcile_venous_feedback.py` verifies each signature, then calls `registrar_evento` with `applied` / `skipped_idempotent` / `conflict`.
