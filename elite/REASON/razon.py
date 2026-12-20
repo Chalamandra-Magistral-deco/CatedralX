@@ -23,7 +23,6 @@ from PERCEIVE.data_feeder import snapshot_path
 from PERCEIVE.percepcion import from_snapshot
 
 from REASON.orchestrator import execute_cycle
-from REASON.economic_feedback import evaluate_economic_cycle
 
 
 def _no_cycle(reason: str) -> int:
