@@ -1,0 +1,1113 @@
+# K — Interface Frontier: CatedralX ↔ Agents
+
+Generated: 2026-12-19T23:47:43Z
+
+**Expediente 3** — separate universe. Do NOT merge with Expedientes 0, 1, 2.
+
+## Caveats
+
+- Reports literal string matches only.
+- Does NOT verify runtime behavior, permissions, contracts, or authorization.
+- Absence of findings = not found in filesystem scan, NOT 'does not exist'.
+- All findings require manual review before any interface claim.
+- Expediente 3. Separate universe. Must NOT be merged with Expedientes 0/1/2.
+
+## Universes
+
+- CatedralX: `/data/data/com.termux/files/home/chalamandra/repos/CatedralX` — exists: **True**
+- Agents:   `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine` — exists: **True**
+
+## Summary
+
+- Files scanned (CatedralX): **201**
+- Files scanned (Agents): **180**
+- Total matches: **534**
+  - DEFINITE: **111**
+  - PROBABLE: **423**
+  - CatedralX → Agents: **119**
+  - Agents → CatedralX: **415**
+- Distinct files with matches: **51**
+
+### CatedralX → Agents
+
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interface_frontier.py:24`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:121`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:122`
+  - `chalamandra-agent-engine`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:121`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/task_contracts.py`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:122`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/core/worker_loop.py`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:70`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:71`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:72`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:218`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:219`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:220`
+  - `chalamandra-agent-engine`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:70`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/crypto_signer.py`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:71`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/verifier/independent_acceptance_verifier.py`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:72`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/acceptance_store.py`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:218`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/verifier/independent_acceptance_verifier.py`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:219`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/crypto_signer.py`
+- **PROBABLE** `url_repo_agent_engine` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/docs/CONTRATO_DECISION_RESULT_ACCEPTANCE.md:220`
+  - `https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/acceptance_store.py`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/auditoria/ECOSISTEMA_CHALAMANDRA_v1.json:7`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/auditoria/ECOSISTEMA_CHALAMANDRA_v1.json:65`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:13`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:31`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:38`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:45`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:52`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:59`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:66`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:73`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:80`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:87`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:94`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:101`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:108`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:115`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:122`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:129`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:136`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:143`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:150`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:157`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:164`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:171`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:178`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:185`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:192`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:199`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:206`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:213`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:220`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:227`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:234`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:241`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:248`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:255`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:262`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:269`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:276`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:283`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:290`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:297`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:304`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:311`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:318`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:325`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:332`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:339`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:346`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:353`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:360`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.json:367`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:18`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:34`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:36`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:38`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:40`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:42`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:44`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:46`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:48`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:50`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:52`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:54`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:56`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:58`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:60`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:62`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:64`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:66`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:68`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:70`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:74`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:76`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:78`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:80`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:82`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:84`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:86`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:88`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:90`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:92`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:94`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:96`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:98`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:100`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:102`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:104`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:106`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:108`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:110`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:112`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:114`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:116`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:118`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:120`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:122`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:124`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:126`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:128`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:130`
+  - `chalamandra-agent-engine`
+- **DEFINITE** `agent_engine_repo_name` — `/data/data/com.termux/files/home/chalamandra/repos/CatedralX/K_interfaz/K_interface_frontier.md:132`
+  - `chalamandra-agent-engine`
+
+### Agents → CatedralX
+
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/PROMPT_AGENTS.md:10`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/PROMPT_AGENTS.md:18`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/PROMPT_AGENTS.md:48`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/PROMPT_AGENTS.md:56`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/PROMPT_AGENTS.md:58`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:16`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:20`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:23`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:29`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:77`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:81`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:163`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:179`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/README.md:220`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:8`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:18`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:22`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:45`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:52`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:64`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:68`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:74`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:88`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docker-compose.yml:92`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:3`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:15`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:25`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:35`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:45`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:55`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:65`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:75`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:85`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:95`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:105`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:115`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:125`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:135`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:145`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:155`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:165`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:175`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:185`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:195`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:205`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:215`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:225`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:235`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:245`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:255`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:265`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:275`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:285`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:295`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:305`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:315`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:325`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:335`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:345`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:355`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:365`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:375`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:385`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:395`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:405`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:415`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:425`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:435`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:445`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:455`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:465`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:475`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:485`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/ambos_repos_grafo.json:495`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/catedralx_grafo.json:2`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/engine-tests.yml:21`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/engine-tests.yml:24`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/engine-tests.yml:26`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/engine-tests.yml:43`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/engine-tests.yml:45`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/engine-tests.yml:46`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:25`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:28`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:30`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:48`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:50`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:51`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:77`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:80`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:82`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:94`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:96`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:97`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:100`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:100`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:105`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:124`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:127`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:128`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:129`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:129`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:130`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:130`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:131`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:133`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:135`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:135`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/.github/workflows/release.yml:143`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/catedralx_feedback.py:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/catedralx_feedback.py:11`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/catedralx_feedback.py:37`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/catedralx_feedback.py:55`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/catedralx_feedback.py:181`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/catedralx_feedback.py:182`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/distribution_reconciler.py:7`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/distribution_store.py:4`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/task_contracts.py:3`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/task_contracts.py:10`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/task_contracts.py:252`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/task_contracts.py:294`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/task_contracts.py:314`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:11`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:216`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:679`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:912`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:939`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:951`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/api/server_loop.py:1170`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/contracts/README.md:12`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/contracts/README.md:13`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/contracts/fixtures/catedralx_decision_result.valid.json:4`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/agent_registry.py:68`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/agent_registry.py:80`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/master.py:7`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/master.py:117`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/master.py:174`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/master.py:192`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:7`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:53`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:58`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:59`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:60`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:60`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:64`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:67`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:79`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:82`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:107`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:111`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:124`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:171`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:204`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:286`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:375`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:413`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:433`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:476`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:493`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:506`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:512`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:515`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:521`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:647`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:808`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:829`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:837`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:840`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:850`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:855`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:858`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:918`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:1049`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:1088`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:1153`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/core/worker_loop.py:1157`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:6`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:71`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:76`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:95`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:97`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:101`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:102`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:104`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:116`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:126`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:135`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:136`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:138`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/build-candidate-images.sh:144`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:5`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:35`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:36`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:38`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:46`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:47`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/deploy/verify-running-provenance.sh:49`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:8`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:19`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:22`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:32`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:47`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:49`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:70`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:76`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:79`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:89`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:105`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:105`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:106`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:106`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:107`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md:107`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ESTADO_FAIL_CLOSED.md:7`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ESTADO_FAIL_CLOSED.md:23`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ESTADO_FAIL_CLOSED.md:25`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ESTADO_FAIL_CLOSED.md:30`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ESTADO_FAIL_CLOSED.md:33`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/ESTADO_FAIL_CLOSED.md:47`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:7`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:13`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:17`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:27`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:53`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:78`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:92`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOBERNANCE.md:101`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:21`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:27`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:39`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:58`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:61`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:63`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:63`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:63`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:63`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:72`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:80`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:91`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/INTEGRACION_GOVERNANCE.md:104`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:13`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:18`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:32`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:39`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:50`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:50`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:50`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:60`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:65`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:66`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:71`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/NEGENTROPIA_VALIDACION_2026-11-02.md:98`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/auditoria/CM-AUDIT-004_cognitive_state.md:38`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/auditoria/CM-AUDIT-007_debian_full.md:23`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/auditoria/CM-AUDIT-007_debian_full.md:27`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/docs/auditoria/CM-AUDIT-007_debian_full.md:48`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:6`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:34`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:40`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:46`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:56`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:62`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:74`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:96`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:103`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:106`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:116`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:130`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:146`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:170`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:180`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:183`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:204`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:264`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:312`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:448`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/pipeline/catedralx_tool.py:528`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:74`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:77`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:263`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:325`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:331`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:332`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:333`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/docker_business_e2e.py:334`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/reconcile_catedralx_feedback.py:2`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/scripts/reconcile_catedralx_feedback.py:11`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_acceptance_api.py:170`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_acceptance_api.py:190`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_acceptance_api.py:203`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_agent_registry.py:68`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_agent_registry.py:254`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:16`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:21`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:58`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:112`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:113`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:115`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:119`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:194`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:245`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:258`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:280`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:394`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_feedback.py:397`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:32`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:40`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:115`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:164`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:187`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:188`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:278`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:333`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:529`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:592`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_flow_integration.py:595`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:91`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:142`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:164`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:193`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:238`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:289`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:329`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_catedralx_tool.py:368`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:9`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:27`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:39`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:218`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:255`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:256`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:261`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:309`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:342`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:358`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_contract.py:375`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:20`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:24`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:101`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:115`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:116`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:117`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:164`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:171`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:253`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:282`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:283`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:284`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:416`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_end_to_end_catedralx_api.py:464`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:656`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:659`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:686`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:689`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:759`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:831`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:1149`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_http_api.py:1160`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e.py:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e.py:3`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e.py:141`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e.py:181`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e.py:277`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e.py:281`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e_subprocess.py:6`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e_subprocess.py:32`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e_subprocess.py:36`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e_subprocess.py:134`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_opportunity_e2e_subprocess.py:236`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_regression_bloqueo.py:1`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_regression_bloqueo.py:16`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_bus_concurrency.py:55`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_bus_concurrency.py:63`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_bus_concurrency.py:80`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:157`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:159`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:178`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:196`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:208`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:241`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:328`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:343`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:354`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:365`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:372`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:389`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:425`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_task_contracts.py:441`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:48`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:148`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:272`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:294`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:318`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:353`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:354`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:356`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:357`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:373`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:388`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:525`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:571`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:646`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:649`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:788`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:825`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:842`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:888`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:988`
+  - `catedralx`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/tests/test_worker_loop.py:1052`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/00_AUDITORIA/U1/U1_INVENTARIO_BASE.md:16`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/00_AUDITORIA/U1/U1_INVENTARIO_BASE.md:22`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/00_AUDITORIA/CM_AUDIT/U1_MODELO/02_MATRICES_MATEMATICAS.md:174`
+  - `CatedralX`
+- **PROBABLE** `catedralx_name` — `/data/data/com.termux/files/home/chalamandra/repos/chalamandra-agent-engine/00_AUDITORIA/CM_AUDIT/U1_MODELO/02_MATRICES_MATEMATICAS.md:187`
+  - `CatedralX`
+
+## What this report does NOT claim
+
+- Interface certified: **no**.
+- Runtime behavior verified: **no**.
+- Permissions verified: **no**.
+- Contracts verified: **no**.
+- Absence of findings = absence of interface: **no**.
+- Mergeable with Expedientes 0/1/2: **no**.
+
