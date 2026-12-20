@@ -159,3 +159,10 @@ def test_cli_duplicate_line_in_same_file(monkeypatch, capsys, tmp_path):
     assert result["skipped_idempotent"] == 1
     lines = [json.loads(l) for l in ledger.read_text().splitlines() if l.strip()]
     assert [r["event_type"] for r in lines] == ["authorize", "verify"]
+
+
+def test_rejects_non_dict_event():
+    """P2 #1: no crash si event no es dict. Cualquier JSON válido no-objeto."""
+    key = VENOUS_KEY.verify_key
+    for bad in (None, "str", 42, [], {}, 3.14):
+        assert module.verify_venous_event(bad, verify_key=key) is False
