@@ -62,6 +62,15 @@ def main() -> int:
     economic_data = snapshot.get("ECONOMIC_DATA")
     economic_feedback = None
     if isinstance(economic_data, dict):
+        # Fail-closed: verify_snapshot_signature() solo autentica PERCEIVE.
+        # Hasta que ECONOMIC_DATA esté cubierto por la firma, no calcular excedente.
+        economic_feedback = {
+            "status": "blocked",
+            "reason": "economic_data_unauthenticated",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+    elif False:
         try:
             economic_feedback = evaluate_economic_cycle(
                 revenue_received=float(economic_data.get("revenue_received", 0)),

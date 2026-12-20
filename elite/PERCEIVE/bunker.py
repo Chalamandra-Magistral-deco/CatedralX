@@ -44,10 +44,20 @@ class BunkerDaemon:
         while True:
             # --- FÍSICA: ALGORITMO DE REEQUILIBRIO INVERSO ---
             # Monitoreo Continuo de Infraestructura
+            ram_pct = uso_ram_porcentaje()
+            cpu_pct = uso_cpu_porcentaje()
+            if ram_pct >= 85.0 or cpu_pct >= 90.0:
+                logger.warning(
+                    "Saturación independiente detectada (RAM=%.1f%%, CPU=%.1f%%). Throttling local.",
+                    ram_pct,
+                    cpu_pct,
+                )
+                await asyncio.sleep(30)
+                continue
             nodo_local = NodoInfraestructura(
                 nodo_id="local_node",
-                uso_ram=uso_ram_porcentaje() / 100.0,
-                uso_cpu=uso_cpu_porcentaje() / 100.0
+                uso_ram=ram_pct / 100.0,
+                uso_cpu=cpu_pct / 100.0,
             )
             reequilibrio = calcular_reequilibrio([nodo_local])
             
