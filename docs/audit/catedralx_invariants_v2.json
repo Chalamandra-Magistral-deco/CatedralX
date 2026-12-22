@@ -105,7 +105,7 @@
           261
         ],
         "field": "automatic_retraining",
-        "note": "Ruta canónica del invariante es elite/FEX/FEEDBACK/user_feedback.py. elite/bin/user_feedback.py:68 también contiene automatic_retraining=False pero las líneas citadas como evidencia (127, 162, 261) solo existen en FEX/FEEDBACK — sin ambigüedad de ubicación para las líneas específicas."
+        "note": "Líneas 127, 162, 261 contienen automatic_retraining=False. Líneas 128 y 262 son trading_enabled (K1-FEX-TRADE)."
       }
     },
     {
