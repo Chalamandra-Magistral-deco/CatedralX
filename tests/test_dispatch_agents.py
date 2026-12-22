@@ -212,6 +212,12 @@ def _write_approved_cycle(path: Path, cycle_id: str, *, approved: bool = True) -
                 "cycle_id": cycle_id,
                 "event_type": kind,
                 "payload": payload,
+                "controls": {
+                    "human_approval_required": kind == "authorize",
+                    "money_moved": False,
+                    "trading_enabled": False,
+                    "automatic_retraining": False,
+                },
             }) + "\n"
             for index, (kind, payload) in enumerate(events)
         ),
@@ -245,6 +251,7 @@ def test_load_authorized_proposal_from_catedralx_ledger(tmp_path, trusted_cycle_
     assert proposal["authorization"]["identity_verified"] is True
     assert proposal["authorization"]["approver"] == "owner-test"
     assert "identity_assertion" not in proposal["authorization"]
+    assert proposal["trading_enabled"] is False
     assert proposal["execution_boundary"]["independent_acceptance_required"] is True
     assert "ad_spend" in proposal["execution_boundary"]["prohibited"]
 
