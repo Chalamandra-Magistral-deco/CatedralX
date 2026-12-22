@@ -4,7 +4,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import gzip
-import json
 import time
 import pytest
 from elite.REASON.log_rotation import rotate_jsonl, prune_archives
