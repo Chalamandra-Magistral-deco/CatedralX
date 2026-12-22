@@ -77,6 +77,33 @@ def _number(value: Any, field: str) -> float:
     return result
 
 
+def _reject_trading_enabled_claims(value: Any, path: str = "payload") -> None:
+    """Reject caller-supplied trading claims; controls are system-owned."""
+    pending: list[tuple[Any, str]] = [(value, path)]
+    seen: set[int] = set()
+    while pending:
+        current, current_path = pending.pop()
+        if isinstance(current, dict):
+            if id(current) in seen:
+                continue
+            seen.add(id(current))
+            for key, item in current.items():
+                item_path = f"{current_path}.{key}"
+                if key == "trading_enabled" and item is not False:
+                    raise ValueError(
+                        f"{item_path} no puede declarar trading_enabled distinto de False."
+                    )
+                pending.append((item, item_path))
+        elif isinstance(current, (list, tuple)):
+            if id(current) in seen:
+                continue
+            seen.add(id(current))
+            pending.extend(
+                (item, f"{current_path}[{index}]")
+                for index, item in enumerate(current)
+            )
+
+
 def _read(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
@@ -241,6 +268,7 @@ def registrar_evento(
         raise ValueError("event_type debe ser uno de: " + ", ".join(EVENTS))
     if not isinstance(payload, dict):
         raise TypeError("payload debe ser un objeto.")
+    _reject_trading_enabled_claims(payload)
     target = Path(path).expanduser() if path else ledger_path()
     records = _read(target)
     identifier = _text(cycle_id, "cycle_id") if cycle_id else str(uuid.uuid4())
@@ -403,6 +431,25 @@ def cargar_propuesta_autorizada(path: str | Path, cycle_id: str) -> dict[str, An
         raise ValueError("El ciclo contiene un payload inválido")
     if not isinstance(authorization, dict):
         raise ValueError("El ciclo contiene un payload inválido")
+    for index, event in enumerate(events):
+        try:
+            _reject_trading_enabled_claims(
+                event, path=f"events[{index}]"
+            )
+        except ValueError as exc:
+            raise PermissionError(
+                f"Despacho bloqueado: {exc}"
+            ) from exc
+
+        controls = event.get("controls")
+        if (
+            not isinstance(controls, dict)
+            or controls.get("trading_enabled") is not False
+        ):
+            raise PermissionError(
+                "Despacho bloqueado: cada evento debe declarar "
+                "controls.trading_enabled=False"
+            )
     if authorization.get("approved") is not True:
         raise ValueError("La propuesta no cuenta con autorización humana explícita")
     for field in ("metric", "source", "period", "unit", "formula", "observed_at"):
@@ -471,6 +518,7 @@ def cargar_propuesta_autorizada(path: str | Path, cycle_id: str) -> dict[str, An
         "assessment": dict(evaluation),
         "proposal": dict(proposal),
         "authorization": verified_authorization,
+        "trading_enabled": False,
         "execution_boundary": {
             "allowed": ["analysis", "research", "candidate_generation"],
             "prohibited": [

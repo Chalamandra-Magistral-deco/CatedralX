@@ -135,6 +135,142 @@ def test_cycle_requires_ordered_explicit_approval_and_stays_non_operational(tmp_
     )
 
 
+def test_registrar_rejects_trading_enabled_claims(tmp_path):
+    path = tmp_path / "impact.jsonl"
+    with pytest.raises(ValueError, match="trading_enabled"):
+        registrar_evento(
+            "measure",
+            {
+                "metric": "personas_atendidas",
+                "source": "registro_servicio_v1",
+                "period": "2026-Q3",
+                "unit": "personas",
+                "formula": "conteo_unico_de_personas",
+                "value": 120,
+                "observed_at": "2026-10-23T10:00:00Z",
+                "trading_enabled": True,
+            },
+            path,
+            cycle_id="cycle-trading-claim",
+        )
+    assert not path.exists()
+
+    cycle = measure(path)
+    registrar_evento(
+        "evaluate",
+        {"assessment": "Por debajo del objetivo", "evidence": "registro_servicio_v1"},
+        path,
+        cycle_id=cycle,
+    )
+    with pytest.raises(ValueError, match="trading_enabled"):
+        registrar_evento(
+            "propose",
+            {
+                "proposal": "Piloto de ampliación",
+                "expected_outcome": "Aumentar cobertura",
+                "verification_plan": "Medir conteo y coste por persona",
+                "nested": [{"trading_enabled": "false"}],
+            },
+            path,
+            cycle_id=cycle,
+        )
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    assert [row["event_type"] for row in rows] == ["measure", "evaluate"]
+
+
+def test_load_rejects_persisted_trading_enabled_claims(tmp_path, monkeypatch):
+    path = tmp_path / "impact.jsonl"
+    cycle = measure(path)
+    registrar_evento(
+        "evaluate",
+        {"assessment": "test", "evidence": "synthetic"},
+        path,
+        cycle_id=cycle,
+    )
+    registrar_evento(
+        "propose",
+        {
+            "proposal": "review only",
+            "expected_outcome": "candidate",
+            "verification_plan": "compare next period",
+        },
+        path,
+        cycle_id=cycle,
+    )
+    monkeypatch.setattr(
+        ordenes,
+        "APPROVER_IDENTITY_VERIFIER",
+        lambda assertion, ctx, val: {
+            "verified": True,
+            "subject": "comité",
+            "permissions": ["economic_cycle_authorize"],
+        },
+    )
+    registrar_evento(
+        "authorize",
+        {
+            "approved": True,
+            "approver": "comité",
+            "rationale": "Piloto acotado con revisión",
+            "identity_assertion": {"subject": "comité", "signature": "mock"},
+        },
+        path,
+        cycle_id=cycle,
+    )
+
+    loaded = cargar_propuesta_autorizada(path, cycle)
+    assert loaded["trading_enabled"] is False
+    original = [json.loads(line) for line in path.read_text().splitlines()]
+
+    def write_rows(rows):
+        path.write_text(
+            "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows)
+        )
+
+    mutations = [
+        lambda row: row["payload"].__setitem__("trading_enabled", True),
+        lambda row: row.__setitem__("trading_enabled", True),
+        lambda row: row["controls"].__setitem__("trading_enabled", True),
+    ]
+    for mutate in mutations:
+        rows = json.loads(json.dumps(original))
+        mutate(rows[-1])
+        rows[-1].pop("hash", None)
+        rows[-1].pop("prev_hash", None)
+        write_rows(rows)
+        with pytest.raises(PermissionError, match="trading_enabled"):
+            cargar_propuesta_autorizada(path, cycle)
+
+    rows = json.loads(json.dumps(original))
+    rows[2]["payload"]["nested"] = {"trading_enabled": True}
+    for row in rows:
+        row.pop("hash", None)
+        row.pop("prev_hash", None)
+    write_rows(rows)
+    with pytest.raises(PermissionError, match="trading_enabled"):
+        cargar_propuesta_autorizada(path, cycle)
+
+    control_mutations = [
+        lambda row: row.pop("controls"),
+        lambda row: row.__setitem__("controls", {}),
+        lambda row: row.__setitem__(
+            "controls", {"trading_enabled": None}
+        ),
+    ]
+    for mutate in control_mutations:
+        rows = json.loads(json.dumps(original))
+        mutate(rows[0])
+        for row in rows:
+            row.pop("hash", None)
+            row.pop("prev_hash", None)
+        write_rows(rows)
+        with pytest.raises(
+            PermissionError,
+            match=r"controls\.trading_enabled",
+        ):
+            cargar_propuesta_autorizada(path, cycle)
+
+
 def test_measure_requires_traceable_metric_and_timezone(tmp_path):
     with pytest.raises(ValueError, match="source"):
         registrar_evento(
