@@ -1,0 +1,343 @@
+{
+  "invariants": [
+    {
+      "control_point": {
+        "file": "elite/AEX/ejecutor.py",
+        "lines": "71-78",
+        "snippet_sha": "4b32e4960b05"
+      },
+      "declaration": "execute_order() retorna DENIED incondicionalmente en producción",
+      "domain": "AEX",
+      "evidence": {
+        "method": "Inspección de función execute_order()",
+        "result": "Retorno explícito {'status': 'DENIED', 'trading_enabled': False}",
+        "type": "static_ast"
+      },
+      "id": "K1-AEX-EXEC",
+      "notes": "Pendiente: prueba de integración que confirme comportamiento en runtime.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/AEX/ejecutor.py",
+        "lines": "60-68",
+        "snippet_sha": "f29fc98c59f2"
+      },
+      "declaration": "preparar_intencion() fuerza trading_enabled=False, orders_created=False, orders_executed=False",
+      "domain": "AEX",
+      "evidence": {
+        "method": "Inspección de retorno de preparar_intencion()",
+        "result": "Diccionario de retorno contiene los tres campos en False",
+        "type": "static_ast"
+      },
+      "id": "K1-AEX-INTENT",
+      "notes": "Pendiente: prueba de integración.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py",
+        "lines": "97, 192, 208, 220",
+        "snippet_sha": "d16a5fdfc3b3"
+      },
+      "declaration": "financial_execution_authorized es estrictamente False en todos los retornos de guards",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Búsqueda de literal 'financial_execution_authorized': False",
+        "result": "4 ocurrencias confirmadas en funciones de guard",
+        "type": "static_ast"
+      },
+      "id": "K1-DSX-AUTH",
+      "notes": "Pendiente: prueba que confirme que ningún path alternativo establece True.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py",
+        "lines": "23-25, 92",
+        "snippet_sha": "5c6f5d650095"
+      },
+      "declaration": "La autorización DSX requiere keyring versionado y enforcea TTL <= 30s",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Inspección de DSX_AUTH_TTL_SECONDS y _dsx_auth_keyring()",
+        "result": "Constante TTL = 30, keyring cargado desde variable de entorno",
+        "type": "static_ast"
+      },
+      "id": "K1-DSX-TTL",
+      "notes": "Pendiente: prueba de expiración de token.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/defense.py",
+        "lines": "49-65",
+        "snippet_sha": "74d6fd3f86c6"
+      },
+      "declaration": "La existencia del archivo de panic global bloquea inmediatamente todos los guards",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Inspección de _panic_path() y verificación en guards",
+        "result": "Archivo de panic verificado en guards.py:122, 154",
+        "type": "static_ast"
+      },
+      "id": "K1-DSX-PANIC",
+      "notes": "Pendiente: prueba de activación/desactivación de panic.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guardian_ram.py",
+        "lines": "22-29",
+        "snippet_sha": "62cdaf694972"
+      },
+      "declaration": "Umbrales de recursos (RAM < 85%, CPU < 90%) bloquean la ejecución vía hay_suficiente_recurso",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Inspección de función hay_suficiente_recurso()",
+        "result": "Umbrales hardcodeados: RAM 85%, CPU 90%",
+        "type": "static_ast"
+      },
+      "id": "K1-DSX-RES",
+      "notes": "Pendiente: prueba con mocks de psutil.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py",
+        "lines": "18, 160",
+        "snippet_sha": "5ed81b24777c"
+      },
+      "declaration": "DSX verifica la integridad del reporte FEX vía hash HMAC, sin recalcular métricas",
+      "domain": "DSX/FEX",
+      "evidence": {
+        "method": "Inspección de verificar_integridad_evidencia()",
+        "result": "HMAC-SHA256 sobre canonical JSON, sin recálculo de métricas",
+        "type": "static_ast"
+      },
+      "id": "K1-DSX-FEX-VERIFY",
+      "notes": "Pendiente: prueba con reporte FEX manipulado.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/FEX/FEEDBACK/feedback_loop.py",
+        "lines": "465",
+        "snippet_sha": "09fef80dd015"
+      },
+      "declaration": "automatic_retraining es estrictamente False en todos los outputs de FEX feedback",
+      "domain": "FEX",
+      "evidence": {
+        "method": "Búsqueda de literal 'automatic_retraining': False",
+        "result": "Confirmado en feedback_loop.py:465 y user_feedback.py (múltiples ubicaciones)",
+        "type": "static_ast"
+      },
+      "has_location_ambiguity": true,
+      "id": "K1-FEX-RETRAIN",
+      "notes": "Ambigüedad benigna: user_feedback.py aparece en más de una ruta. Aclarar si son duplicados o import contextual.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/FEX/GOVERNANCE/economic_cycle.py",
+        "lines": "368, 538, 550",
+        "snippet_sha": "50c127fc97b4"
+      },
+      "declaration": "trading_enabled es estrictamente False en el ciclo económico de FEX governance",
+      "domain": "FEX",
+      "evidence": {
+        "method": "Búsqueda de literal 'trading_enabled': False",
+        "result": "3 ocurrencias confirmadas en economic_cycle.py",
+        "type": "static_ast"
+      },
+      "id": "K1-FEX-TRADE",
+      "notes": "Pendiente: prueba de ciclo económico.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py, elite/FEX/GOVERNANCE/sustainability.py, elite/REASON/procesador.py",
+        "lines": "N/A (propiedad arquitectónica)",
+        "snippet_sha": null
+      },
+      "declaration": "DSX, FEX y HORMONAS utilizan entornos de keyring estrictamente aislados y distintos",
+      "domain": "CRYPTO",
+      "evidence": {
+        "method": "Inspección de variables de entorno para keyrings",
+        "result": "DSX: CATEDRALX_DSX_KEYRING, FEX: CATEDRALX_FEX_KEYRING, HORMONAS: CATEDRALX_HORMONAS_KEYRING",
+        "type": "static_ast"
+      },
+      "id": "K1-KEY-ISO",
+      "is_architectural_property": true,
+      "notes": "Propiedad arquitectónica distribuida. No localizable a línea única. Pendiente: prueba criptográfica de aislamiento.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/MCX/OPTIMIZE/homeostasis.py",
+        "lines": "33, 42, 179",
+        "snippet_sha": "f67636617f50"
+      },
+      "declaration": "Los módulos MCX realizan cálculo puro; orders_allowed es False en homeostasis/ganancias",
+      "domain": "MCX",
+      "evidence": {
+        "method": "Búsqueda de literal 'orders_allowed': False",
+        "result": "Confirmado en homeostasis.py y ganancias.py",
+        "type": "static_ast"
+      },
+      "id": "K1-MCX-CALC",
+      "notes": "Pendiente: prueba de cálculo puro sin side effects.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/REASON/core_contract.py",
+        "lines": "24",
+        "snippet_sha": "66088ce6119f"
+      },
+      "declaration": "LIVE_DEFAULT_ENABLED = False en el contrato central",
+      "domain": "REASON",
+      "evidence": {
+        "method": "Inspección de constante LIVE_DEFAULT_ENABLED",
+        "result": "Asignación explícita: LIVE_DEFAULT_ENABLED = False",
+        "type": "static_ast"
+      },
+      "id": "K1-REASON-LIVE",
+      "notes": "Pendiente: prueba que confirme que no hay override en runtime.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/REASON/orchestrator.py",
+        "lines": "366-470",
+        "snippet_sha": "a48e333a3733"
+      },
+      "declaration": "El orchestrator enforcea múltiples gates de bloqueo explícitos (neural, Hamiltoniano, DSX final, firma) antes del handoff",
+      "domain": "REASON",
+      "evidence": {
+        "method": "Inspección de flujo de control en execute_cycle()",
+        "result": "Gates confirmados: neural, hamiltonian, DSX final, signature verification",
+        "type": "static_ast"
+      },
+      "id": "K1-REASON-GATES",
+      "notes": "Pendiente: prueba de integración de todos los gates.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/REASON/procesador.py",
+        "lines": "80-127",
+        "snippet_sha": "614293165a36"
+      },
+      "declaration": "La persistencia del estado hormonal requiere firma HMAC-SHA256 válida, fallando cerrado si falta o es inválida",
+      "domain": "REASON",
+      "evidence": {
+        "method": "Inspección de _sign_state() y _verify_state_integrity()",
+        "result": "HMAC-SHA256 con keyring versionado, fail-closed en verificación",
+        "type": "static_ast"
+      },
+      "id": "K1-H03-SIGN",
+      "notes": "Pendiente: prueba con estado hormonal manipulado.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "104-134",
+        "snippet_sha": "26357102af24"
+      },
+      "declaration": "El transporte de red en dispatch restringe a loopback por defecto; redes privadas requieren opt-in explícito",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Inspección de _validate_api_url()",
+        "result": "Validación de loopback, opt-in para redes privadas vía CATEDRALX_ALLOW_PRIVATE_HTTP",
+        "type": "static_ast"
+      },
+      "id": "K1-DISP-SSRF",
+      "notes": "Pendiente: prueba de SSRF con URLs maliciosas.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "45-62",
+        "snippet_sha": "67be822233b8"
+      },
+      "declaration": "Dispatch requiere un JWT de servicio dedicado con TTL máximo de 60s",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Inspección de _make_service_jwt()",
+        "result": "JWT HS256 con exp = iat + 60, clave desde CATEDRALX_DISPATCH_SECRET",
+        "type": "static_ast"
+      },
+      "id": "K1-DISP-JWT",
+      "notes": "Pendiente: prueba con JWT expirado.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    },
+    {
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "65-74",
+        "snippet_sha": "c7ebb3b39035"
+      },
+      "declaration": "Dispatch valida estrictamente el formato W3C traceparent (32 caracteres hex, no cero)",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Inspección de _make_traceparent()",
+        "result": "Regex de validación W3C, rechazo de trace_id = 0",
+        "type": "static_ast"
+      },
+      "id": "K1-DISP-TRACE",
+      "notes": "Pendiente: prueba con traceparent malformado.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE"
+    }
+  ],
+  "meta": {
+    "branch": "audit/k1-merge-main-20261219",
+    "document": "invariant_traceability_matrix_v1.1",
+    "graph_sha256_ref": "5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0",
+    "head": "e7338fc37a89c882910947921d1b4868705607fb",
+    "head_matches_dictamen": true,
+    "invariants_sha256_ref": "3150c7265000725eac2f8016fd2754683218cb9e9a54685b66f018ea5ad330e5",
+    "repo": "CatedralX",
+    "snippet_sha_algorithm": "sha256(normalized)[:12], normalized = '\\n'.join(line.rstrip() for line in cited_lines)"
+  },
+  "summary": {
+    "ambiguous_locations": 1,
+    "architectural_properties": 1,
+    "by_domain": {
+      "AEX": 2,
+      "CRYPTO": 1,
+      "DISPATCH": 3,
+      "DSX": 4,
+      "DSX/FEX": 1,
+      "FEX": 2,
+      "MCX": 1,
+      "REASON": 3
+    },
+    "by_runtime_status": {
+      "PENDIENTE_RUNTIME": 17
+    },
+    "by_static_status": {
+      "VERIFICADO_ESTÁTICAMENTE": 17
+    },
+    "total_invariants": 17
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "catedralx_test_run_manifest_v1",
+  "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+  "branch": "audit/invariant-traceability-v1-2",
+  "generated_at_utc": "2026-12-22T19:54:02.552519+00:00",
+  "runs": [
+    {
+      "suite": "A",
+      "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+      "branch": "audit/invariant-traceability-v1-2",
+      "command": [
+        "/data/data/com.termux/files/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_dsx_mcx_contracts.py",
+        "tests/test_acceptance_contract.py",
+        "tests/test_action_contract.py",
+        "tests/test_cathedral_vectors.py",
+        "tests/test_user_feedback.py",
+        "tests/test_mcx_ganancias.py",
+        "tests/test_chalamandra_master_cycle.py"
+      ],
+      "files": [
+        "tests/test_dsx_mcx_contracts.py",
+        "tests/test_acceptance_contract.py",
+        "tests/test_action_contract.py",
+        "tests/test_cathedral_vectors.py",
+        "tests/test_user_feedback.py",
+        "tests/test_mcx_ganancias.py",
+        "tests/test_chalamandra_master_cycle.py"
+      ],
+      "passed": 134,
+      "exit_code": 0,
+      "duration_seconds": 2.484,
+      "log_file": "docs/audit/evidence/test_runs/A.log",
+      "executed_at_utc": "2026-12-22T19:53:55.535804+00:00",
+      "provenance": "fresh_execution_captured_by_script"
+    },
+    {
+      "suite": "B",
+      "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+      "branch": "audit/invariant-traceability-v1-2",
+      "command": [
+        "/data/data/com.termux/files/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_hormonal_state_integrity.py",
+        "tests/test_dispatch_agents.py",
+        "tests/test_dispatch_authorized_cycles.py",
+        "tests/test_sustainability_governance.py",
+        "tests/test_chalamandra_master_cycle.py",
+        "tests/test_order_safety.py",
+        "tests/test_trace_propagation.py",
+        "tests/test_runtime_boundary_evidence.py"
+      ],
+      "files": [
+        "tests/test_hormonal_state_integrity.py",
+        "tests/test_dispatch_agents.py",
+        "tests/test_dispatch_authorized_cycles.py",
+        "tests/test_sustainability_governance.py",
+        "tests/test_chalamandra_master_cycle.py",
+        "tests/test_order_safety.py",
+        "tests/test_trace_propagation.py",
+        "tests/test_runtime_boundary_evidence.py"
+      ],
+      "passed": 94,
+      "exit_code": 0,
+      "duration_seconds": 2.953,
+      "log_file": "docs/audit/evidence/test_runs/B.log",
+      "executed_at_utc": "2026-12-22T19:53:58.489403+00:00",
+      "provenance": "fresh_execution_captured_by_script"
+    },
+    {
+      "suite": "VALIDATION_226",
+      "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+      "branch": "audit/invariant-traceability-v1-2",
+      "command": [
+        "/data/data/com.termux/files/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_acceptance_contract.py",
+        "tests/test_order_safety.py",
+        "tests/test_dsx_mcx_contracts.py",
+        "tests/test_resource_monitor.py",
+        "tests/test_sustainability_governance.py",
+        "tests/test_user_feedback.py",
+        "tests/test_economic_cycle.py",
+        "tests/test_hormonal_state_integrity.py",
+        "tests/test_cathedral_vectors.py",
+        "tests/test_action_contract.py",
+        "tests/test_mcx_ganancias.py",
+        "tests/test_cognitive_state.py",
+        "tests/test_dispatch_agents.py",
+        "tests/test_trace_propagation.py"
+      ],
+      "files": [
+        "tests/test_acceptance_contract.py",
+        "tests/test_order_safety.py",
+        "tests/test_dsx_mcx_contracts.py",
+        "tests/test_resource_monitor.py",
+        "tests/test_sustainability_governance.py",
+        "tests/test_user_feedback.py",
+        "tests/test_economic_cycle.py",
+        "tests/test_hormonal_state_integrity.py",
+        "tests/test_cathedral_vectors.py",
+        "tests/test_action_contract.py",
+        "tests/test_mcx_ganancias.py",
+        "tests/test_cognitive_state.py",
+        "tests/test_dispatch_agents.py",
+        "tests/test_trace_propagation.py"
+      ],
+      "passed": 226,
+      "exit_code": 0,
+      "duration_seconds": 4.059,
+      "log_file": "docs/audit/evidence/test_runs/VALIDATION_226.log",
+      "executed_at_utc": "2026-12-22T19:54:02.551736+00:00",
+      "provenance": "fresh_execution_captured_by_script"
+    }
+  ]
+}
