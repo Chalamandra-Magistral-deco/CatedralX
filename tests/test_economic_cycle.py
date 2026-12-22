@@ -465,3 +465,14 @@ def test_ed25519_authorization_claims_nonce_once_and_reverifies_on_load(monkeypa
     path.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
     with pytest.raises(PermissionError, match="Ledger corrupto|no verificable"):
         cargar_propuesta_autorizada(path, cycle)
+
+
+@pytest.mark.parametrize(
+    "key",
+    ["tradingEnabled", "trading-enabled", "TRADING_ENABLED", "Trading Enabled"],
+)
+def test_registrar_rejects_trading_enabled_key_variants(tmp_path, key):
+    ledger = tmp_path / "ledger.jsonl"
+    with pytest.raises(ValueError, match="trading_enabled"):
+        registrar_evento("measure", {"nested": [{key: True}]}, path=ledger)
+    assert not ledger.exists()

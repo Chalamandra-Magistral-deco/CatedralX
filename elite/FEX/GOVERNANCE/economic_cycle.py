@@ -77,6 +77,13 @@ def _number(value: Any, field: str) -> float:
     return result
 
 
+def _is_trading_enabled_key(key: Any) -> bool:
+    """True para trading_enabled y variantes (camelCase, kebab, mayúsculas)."""
+    return isinstance(key, str) and "".join(
+        ch for ch in key.lower() if ch.isalnum()
+    ) == "tradingenabled"
+
+
 def _reject_trading_enabled_claims(value: Any, path: str = "payload") -> None:
     """Reject caller-supplied trading claims; controls are system-owned."""
     pending: list[tuple[Any, str]] = [(value, path)]
@@ -89,7 +96,7 @@ def _reject_trading_enabled_claims(value: Any, path: str = "payload") -> None:
             seen.add(id(current))
             for key, item in current.items():
                 item_path = f"{current_path}.{key}"
-                if key == "trading_enabled" and item is not False:
+                if _is_trading_enabled_key(key) and item is not False:
                     raise ValueError(
                         f"{item_path} no puede declarar trading_enabled distinto de False."
                     )
