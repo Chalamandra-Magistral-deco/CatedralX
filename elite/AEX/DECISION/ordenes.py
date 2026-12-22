@@ -13,9 +13,12 @@ que FEX/GOVERNANCE utiliza para autorizar ciclos económicos.
 
 import fcntl
 import json
+import logging
 import os
 import time
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 # Production must inject a trusted OIDC/IdP verifier. Never trust caller-supplied names.
 # CX-01b: Verificador Ed25519 real. El worker solo conoce la PUBLIC_KEY.

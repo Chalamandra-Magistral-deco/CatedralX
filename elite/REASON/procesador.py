@@ -3,6 +3,7 @@ import fcntl
 import hashlib
 import hmac
 import json
+import logging
 import os
 import tempfile
 from copy import deepcopy
@@ -13,6 +14,8 @@ from typing import Any
 import numpy as np
 
 from .state_paths import canonical_state_path
+
+logger = logging.getLogger(__name__)
 
 RUTA_HORMONAS = canonical_state_path()
 

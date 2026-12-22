@@ -7,6 +7,7 @@ Altar Central (REASON) sin corrupción.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import tempfile
 from pathlib import Path
@@ -14,6 +15,8 @@ from typing import Any
 
 from .sensors import normalize_market_payload
 from .snapshot_signing import sign_snapshot_payload, snapshots_require_signature
+
+logger = logging.getLogger(__name__)
 
 
 def snapshot_path() -> Path:

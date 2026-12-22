@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import logging
 import os
 import secrets
 import sys
@@ -26,6 +27,8 @@ if str(BIN_DIR) not in sys.path:
 from dispatch_agents import dispatch_task, load_authorized_proposal
 from FEX.GOVERNANCE.economic_cycle import ledger_path as default_ledger_path
 from FEX.GOVERNANCE.economic_cycle import resumir_ciclos
+
+logger = logging.getLogger(__name__)
 
 _AUTHORIZED_EVENTS = ["measure", "evaluate", "propose", "authorize"]
 
