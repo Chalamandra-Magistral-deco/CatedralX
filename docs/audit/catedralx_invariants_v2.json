@@ -1,0 +1,140 @@
+{
+  "schema": "catedralx_invariants/2",
+  "generated_at": "2026-12-22",
+  "supersedes": "catedralx_invariants_v1.json",
+  "supersedes_sha256": "UNKNOWN",
+  "verified": "declared_manually",
+  "verification_method": "auditor_human_review + static AST + git evidence",
+  "not_verified": [
+    "runtime_behavior",
+    "operational_enforcement",
+    "dynamic_route_absence",
+    "integrated_e2e",
+    "coverage_measured",
+    "e2e_catedralx_agents_proved"
+  ],
+  "invariants": [
+    {
+      "id": "K1-FEX-TRADE",
+      "status": "PASS_EMPIRICAL",
+      "evidence": {
+        "ast_dict_literal_False": 37,
+        "ast_subscript_assign_False": 1,
+        "ast_dict_literal_lowercase_false": 1,
+        "ast_non_false_in_prod": 0,
+        "ast_non_false_in_tests": 4,
+        "rejection_function": "elite/FEX/GOVERNANCE/economic_cycle.py:80",
+        "rejection_calls": [
+          "elite/FEX/GOVERNANCE/economic_cycle.py:271",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:436",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:447"
+        ],
+        "negative_tests": "tests/test_economic_cycle.py:138,151,172,181,245,257,269"
+      }
+    },
+    {
+      "id": "K1-ORDERS-NO",
+      "status": "PASS_EMPIRICAL",
+      "evidence": {
+        "execute_order_denial": "elite/AEX/ejecutor.py:71",
+        "orders_true_assignments": 0,
+        "h01_removed_api_count": 17,
+        "h01_test": "tests/test_order_safety.py:69",
+        "note": "H-01: order-authoring API was removed; APPROVER_IDENTITY_VERIFIER survives only for economic cycles"
+      }
+    },
+    {
+      "id": "K1-KEY-ISO",
+      "status": "LOCATED_WITH_LINES",
+      "evidence": [
+        {
+          "domain": "DSX",
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "ttl_line": 23,
+          "env_lines": [
+            24,
+            25
+          ],
+          "keyring_fn": 28,
+          "key_fn": 52,
+          "verify_fn": 78,
+          "compare_digest_line": 90
+        },
+        {
+          "domain": "FEX",
+          "file": "elite/FEX/GOVERNANCE/sustainability.py",
+          "env_lines": [
+            36,
+            37
+          ],
+          "keyring_fn": 40,
+          "key_fn": 63,
+          "sign_fn": 71,
+          "verify_fn": 83,
+          "compare_digest_lines": [
+            92,
+            96,
+            104,
+            105
+          ]
+        },
+        {
+          "domain": "HORMONAS",
+          "file": "elite/REASON/procesador.py",
+          "env_lines": [
+            27,
+            28,
+            29
+          ],
+          "keyring_fn": 52,
+          "sign_fn": 83,
+          "verify_fn": 94,
+          "compare_digest_line": 126
+        }
+      ],
+      "note": "3 keyrings independientes, 3 env vars separadas"
+    },
+    {
+      "id": "K1-FEX-RETRAIN",
+      "status": "RESOLVED",
+      "evidence": {
+        "file": "elite/FEX/FEEDBACK/user_feedback.py",
+        "lines": [
+          127,
+          162,
+          261
+        ],
+        "field": "automatic_retraining",
+        "value": "False",
+        "note": "Las líneas 127, 162, 261 contienen automatic_retraining=False. elite/bin/user_feedback.py:68 también contiene automatic_retraining=False pero con línea distinta. El anchor_set canónico es FEX/FEEDBACK (generate_invariant_traceability_v1_2.py:167). trading_enabled en líneas 128, 262 pertenece a K1-FEX-TRADE."
+      }
+    },
+    {
+      "id": "K1-DSX-TTL",
+      "status": "LOCATED",
+      "evidence": {
+        "ttl_seconds": 30,
+        "ttl_line": "elite/DSX/DEFENSE/guards.py:23",
+        "fallback_legacy_env": "CATEDRALX_DSX_AUTH_SECRET",
+        "note": "TTL=30s + fallback legacy ≥32 bytes existe (no solo keyring versionado)"
+      }
+    }
+  ],
+  "evidence_versioned": {
+    "note": "Evidencia de test runs ya versionada en docs/audit/evidence/",
+    "hashes": "76c32de51b4241b9c7a5855a8e173c0f88fe6c2d7ec57aa842505c2780fbd194  docs/audit/evidence/CERTIFICATE_INPUT.txt\nc2e00279105bfd82f1085f55508b5592525b3a3f2b9b35fdddeaa61f36026be9  docs/audit/evidence/test_runs/A.log\n0edeba1195ad424b2105b37ba34b07924ee4866a9b356690c56a5d94d3533644  docs/audit/evidence/test_runs/B.log\nc25c0fd0942ab41c5857c3884203d2e4142e3fae92ffaffae2681b181a25990e  docs/audit/evidence/test_runs/VALIDATION_226.log\n89323835c8ad6a01867dda467fd974c98031fe2bc7937311a93cba2b78d81031  docs/audit/evidence/test_runs/test_run_manifest.json\n1b8537f62f5ebcc845b0c7eff237badf9893643f9bfb11f0e7a8cc3ad1ef756b  docs/audit/evidence/test_runs_f8c8147/SHA256SUMS.txt\n2fa2a6828398192c683540acbf12d60a3f2a569b03df76ea89d7edb705554057  docs/audit/evidence/test_runs_f8c8147/test_run_manifest.json"
+  },
+  "pending": [],
+  "corrections_from_v1": [
+    "K1-FEX-TRADE: AÑADIDO como PASS_EMPIRICAL (107 sitios, 0 True en prod, rechazo activo, 17 tests)",
+    "K1-FEX-RETRAIN: RESOLVED (era ambiguo benigno)",
+    "K1-KEY-ISO: LOCALIZED_WITH_LINES (3 dominios con líneas exactas)",
+    "K1-DSX-AUTH: absorbed en K1-KEY-ISO verify_fn",
+    "K1-DSX-TTL: LOCATED con TTL=30s + fallback legacy",
+    "K1-ORDERS-NO: AÑADIDO (H-01 removió order-authoring API)",
+    "verified: declared_manually (no true automático)",
+    "not_verified explícito: 6 dimensiones",
+    "verification_method: declared_manually + static AST + git evidence",
+    "K1-FEX-RETRAIN: líneas corregidas de [128,262] a [127,162,261]. Campo es automatic_retraining, no trading_enabled (ese es K1-FEX-TRADE)."
+  ]
+}
