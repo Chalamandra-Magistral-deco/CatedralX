@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = "catedralx-test-run-manifest/v2"
+SCHEMA = "catedralx-test-run-manifest/v3"
 
 SUITE_A = [
     "tests/test_dsx_mcx_contracts.py", "tests/test_acceptance_contract.py",
@@ -63,10 +63,21 @@ def dirty(exclude: str | None = None) -> list[str]:
 
 
 def counts(text: str) -> dict:
-    last = [l for l in text.splitlines() if l.strip()][-1] if text.strip() else ""
-    out = {"passed": 0, "failed": 0, "skipped": 0, "errors": 0}
-    for n, word in re.findall(r"(\d+) (passed|failed|skipped|errors?)\b", last):
-        out["errors" if word.startswith("error") else word] = int(n)
+    out = {
+        "passed": 0, "failed": 0, "skipped": 0, "errors": 0,
+        "summary_found": False,
+    }
+    pattern = r"(\d+) (passed|failed|skipped|errors?)\b"
+
+    for line in reversed(text.splitlines()):
+        matches = re.findall(pattern, line)
+        if matches:
+            for n, word in matches:
+                key = "errors" if word.startswith("error") else word
+                out[key] = int(n)
+            out["summary_found"] = True
+            break
+
     return out
 
 
@@ -87,25 +98,39 @@ def main() -> int:
     for name, files in SUITES:
         cmd = [sys.executable, "-m", "pytest", "-q", *files]
         t0, started = time.monotonic(), now()
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True)
+        try:
+            proc = subprocess.run(cmd, cwd=ROOT, capture_output=True)
+            return_code = proc.returncode
+            log = proc.stdout + proc.stderr
+        except OSError as exc:
+            return_code = 127
+            log = f"ERROR al iniciar pytest: {exc}\n".encode("utf-8")
+
         finished, wall = now(), round(time.monotonic() - t0, 3)
-        log = proc.stdout + proc.stderr
         (out / f"{name}.log").write_bytes(log)
         c = counts(log.decode("utf-8", errors="replace"))
-        ok = proc.returncode == 0 and c["passed"] > 0 and c["failed"] == 0 and c["errors"] == 0
+        ok = (
+            return_code == 0
+            and c["summary_found"]
+            and c["passed"] > 0
+            and c["failed"] == 0
+            and c["errors"] == 0
+        )
         failed |= not ok
         runs.append({
             "suite": name, "command": cmd, "files": files,
-            "exit_code": proc.returncode, **c,
+            "exit_code": return_code, **c,
             "started_at_utc": started, "finished_at_utc": finished, "wall_seconds": wall,
             "log_file": f"{name}.log", "log_sha256": sha256(log),
         })
-        print(f"{name:11} exit={proc.returncode} {c}")
+        print(f"{name:11} exit={return_code} {c}")
     after = dirty(exclude=rel_out)
     manifest = {
         "schema": SCHEMA, "repository": ROOT.name, "head": head, "branch": branch,
         "python": sys.version.split()[0],
-        "working_tree_clean_before": True, "working_tree_clean_after": not after,
+        "working_tree_clean_before": True,
+        "working_tree_clean_after_excluding_output": not after,
+        "evidence_output_created": out.exists(),
         "created_at_utc": now(), "runs": runs,
         "scope": {"local_execution": True, "production_certification": False,
                   "runtime_invariants_closed": False},
