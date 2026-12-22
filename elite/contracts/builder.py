@@ -1,4 +1,14 @@
-"""DecisionResult builder for CatedralX with central-governor provenance."""
+"""Pasaporte Sensorial (Constructor de DecisionResult).
+
+Ensambla el paquete final que viajará al Hemisferio Derecho (Agents).
+Incluye el veredicto de la Regla Central (ACCEPTED, REJECTED, UNCERTAIN o
+BLOCKED_MISSING_INPUT), la evidencia criptográfica y el hash del contrato.
+Si la Regla Central no proporciona un evaluation_hash válido, el proceso falla.
+
+--- ADVERTENCIA TÉCNICA ---
+No autoriza ejecuciones. Solo construye el artefacto formal para revisión
+y aceptación independiente.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -10,7 +20,7 @@ from typing import Any
 
 from .actions import normalizar_senal
 
-_TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
+_TRACE_ID_RE = re.compile(r"^(?!0{32})[0-9a-f]{32}$")
 _EVALUATION_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 _CONTRACT_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -71,7 +81,7 @@ def _provenance_time(timestamp: Any, fallback: str) -> str:
         try:
             return datetime.fromtimestamp(float(timestamp), UTC).isoformat()
         except (OverflowError, OSError, ValueError):
-            pass
+            return fallback
     return fallback
 
 
@@ -94,7 +104,6 @@ def build_decision_result(
     elif (
         not isinstance(trace_candidate, str)
         or not _TRACE_ID_RE.fullmatch(trace_candidate)
-        or trace_candidate == "0" * 32
     ):
         raise ValueError("trace_id explícito inválido; se rechaza para no romper la correlación")
 
@@ -176,9 +185,11 @@ def build_decision_result(
     resolved_cycle_id = cycle_id if cycle_id is not None else perception.get("cycle_id")
     result = {
         "result_id": str(uuid.uuid4()),
+        "cycle_id": resolved_cycle_id,
+        "trace_id": trace_candidate,
+        "decision": canonical_decision,
         "status": status,
         "engine": "CatedralX",
-        "decision": canonical_decision,
         "evaluation_hash": evaluation_hash,
         "evaluation_gate": gate_status,
         "missing_inputs": missing_inputs,
@@ -195,8 +206,6 @@ def build_decision_result(
         "risks": risks,
         "tests": [],
         "provenance": prov_ids,
-        "trace_id": trace_candidate,
-        "cycle_id": resolved_cycle_id,
         "analysis_only": True,
         "orders_created": False,
         "orders_executed": False,

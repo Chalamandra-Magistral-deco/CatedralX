@@ -1,31 +1,24 @@
-"""Ed25519 approver-identity verification shared by economic cycles.
+"""Sistema de Identidad y Firma de ADN (Ed25519).
 
-H-01 (auditoría EXPRESS 2026-11-11, corregido en la misión LIBERACIÓN):
-this module used to author and persist financial orders (``generar_orden``,
-``crear_token_aprobacion``, ``orden.json`` with hardcoded ``BTCUSDT``,
-2 % stop-loss / 4 % take-profit and ``autorizacion_explicita/verificada:
-True``). That capability was REMOVED: the canonical cycle never called it,
-no production caller exists, and no consumer may treat an analysis output
-as an executable order. The removal is structural, not a flag: there is no
-order-writing function left in this repo to call by mistake.
+Este módulo es el guardián de la identidad criptográfica. Valida la firma
+Ed25519 del aprobador y gestiona los nonces (anticuerpos) para evitar
+ataques de replay. Sin una firma válida, la orden es rechazada como un
+patógeno extraño.
 
-What remains here, and why it was NOT deleted with the rest: the Ed25519
-approver-identity verifier (``APPROVER_IDENTITY_VERIFIER``) and its nonce
-ledger. ``FEX/GOVERNANCE/economic_cycle.py`` uses it to authorize economic
-cycles (``economic_cycle_authorize`` permission) and to dispatch authorized
-cycles — a live, approved use that has nothing to do with financial orders.
-Deleting this module would have broken that authorization path, so the
-order-authoring code was removed surgically and the verifier kept.
-
-Rollback: revert the commit that removed the order functions; the code
-remains in git history. No ``orden.json`` is ever written by this module.
+--- NOTA DE AUDITORÍA (H-01) ---
+La capacidad de generar órdenes financieras fue removida quirúrgicamente.
+Lo que queda es el verificador de identidad (APPROVER_IDENTITY_VERIFIER)
+que FEX/GOVERNANCE utiliza para autorizar ciclos económicos.
 """
 
 import fcntl
 import json
+import logging
 import os
 import time
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 # Production must inject a trusted OIDC/IdP verifier. Never trust caller-supplied names.
 # CX-01b: Verificador Ed25519 real. El worker solo conoce la PUBLIC_KEY.
@@ -68,7 +61,7 @@ def _reclamar_nonce_atomico(nonce: str, subject: str, cycle_id: str) -> bool:
                 try:
                     os.chmod(p, 0o600)
                 except Exception:
-                    pass
+                    logger.exception("nonce verification failed")
                 f.seek(0)
                 for lineno, line in enumerate(f.read().splitlines(), 1):
                     if not line.strip():

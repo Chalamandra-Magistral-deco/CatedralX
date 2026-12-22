@@ -1,10 +1,9 @@
-"""
-System entropy — Bounds on sustained order in open systems
-Chalamandra Magistral DecoX · CatedralX
+"""Segunda Ley de la Termodinámica (Restricción de Entropía).
 
-Formaliza la segunda ley para el sistema: el orden interno
-solo se mantiene si se exporta desorden al entorno.
-No es decoración: es la restricción de sostenibilidad del bucle.
+Formaliza que el orden interno (ganancias) solo se mantiene si se exporta
+desorden al entorno (pérdidas controladas). Es la restricción de
+sostenibilidad del bucle: si la producción interna de entropía supera la
+capacidad de exportarla, el sistema bloquea nuevas tareas.
 """
 from __future__ import annotations
 

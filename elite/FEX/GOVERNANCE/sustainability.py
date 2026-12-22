@@ -1,8 +1,11 @@
-"""Fail-closed sustainability constraint evaluator for CatedralX.
+"""Restricción de Entropía y Homeostasis (Sostenibilidad).
 
-This module computes governance state only. It does not recalibrate models,
-change exposure, create orders, or execute financial actions. Callers must treat
-ValueError as a blocked cycle and must not proceed with growth on invalid input.
+Evalúa si el organismo puede seguir creciendo sin colapsar. Si las métricas
+de sostenibilidad fallan o la evidencia está corrupta, el sistema bloquea
+el ciclo (Fail-Closed) para proteger la supervivencia a largo plazo.
+
+--- ADVERTENCIA TÉCNICA ---
+Solo calcula el estado de gobernanza. No recalibra modelos ni ejecuta acciones.
 """
 from __future__ import annotations
 

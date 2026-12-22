@@ -1,4 +1,9 @@
-"""Small in-memory rolling rate limiter."""
+"""Válvula de Presión (Rate Limiter / Defensa Lateral).
+
+Limita la tasa de peticiones en una ventana de tiempo determinada.
+Mitiga los ataques de canal lateral (timing attacks) evitando que el
+sistema se sature o revele información por el tiempo de respuesta.
+"""
 import time
 
 

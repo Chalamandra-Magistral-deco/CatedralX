@@ -16,7 +16,9 @@
     "orders_executed",
     "evaluation_hash",
     "evaluation_gate",
-    "cycle_id"
+    "cycle_id",
+    "contract_hash",
+    "evaluation"
   ],
   "properties": {
     "result_id": {
@@ -70,7 +72,7 @@
     },
     "trace_id": {
       "type": "string",
-      "pattern": "^[0-9a-f]{32}$"
+      "pattern": "^(?!0{32})[0-9a-f]{32}$"
     },
     "analysis_only": {
       "type": "boolean",
@@ -126,6 +128,23 @@
         "integer",
         "null"
       ]
+    },
+    "contract_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hash del payload canónico del DecisionResult"
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "evaluation_hash"
+      ],
+      "properties": {
+        "evaluation_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
     }
   },
   "allOf": [

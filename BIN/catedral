@@ -42,6 +42,7 @@ case "${1:-status}" in
     exec "$PYTHON" "$ROOT/elite/bin/dispatch_agents.py" "$@"
     ;;
   test|probar)
+    [ -d "$ROOT/tests" ] || { echo "catedral test: tests/ no está en esta imagen" >&2; exit 2; }
     exec "$PYTHON" -m pytest -q -p no:cacheprovider "$ROOT/tests"
     ;;
   verificar-firma)

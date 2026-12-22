@@ -1,4 +1,9 @@
-"""Quantum shield: compound risk monitoring and global panic blocking."""
+"""Adrenalina y Cortisol (Respuesta de Huida).
+
+Monitorea el riesgo compuesto (RAM + código). Si el peligro es extremo,
+activa el archivo `.panic` (Circuit Breaker) para abortar todas las órdenes.
+También limita la tasa de peticiones para evitar ataques de agotamiento.
+"""
 
 import os
 import time

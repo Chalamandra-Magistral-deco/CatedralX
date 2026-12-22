@@ -1,5 +1,11 @@
-"""MSX canonical provenance record builder and cycle trace aggregation.
-Observation only: this module never blocks or authorizes execution.
+"""Trazabilidad del ADN (Procedencia MSX).
+
+Construye los registros de procedencia canónicos (quién, cómo y cuándo se
+calculó algo) y agrega la traza del ciclo. Es el equivalente al ADN que
+lleva la huella de cada célula del organismo.
+
+--- ADVERTENCIA TÉCNICA ---
+Es de observación únicamente. Nunca bloquea ni autoriza la ejecución.
 """
 from __future__ import annotations
 

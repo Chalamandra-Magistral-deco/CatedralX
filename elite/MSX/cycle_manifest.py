@@ -1,7 +1,8 @@
-"""MSX cycle manifest: immutable, canonical and optionally Ed25519-signed closure record.
+"""Certificado de Nacimiento del Ciclo (Manifiesto MSX).
 
-The manifest records a completed cycle. It does not authorize execution,
-assert that source snapshots exist, or replace independent verification.
+Registro inmutable del cierre de un ciclo. Puede ser firmado con Ed25519.
+Documenta que el ciclo se completó, pero no autoriza la ejecución ni
+reemplaza la verificación independiente.
 """
 from __future__ import annotations
 

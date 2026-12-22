@@ -1,8 +1,13 @@
-"""
-Append-only prediction/outcome ledger and offline evaluation.
+"""Memoria de Trabajo (Hipocampo / Consolidación de Datos).
 
-Outcomes are labeled from observed prices at fixed horizons. This module
-computes reports only; it never retrains a model or submits orders.
+Registra predicciones y resultados observados. Calcula métricas de rendimiento
+y matrices de confusión para evaluar la precisión del organismo en diferentes
+horizontes temporales. No entrena el modelo; solo consolida la evidencia
+para que el sistema aprenda del pasado.
+
+--- ADVERTENCIA TÉCNICA ---
+Este módulo solo calcula reportes offline. Nunca reentrena un modelo ni
+envía órdenes.
 """
 from __future__ import annotations
 
@@ -16,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from contracts.actions import normalizar_senal
+from ..GOVERNANCE.producer import calcular_dimensiones_centrales
 
 SCHEMA_VERSION = 1
 HORIZONS_SECONDS = {"1m": 60, "5m": 300, "15m": 900, "1h": 3600}
@@ -66,6 +72,10 @@ def _read_records(target: Path) -> list[dict[str, Any]]:
             records.append(record)
     return records
 
+
+def feedback_path(path: str | Path | None = None) -> Path:
+    """Ruta canonica del ledger FEX de predicciones y outcomes."""
+    return _target_path(path)
 
 def _append_record(target: Path, record: dict[str, Any]) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -485,3 +495,8 @@ def resumir_memoria_decisiones(decisions: list[str], max_history: int = 50) -> d
         "ciclos_observados": len(history),
         "evidence_status": "computed_from_observed_decisions" if history else "no_history",
     }
+
+
+def dimensiones_gobernanza(datos: Any) -> Any:
+    """Unified FEX bridge delegating governance dimension metrics to GOVERNANCE/producer.py."""
+    return calcular_dimensiones_centrales(datos)

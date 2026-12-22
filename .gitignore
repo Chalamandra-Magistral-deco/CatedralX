@@ -88,3 +88,18 @@ volumes/
 # contratos JSON/YAML, configuración del proyecto,
 # Dockerfile, README.md, LICENSE ni políticas .snyk.
 # ==================================================
+data/hormonas.json
+elite/hormonas.json
+bandit-report.json
+architecture-map.json
+architecture-relations.json
+gitleaks-report.json
+test.venous.jsonl
+test.ledger.jsonl
+
+# Audit artifacts
+
+# Audit artifacts
+auditoria/
+architecture-map.json
+config/worker.env

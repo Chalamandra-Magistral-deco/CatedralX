@@ -1,4 +1,9 @@
-"""Safe backup helper. Copies only when explicitly invoked; never scatters to temp/cache."""
+"""Fragmentación Celular (Mitosis de Seguridad).
+
+Realiza copias de seguridad seguras de los archivos críticos del sistema.
+Si el organismo sufre un ataque o corrupción, puede regenerar sus tejidos
+a partir de estos fragmentos sin esparcir basura por el entorno.
+"""
 import shutil
 from pathlib import Path
 

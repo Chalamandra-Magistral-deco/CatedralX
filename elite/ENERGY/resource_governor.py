@@ -1,8 +1,11 @@
-"""MSX-backed process and cross-process resource governor.
+"""Hipotálamo y Regulador de Energía (Resource Governor).
 
-Credits are abstract compute quotas, not joules or physical electrical energy.
-Every authorization is replayed from and committed to the durable MSX ledger.
-Ledger corruption, a broken hash chain or an inconsistent balance fails closed.
+Administra los créditos de cómputo (ATP virtual) disponibles en el organismo.
+Cada autorización se replica y se compromete en el libro mayor de MSX.
+Si el libro está corrupto o el saldo es inconsistente, el sistema falla cerrado.
+
+--- ADVERTENCIA TÉCNICA ---
+Los créditos son cuotas abstractas de cómputo, no joules ni energía eléctrica real.
 """
 from __future__ import annotations
 

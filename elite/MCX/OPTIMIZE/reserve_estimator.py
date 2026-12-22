@@ -1,9 +1,8 @@
-"""
-Reserve estimator. Configured rate is a planning assumption, not tax advice.
-Chalamandra Magistral DecoX · CatedralX
+"""Tejido Adiposo (Reserva de Supervivencia).
 
-Calcula una reserva estimada a partir de un ingreso
-y una tasa de asignación configurable.
+Estima la reserva de capital (fondo de emergencia) necesaria para sobrevivir
+en caso de un invierno prolongado en el mercado. Es la grasa biológica que
+mantiene vivo al organismo cuando escasea la comida.
 """
 from __future__ import annotations
 

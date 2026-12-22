@@ -2,10 +2,11 @@
 # Originalmente marcado provisional en AUDITORIA_CONSOLIDACION_PERGAMINO.md.
 # Aprobado explícitamente por el Auditor (autor del Pergamino) el 2026-10-25.
 
-"""Evidence-aware cognitive state helpers for the CatedralX reasoning vector (SCX).
+"""Tríada Temporal (Mente Tiempo): Pasado, Presente y Futuro.
 
-Pure functions only: no network, persistence, model training, or financial execution.
-Unknown evidence stays unknown; heuristic strength is never relabeled as probability.
+Pasado: Glutamato + Cortisol (Memoria y Plasticidad).
+Presente: Noradrenalina + Serotonina (Atención y Control).
+Futuro: Dopamina + Error de Predicción (Motivación e Inferencia Bayesiana).
 """
 from __future__ import annotations
 
@@ -38,11 +39,6 @@ def _direction(value: Any) -> int | None:
 
 
 def pairwise_coherence(signals: Iterable[dict[str, Any]], weights: dict[str, float] | None = None) -> dict[str, Any]:
-    """Compute weighted pairwise directional agreement for explicit, confident signals.
-
-    Each signal needs name, direction, confidence in [0,1]. Invalid/incomplete
-    signals are excluded and reported; no confidence is inferred from indicator values.
-    """
     weights = weights or {}
     valid: list[dict[str, Any]] = []
     rejected: list[str] = []
@@ -65,8 +61,6 @@ def pairwise_coherence(signals: Iterable[dict[str, Any]], weights: dict[str, flo
                 continue
             weight = float(weight)
             if left["direction"] == 0 or right["direction"] == 0:
-                # Neutral signals are recorded but do not count as evidence of agreement
-                # or contradiction. Otherwise HOLD would manufacture dissonance.
                 pairs.append({"pair": [left["name"], right["name"]], "agreement": 0.0,
                               "weight": weight, "status": "neutral_not_scored"})
                 continue
@@ -88,7 +82,6 @@ def pairwise_coherence(signals: Iterable[dict[str, Any]], weights: dict[str, flo
 
 
 def counterevidence(decision: Any, signals: Iterable[dict[str, Any]], abort_threshold: float = 0.35) -> dict[str, Any]:
-    """Summarize explicitly supplied opposing evidence; never invent missing signals."""
     if not _finite(abort_threshold) or not 0 <= float(abort_threshold) <= 1:
         raise ValueError("abort_threshold debe estar entre 0 y 1")
     target = _direction(decision)
@@ -109,7 +102,6 @@ def counterevidence(decision: Any, signals: Iterable[dict[str, Any]], abort_thre
         total += strength
         opposing.append({"name": str(item.get("name", "unknown")), "direction": direction,
                          "confidence": float(confidence), "weight": float(weight), "weighted_strength": round(strength, 6)})
-    # Normalize to [0,1] so threshold is interpretable; weight mass is explicit.
     force = total / sum(x["weight"] for x in opposing) if opposing and sum(x["weight"] for x in opposing) else 0.0
     return {"senales_opuestas": opposing, "fuerza_contra": round(force, 6),
             "umbral_abortar": float(abort_threshold), "decision_sobrevive": force <= float(abort_threshold),
@@ -117,7 +109,6 @@ def counterevidence(decision: Any, signals: Iterable[dict[str, Any]], abort_thre
 
 
 def uncertainty(epistemic_sigma: float | None, aleatoric_sigma: float | None) -> dict[str, Any]:
-    """Combine two non-negative standard-deviation estimates when both are known."""
     if not _finite(epistemic_sigma) or not _finite(aleatoric_sigma) or epistemic_sigma < 0 or aleatoric_sigma < 0:
         return {"u_total": None, "evidence_status": "uncertainty_components_unavailable"}
     return {"u_total": round(math.sqrt(float(epistemic_sigma) ** 2 + float(aleatoric_sigma) ** 2), 8),
@@ -128,7 +119,6 @@ def metacognition(*, coherence: dict[str, Any], epistemic_sigma: float | None = 
                   aleatoric_sigma: float | None = None, confidence: float | None = None,
                   historical_accuracy: float | None = None, error_slope: float | None = None,
                   epsilon: float = 1e-3, weights: tuple[float, float, float, float] = (1, 1, 1, 1)) -> dict[str, Any]:
-    """Report observability and risk; does not call heuristic strength calibrated confidence."""
     u = uncertainty(epistemic_sigma, aleatoric_sigma)
     dissonance = coherence.get("disonancia")
     gap = abs(float(confidence) - float(historical_accuracy)) if _finite(confidence) and _finite(historical_accuracy) and 0 <= confidence <= 1 and 0 <= historical_accuracy <= 1 else None
@@ -160,7 +150,6 @@ def metacognition(*, coherence: dict[str, Any], epistemic_sigma: float | None = 
 
 
 def regime_context(history: Iterable[str], alpha: float = 1.0, max_history: int = 100) -> dict[str, Any]:
-    """Laplace-smoothed Markov context from explicitly observed regime labels."""
     if not _finite(alpha) or alpha <= 0 or not isinstance(max_history, int) or max_history < 2:
         raise ValueError("alpha debe ser positivo y max_history >= 2")
     labels = [x for x in history if isinstance(x, str) and x.strip()][-max_history:]
@@ -191,3 +180,41 @@ def regime_context(history: Iterable[str], alpha: float = 1.0, max_history: int 
             "entropia_contexto_nats": round(entropy, 8), "historial_fases": labels,
             "transition_counts": counts, "transition_probabilities": probs,
             "evidence_status": "computed_from_observed_labels"}
+
+
+# ---------------------------------------------------------------------
+# TRÍADA TEMPORAL (Mente Tiempo)
+# ---------------------------------------------------------------------
+def calcular_triada_temporal(hormonas: dict[str, float], error_prediccion: float = 0.0) -> dict[str, Any]:
+    """
+    Neurobiología Celular y Control Holístico.
+    Mapea el estado hormonal a las 3 dimensiones temporales de la imagen.
+    """
+    # PASADO (Memoria y Datos)
+    glutamato = float(hormonas.get("glutamato_E", 0.5))
+    cortisol = float(hormonas.get("cortisol_C", 0.3))
+    plasticidad = max(0.0, min(1.0, glutamato - cortisol))
+
+    # PRESENTE (Atención y Ejecución)
+    noradrenalina = float(hormonas.get("noradrenalina_N", 0.3))
+    serotonina = float(hormonas.get("serotonina_S", 0.5))
+    foco = min(1.0, (noradrenalina * 0.7) + (serotonina * 0.3))
+
+    # FUTURO (Predicción y Motivación)
+    dopamina = float(hormonas.get("dopamina_D", 0.5))
+    motivacion = max(0.0, min(1.0, dopamina * (1.0 - min(1.0, error_prediccion))))
+
+    return {
+        "pasado_memoria": {
+            "plasticidad": round(plasticidad, 4),
+            "estado": "BLOQUEADO" if plasticidad < 0.2 else "FIJANDO"
+        },
+        "presente_atencion": {
+            "foco": round(foco, 4),
+            "estado": "HIPERALERTA" if foco > 0.8 else "ESTABLE"
+        },
+        "futuro_prediccion": {
+            "motivacion": round(motivacion, 4),
+            "estado": "MOTIVADO" if motivacion > 0.5 else "DESMOTIVADO"
+        }
+    }

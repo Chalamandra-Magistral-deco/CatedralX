@@ -1,0 +1,15 @@
+[Unit]
+Description=Periodically reconcile signed venous feedback into CatedralX
+Documentation=file://@CATEDRALX_ROOT@/docs/CONTRATO_ARQUITECTONICO.md
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=60s
+# Jitter desfasado del dispatch (RandomizedDelaySec=5s) para no colisionar
+RandomizedDelaySec=7s
+AccuracySec=1s
+Persistent=true
+Unit=chalamandra-catedralx-venous.service
+
+[Install]
+WantedBy=timers.target

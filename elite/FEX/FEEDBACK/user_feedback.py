@@ -1,7 +1,13 @@
-"""Human feedback ledger for CatedralX outputs.
+"""Aprendizaje Social (Feedback Humano).
 
-Feedback is evidence for review, not authority to modify decision policy.
-Records are append-only, contain no user identity field, and live outside the repo.
+Procesa las correcciones y valoraciones de los operadores humanos.
+Es la corteza cingulada que aprende del refuerzo externo para ajustar el
+comportamiento. El feedback es evidencia para revisión, nunca una orden
+automática.
+
+--- ADVERTENCIA TÉCNICA ---
+El feedback es una señal de experiencia del usuario, no prueba factual.
+Las correcciones requieren contraste con evidencia y aprobación humana.
 """
 from __future__ import annotations
 

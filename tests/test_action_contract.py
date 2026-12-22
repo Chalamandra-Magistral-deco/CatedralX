@@ -4,7 +4,7 @@ import math
 
 import pytest
 from AEX.DECISION.operador import ensamblar_operacion
-from AEX.DECISION.riesgo import memoria, verificar_seguridad
+from AEX.DECISION.riesgo import get_memoria, verificar_seguridad
 from AEX.ejecutor import preparar_intencion
 from contracts.actions import normalizar_senal
 from FEX.FEEDBACK.feedback_loop import _safe_signal
@@ -154,7 +154,7 @@ def test_risk_gate_allows_valid_directional_intent_for_review() -> None:
 def test_risk_gate_fails_closed_when_internal_daily_result_is_non_finite(
     monkeypatch,
 ) -> None:
-    monkeypatch.setitem(memoria.estadisticas, "ganancia_acumulada", math.nan)
+    monkeypatch.setitem(get_memoria().estadisticas, "ganancia_acumulada", math.nan)
 
     assert verificar_seguridad("buy", 0.9, {}) == (
         False,

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "repositorio": "CatedralX",
+    "fuente": "Código Real"
+  },
+  "componentes": {
+    "Altar Central (ESP32)": {
+      "archivo": "elite/REASON/orchestrator.py",
+      "funcion_real": "Orchestrator.ejecutar_ciclo",
+      "descripcion": "El bucle principal que lee sensores y escribe el estado.",
+      "evidencia_codigo": {
+        "docstring_principal": "Main reasoning loop: reads PERCEIVE and writes the shared Cathedral state.",
+        "funciones_publicas": [
+          "construir_neurovector",
+          "execute_cycle",
+          "think",
+          "ejecutar_ciclo",
+          "bucle_infinito"
+        ],
+        "lineas_de_codigo": 737
+      }
+    },
+    "Batería Redox (Anolito/Catolito)": {
+      "archivo": "elite/ENERGY/virtual_vanadium_battery.py",
+      "funcion_real": "VirtualVanadiumBattery",
+      "descripcion": "Gestor de energía y reservas del sistema.",
+      "evidencia_codigo": {
+        "docstring_principal": "Virtual vanadium-flow-inspired resource battery for CatedralX.",
+        "funciones_publicas": [
+          "state_of_charge",
+          "snapshot",
+          "discharge",
+          "charge",
+          "ledger"
+        ],
+        "lineas_de_codigo": 149
+      }
+    },
+    "Batería Redox (Gobernador)": {
+      "archivo": "elite/ENERGY/resource_governor.py",
+      "funcion_real": "consume_cycle_budget",
+      "descripcion": "Regula el consumo de energía por ciclo.",
+      "evidencia_codigo": {
+        "docstring_principal": "MSX-backed process and cross-process resource governor.",
+        "funciones_publicas": [
+          "consume_cycle_budget",
+          "consume_adaptive_budget",
+          "energy_budget_snapshot",
+          "authorize"
+        ],
+        "lineas_de_codigo": 91
+      }
+    },
+    "Receptores Sensoriales (TRPV1/Piezo2)": {
+      "archivo": "elite/PERCEIVE/sensors.py",
+      "funcion_real": "validate_price_history",
+      "descripcion": "Filtra el dolor/ruido de los datos (NaN, inf).",
+      "evidencia_codigo": {
+        "docstring_principal": "Validate observed market observations; never invent missing prices.",
+        "funciones_publicas": [
+          "validate_price_history",
+          "normalize_market_payload"
+        ],
+        "lineas_de_codigo": 80
+      }
+    },
+    "Freno GABA (DSX)": {
+      "archivo": "elite/DSX/DEFENSE/guards.py",
+      "funcion_real": "cognitive_execution_guard",
+      "descripcion": "Bloquea la ejecución si la disonancia es alta.",
+      "evidencia_codigo": {
+        "docstring_principal": "DSX enforcement gates. Consume SCX diagnostics; do not recalculate them.",
+        "funciones_publicas": [
+          "verificar_autorizacion_ejecucion",
+          "cognitive_execution_guard",
+          "sustainability_execution_guard",
+          "final_execution_guard"
+        ],
+        "lineas_de_codigo": 221
+      }
+    },
+    "Ejecución Dopamina (AEX)": {
+      "archivo": "elite/AEX/ejecutor.py",
+      "funcion_real": "preparar_intencion",
+      "descripcion": "Prepara la intención de acción (nunca ejecuta).",
+      "evidencia_codigo": {
+        "docstring_principal": "Safe action gate: emits review-only intent and never sends orders.",
+        "funciones_publicas": [
+          "preparar_intencion",
+          "execute_order"
+        ],
+        "lineas_de_codigo": 72
+      }
+    },
+    "Homeostasis (MCX)": {
+      "archivo": "elite/MCX/OPTIMIZE/homeostasis.py",
+      "funcion_real": "estado_homeostatico",
+      "descripcion": "Calcula el equilibrio neuroquímico.",
+      "evidencia_codigo": {
+        "docstring_principal": "Homeostasis, regulación y primitivas de decisión para la capa MCX.",
+        "funciones_publicas": [
+          "umbrales_seguridad",
+          "parametros_homeostaticos",
+          "calcular_beta",
+          "softmax",
+          "q_learning_actualizar",
+          "tamaño_posicion_optimo",
+          "homeostasis_lqr",
+          "estado_homeostatico",
+          "setpoint",
+          "desvio"
+        ],
+        "lineas_de_codigo": 284
+      }
+    },
+    "Hormonas (Sustancias)": {
+      "archivo": "elite/REASON/affective.py",
+      "funcion_real": "estado_afectivo",
+      "descripcion": "Calcula dopamina, cortisol, serotonina, etc.",
+      "evidencia_codigo": {
+        "docstring_principal": "Deterministic synthetic affective profile; not a biological measurement or decision policy.",
+        "funciones_publicas": [
+          "estado_afectivo",
+          "perfil_texto",
+          "actualizar_estado"
+        ],
+        "lineas_de_codigo": 119
+      }
+    },
+    "Puente Criptográfico (Handoff)": {
+      "archivo": "elite/contracts/builder.py",
+      "funcion_real": "build_decision_result",
+      "descripcion": "Genera el hash SHA-256 y el trace_id para Agents.",
+      "evidencia_codigo": {
+        "docstring_principal": "DecisionResult builder for CatedralX with central-governor provenance.",
+        "funciones_publicas": [
+          "canonical_decision_result_hash",
+          "verify_decision_result_hash",
+          "build_decision_result"
+        ],
+        "lineas_de_codigo": 209
+      }
+    }
+  }
+}

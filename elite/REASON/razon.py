@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import uuid
 from pathlib import Path
 
@@ -12,6 +13,8 @@ if str(ELITE_DIR) not in sys.path:
     sys.path.insert(0, str(ELITE_DIR))
 
 from contracts.builder import build_decision_result
+from MSX.provenance import build_provenance
+from REASON.fex_feedback_adapter import record_prediction
 from contracts.result_store import append_result
 from DSX.DEFENSE import defense
 from FEX.FEEDBACK.feedback_loop import registrar_prediccion
@@ -44,13 +47,29 @@ def main() -> int:
         freshness = validate_snapshot_payload(snapshot)
         if not freshness["healthy"]:
             raise ValueError("Snapshot rechazado: " + str(freshness["reason"]))
-        sensory = from_snapshot(snapshot)
+        sensory = from_snapshot(snapshot, freshness=freshness)
         trace_id = os.getenv("CATEDRALX_TRACE_ID") or uuid.uuid4().hex
         state = execute_cycle(sensory, trace_id=trace_id)
     except (OSError, ValueError, TypeError) as exc:
         return _no_cycle(str(exc))
 
     financial = state.percepcion_espacial.get("analisis_financiero", {})
+    
+    # ─── CICLO METABÓLICO-ECONÓMICO (Integración con las imágenes) ───
+    # Si el snapshot contiene datos económicos verificables, calculamos el excedente.
+    # Esto cierra el bucle de "Retención de Valor" que aparece en el Blueprint.
+    economic_data = snapshot.get("ECONOMIC_DATA")
+    economic_feedback = None
+    if isinstance(economic_data, dict):
+        # Fail-closed: verify_snapshot_signature() solo autentica PERCEIVE.
+        # Hasta que ECONOMIC_DATA esté cubierto por la firma, no calcular excedente.
+        economic_feedback = {
+            "status": "blocked",
+            "reason": "economic_data_unauthenticated",
+            "money_moved": False,
+            "payments_executed": False,
+        }
+
     result = {
         "status": "ANALYSIS_COMPLETE",
         "cycle_id": state.percepcion_espacial.get("cycle_id"),
@@ -75,6 +94,25 @@ def main() -> int:
     }
     # FASE 1a: Generar contrato DecisionResult y persistir antes de feedback.
     cognitive_data = state.cognicion if hasattr(state, "cognicion") else {}
+    if economic_feedback is not None:
+        cognitive_data["economic_feedback"] = economic_feedback
+
+    # ─── CUERPO CALLOSO (MSX): Verificación y Trazabilidad ───
+    # Generamos el registro de procedencia antes de construir el contrato.
+    # Lo inyectamos en cognitive_data["provenance"] para que builder.py lo extraiga.
+    msx_provenance = build_provenance(
+        name="decision_result",
+        module="REASON.razon",
+        version="1.0",
+        inputs={"snapshot_source": snapshot.get("PERCEIVE", {}).get("source")},
+        output={"decision": state.decision, "regime": state.regimen},
+        status="computed",
+        vector="MSX",
+        timestamp=int(time.time()),
+    )
+    if not isinstance(cognitive_data.get("provenance"), list):
+        cognitive_data["provenance"] = []
+    cognitive_data["provenance"].append(msx_provenance)
     decision_contract = build_decision_result(
         state,
         cognitive_data,
@@ -86,11 +124,20 @@ def main() -> int:
     # FEX is downstream of durable DecisionResult persistence: a feedback
     # failure can no longer leave an orphan prediction without its contract.
     try:
-        result["prediction_id"] = registrar_prediccion(result)
+        # Usamos el adaptador FEX (fex_feedback_adapter) que exige ruta explícita.
+        fex_path = os.getenv("CATEDRALX_FEEDBACK_PATH")
+        if not fex_path:
+            raise ValueError("CATEDRALX_FEEDBACK_PATH no configurado")
+        prediction_id = record_prediction(
+            path=fex_path,
+            prediction=result,
+        )
+        result["prediction_id"] = prediction_id
         result["feedback_status"] = "RECORDED"
     except Exception as exc:
         result["feedback_status"] = "FAILED"
         result["feedback_error"] = type(exc).__name__
+    result["economic_feedback"] = economic_feedback
     result["evaluation_hash"] = decision_contract.get("evaluation_hash")
     result["evaluation_gate"] = decision_contract.get("evaluation_gate")
     result["trace_id"] = decision_contract.get("trace_id")

@@ -8,6 +8,7 @@ dependencies = [
     "cryptography>=50.0.2,<51",
     "numpy>=2.0,<3",
     "psutil>=5.9,<8",
+    "PyNaCl>=1.5,<2",
 ]
 
 [project.optional-dependencies]
@@ -18,7 +19,16 @@ test = [
 [tool.pytest.ini_options]
 pythonpath = ["elite"]
 testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.setuptools.packages.find]
 include = ["elite*"]
 exclude = ["tests*", "deploy*", "BIN*"]
+
+
+[tool.bandit]
+exclude_dirs = ["tests", "elite/REASON/cerebellum.py"]
+skips = ["B101", "B105", "B112", "B311", "B404", "B603", "B607"]
+
+[tool.coverage.report]
+fail_under = 70

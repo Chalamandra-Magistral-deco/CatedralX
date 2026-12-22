@@ -1,4 +1,9 @@
-"""Translate validated RSX payloads into the SCX sensory contract."""
+"""Pórtico y Vitales (Los Pulmones / Transducción Sensorial).
+
+Traduce los datos validados (oxígeno) al contrato sensorial (SensoryInput).
+Inyecta la biología de los receptores (TRPV1, BDNF) antes de que la sangre
+llegue al Cerebro (REASON).
+"""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -11,11 +16,19 @@ from .sensors import normalize_market_payload
 
 def construir_sensory_input(payload: dict[str, Any], free_energy_prev: float = 0.0) -> SensoryInput:
     data = normalize_market_payload(payload)
+    
+    # --- QUÍMICA: Extraemos la biología calculada en sensors.py ---
+    bio = data.get("sensores_biologicos", {})
+
     return SensoryInput(
         precio_historico=data["historial_precios"],
         precio_actual=data["precio"],
         gap=data["gap"],
         inercia=data["inercia"],
+        trpv1_dolor=float(bio.get("trpv1_respuesta_hill", 0.0)),
+        bdnf_plasticidad=float(bio.get("bdnf_plasticidad", 1.0)),
+        plasticidad_bloqueada=bool(bio.get("plasticidad_bloqueada", False)),
+        radar_alerta=data.get("radar_alerta"),
         free_energy_prev=free_energy_prev,
     )
 
@@ -44,7 +57,11 @@ def validar_campos_gobernanza(snapshot: dict[str, Any]) -> tuple[dict[str, Any],
     return deepcopy(dynamic_constraints), deepcopy(central_dimensions_bp)
 
 
-def from_snapshot(snapshot: dict[str, Any], free_energy_prev: float = 0.0) -> SensoryInput:
+def from_snapshot(
+    snapshot: dict[str, Any],
+    free_energy_prev: float = 0.0,
+    freshness: dict[str, Any] | None = None,
+) -> SensoryInput:
     if not isinstance(snapshot, dict):
         raise ValueError(f"snapshot debe ser un objeto; se recibió {type(snapshot).__name__}")
     perceive = snapshot.get("PERCEIVE")
@@ -54,4 +71,13 @@ def from_snapshot(snapshot: dict[str, Any], free_energy_prev: float = 0.0) -> Se
     sensory = construir_sensory_input(perceive, free_energy_prev)
     sensory.dynamic_constraints = dynamic_constraints
     sensory.central_dimensions_bp = central_dimensions_bp
+    # ─── P2-1: propagar metadatos ───
+    if freshness is not None:
+        sensory.observed_at = freshness.get("observed_at")
+        sensory.source_id = freshness.get("source")
+        sensory.snapshot_signature = freshness.get("signature")
+        sensory.snapshot_age_seconds = freshness.get("age_seconds")
+    sig_block = snapshot.get("signature")
+    if isinstance(sig_block, dict):
+        sensory.snapshot_key_id = sig_block.get("key_id")
     return sensory

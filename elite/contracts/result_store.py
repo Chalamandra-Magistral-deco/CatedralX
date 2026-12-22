@@ -1,4 +1,9 @@
-"""Append-only ResultStore for DecisionResult and economic-opportunity results."""
+"""Relicario de la Catedral (ResultStore / Blockchain Local).
+
+Almacén inmutable (append-only) que guarda los `DecisionResult` y los resultados
+de oportunidades económicas. Cada registro se encadena con el hash del anterior,
+creando una cadena de bloques local que impide la manipulación del pasado.
+"""
 from __future__ import annotations
 
 import fcntl
@@ -12,6 +17,8 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+from .validation import is_finite_number as _finite_number
 
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -125,8 +132,7 @@ def _validate_decision_result(record: dict[str, Any]) -> None:
         raise ValueError("DecisionResult.contract_hash ausente o inválido")
 
 
-def _finite_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+
 
 
 def _aware_timestamp(value: Any, field: str) -> None:

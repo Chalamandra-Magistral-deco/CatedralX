@@ -1,4 +1,10 @@
-"""Entry-risk checks and confidence-based position sizing; fail closed on bad data."""
+"""Sistema de Alerta Temprana (Cortisol y Adrenalina).
+
+Evalúa el riesgo de la operación. Si la entropía del mercado es muy alta
+(caos) o el sistema ha sufrido pérdidas diarias significativas, actúa como
+un baño de cortisol, bloqueando la señal para proteger al organismo de la ruina.
+Nunca permite la entrada si la confianza es inferior al 40%.
+"""
 
 from __future__ import annotations
 
@@ -20,7 +26,13 @@ class _DecisionMemory:
         self.estadisticas: dict[str, float] = {"ganancia_acumulada": 0.0}
 
 
-memoria = _DecisionMemory()
+_memoria: _DecisionMemory | None = None
+
+def get_memoria() -> _DecisionMemory:
+    global _memoria
+    if _memoria is None:
+        _memoria = _DecisionMemory()
+    return _memoria
 
 
 def _finite_number(value: Any) -> float | None:
@@ -64,7 +76,7 @@ def verificar_seguridad(
 
     try:
         daily_result = _finite_number(
-            memoria.estadisticas.get("ganancia_acumulada", 0.0)
+            get_memoria().estadisticas.get("ganancia_acumulada", 0.0)
         )
     except (AttributeError, TypeError):
         daily_result = None

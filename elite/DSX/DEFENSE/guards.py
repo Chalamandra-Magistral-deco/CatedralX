@@ -1,4 +1,10 @@
-"""DSX enforcement gates. Consume SCX diagnostics; do not recalculate them."""
+"""GABA y el Veto Inhibitorio (Sistema Inmune).
+
+Actúa como el neurotransmisor inhibitorio principal. Si la corteza cerebral
+detecta disonancia cognitiva, falta de evidencia o pánico, este módulo
+bloquea la ejecución de la orden (Fail-Closed) y emite un token HMAC
+de corta duración si todo está en orden.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -10,6 +16,9 @@ import time
 from typing import Any
 
 from FEX.GOVERNANCE.sustainability import verificar_integridad_evidencia
+from .f_codec import decode_text, encode_text
+from .fragmenter import backup_file
+from .sandbox_deceptor import inspect_request
 
 DSX_AUTH_TTL_SECONDS = 30
 DSX_AUTH_KEYRING_ENV = "CATEDRALX_DSX_AUTH_KEYRING"
@@ -219,3 +228,8 @@ def final_execution_guard(coherence: dict[str, Any], counterevidence: dict[str, 
             result["blocked"] = True
             result["reasons"] = list(dict.fromkeys(reasons + ["dsx_signing_unavailable"]))
     return result
+
+
+def inspect_request_guard(metadata: dict[str, Any]) -> dict[str, Any]:
+    """Unified DSX/DEFENSE entry point integrating sandbox_deceptor, f_codec and fragmenter."""
+    return inspect_request(metadata)

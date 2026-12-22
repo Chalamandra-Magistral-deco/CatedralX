@@ -1,4 +1,9 @@
-"""Kelly clásico y Optimal-f de Ralph Vince para gestión de capital."""
+"""Insulina y Glucagón (Gestión de Capital Biológico).
+
+Implementa el Criterio de Kelly y el Optimal-f de Ralph Vince.
+Regula la exposición al riesgo (Insulina) y la conservación de recursos
+(Glucagón), determinando cuánta energía (capital) se debe invertir.
+"""
 
 import numpy as np
 

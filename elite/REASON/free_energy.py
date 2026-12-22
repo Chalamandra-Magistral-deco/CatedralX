@@ -1,7 +1,8 @@
-"""Predictive-discrepancy score used by the reasoning cycle.
+"""Predictive-discrepancy score (Dopamina).
 
-This bounded heuristic is not physical energy or a full variational free-energy
-objective. It compares a bounded trend prediction with observed market inputs.
+Este módulo representa la DOPAMINA en la Tríada Temporal (Futuro).
+Calcula el Error de Predicción (Sorpresa) y el TD Error para modular
+la motivación y la actualización de pesos del motor.
 """
 import math
 
@@ -62,3 +63,31 @@ def prediccion_interna(hurst: float, cross_ratio: float) -> float:
     factor_reduccion = 1.0 - (score_eliptico * 0.5)
     prob_tendencia = fuerza_tendencia * factor_reduccion
     return float(max(0.0, min(1.0, prob_tendencia)))
+def td_error(recompensa_t1: float, valor_s_t: float, valor_s_t1: float, gamma: float = 0.95) -> float:
+    """
+    Error de Predicción por Diferencia Temporal (TD Learning).
+    Fórmula: delta_t = R_{t+1} + gamma * V(S_{t+1}) - V(S_t)
+    
+    Esta señal es la que la Dopamina utiliza para modular la actualización de pesos.
+    """
+    if not 0.0 <= gamma <= 1.0:
+        raise ValueError("gamma debe estar entre 0 y 1")
+    
+    delta = recompensa_t1 + (gamma * valor_s_t1) - valor_s_t
+    return float(delta)
+
+
+# ---------------------------------------------------------------------
+# DOPAMINA (Futuro / Recompensa)
+# ---------------------------------------------------------------------
+def impulso_dopaminergico(td_delta: float, sorpresa: float) -> dict:
+    """
+    Traduce el error de predicción a una señal de motivación.
+    Si el TD Error es positivo, hay recompensa y se libera dopamina.
+    """
+    motivacion = max(0.0, min(1.0, (td_delta + 1.0) / 2.0))
+    return {
+        "dopamina_liberada": motivacion,
+        "sorpresa_operacional": sorpresa,
+        "estado_motivacional": "MOTIVADO" if motivacion > 0.5 else "DESMOTIVADO"
+    }

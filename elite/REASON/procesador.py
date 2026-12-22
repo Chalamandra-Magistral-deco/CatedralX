@@ -3,8 +3,10 @@ import fcntl
 import hashlib
 import hmac
 import json
+import logging
 import os
 import tempfile
+from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -12,6 +14,8 @@ from typing import Any
 import numpy as np
 
 from .state_paths import canonical_state_path
+
+logger = logging.getLogger(__name__)
 
 RUTA_HORMONAS = canonical_state_path()
 
@@ -177,7 +181,13 @@ class ProcesadorEndocrino:
             raise ValueError("hormonas.json corrupto: concentraciones inválidas") from exc
 
     def actualizar(self, inputs: dict[str, Any]) -> dict[str, float]:
-        """Advance hormone concentrations by one homeostatic step."""
+        """
+        Avanza las concentraciones hormonales un paso homeostático.
+        
+        Física/Química (Eje HPA): dC/dt = S - lambda * C
+        Donde S es la señal de estrés (sorpresa/gap) y lambda es la tasa de aclaramiento.
+        En tiempo discreto: C_t = C_{t-1} + (S - lambda * C_{t-1}) * dt
+        """
         sorpresa = min(abs(float(inputs.get("sorpresa", 0.0))), 2.0)
         gap = min(abs(float(inputs.get("gap", 0.0))), 0.05)
         inercia = min(abs(float(inputs.get("inercia", 0.0))), 1.0)
@@ -201,8 +211,8 @@ class ProcesadorEndocrino:
             "timestamp": datetime.now(UTC).isoformat(),
             "concentracion_actual": {key: round(float(_s(value)), 4) for key, value in self.conc.items()},
             "estres_critico": self.conc["cortisol_C"] > 0.7,
-            "contexto": self.contexto,
-            "economic_feedback": getattr(self, "economic_feedback", {}),
+            "contexto": deepcopy(self.contexto),
+            "economic_feedback": deepcopy(getattr(self, "economic_feedback", {})),
         }
         integrity = _sign_state(data)
         if integrity is not None:
@@ -236,29 +246,35 @@ class ProcesadorEndocrino:
                     try:
                         temporary_path.unlink(missing_ok=True)
                     except OSError:
-                        pass
+                        logger.debug("optional state path unavailable", exc_info=True)
                     raise
             finally:
                 fcntl.flock(lock_fd, fcntl.LOCK_UN)
         finally:
             os.close(lock_fd)
         self._estado = data
-        return data
+        return deepcopy(data)
 
     def volcar_estado_quimico(self, inputs_entorno: dict[str, Any]) -> None:
         """Compatibility entry point used by the reasoning orchestrator."""
         perception = inputs_entorno.get("percepcion_espacial", {})
         self.contexto = inputs_entorno.get("contexto", self.contexto)
         self.economic_feedback = inputs_entorno.get("economic_feedback", {})
+        # PRIORIDAD CUÁNTICA: Si la inferencia activa calculó la sorpresa, usamos esa.
+        # Si no, caemos en el fallback heurístico del free_energy clásico.
+        sorpresa_entrante = perception.get(
+            "active_inference_surprise", 
+            perception.get("free_energy", 0.0)
+        )
         self.actualizar({
-            "sorpresa": perception.get("free_energy", 0.0),
+            "sorpresa": sorpresa_entrante,
             "gap": perception.get("gap_detectado", 0.0),
             "inercia": perception.get("inercia", 0.0),
         })
         self.guardar()
 
     def leer_estado_actual(self) -> dict[str, Any]:
-        return self._estado
+        return deepcopy(self._estado)
 
 
 def procesar_estado_integrado(inputs_entorno: dict[str, Any]) -> dict[str, Any]:

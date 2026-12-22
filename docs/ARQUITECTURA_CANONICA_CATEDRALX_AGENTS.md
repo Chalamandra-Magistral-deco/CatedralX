@@ -95,7 +95,7 @@ Una evaluación `ACCEPTED` de CatedralX no equivale a aceptación independiente 
 |---|---|---|
 | Pipeline CatedralX | `elite/`, CLI y grafo | Relaciones estáticas identificadas |
 | `DecisionResult` | Contratos y result store | Contrato presente |
-| Invocación desde Agents | `api/worker_loop.py` y adaptador | Ruta presente en código |
+| Invocación desde Agents | `core/worker_loop.py` y adaptador | Ruta presente en código |
 | `central_dimensions_bp` | Validación, transporte, consumo y fixtures | Productor conectado no localizado |
 | `dynamic_constraints` | Evaluador en CatedralX y transporte en Agents | Productor upstream real no demostrado |
 | Procedencia de puntuaciones | No exigida por contrato estructural actual | Requiere contrato versionado |
@@ -119,4 +119,4 @@ Esta revisión fue estática; no ejecutó código, tests, CI, contenedores ni se
 - [Cálculo multicriterio](./REASON/multicriteria.py)
 - [Percepción y validación](./PERCEIVE/percepcion.py)
 - [Agents task_contracts.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/task_contracts.py)
-- [Agents worker_loop.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/worker_loop.py)
+- [Agents worker_loop.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/core/worker_loop.py)
