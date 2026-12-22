@@ -1,0 +1,47 @@
+{
+  "schema": "cm-audit/test-run-manifest/v1",
+  "repository": "CatedralX",
+  "head": "f8c8147a37d1c9f2b6b5b973f19532677d9d302f",
+  "branch": "main",
+  "working_tree_clean": true,
+  "created_at": "2026-12-22T21:34:17Z",
+  "runs": [
+    {
+      "suite": "full",
+      "log_file": "FULL_SUITE.log",
+      "started_at": "2026-12-22T21:32:34Z",
+      "finished_at": "2026-12-22T21:32:49Z",
+      "passed": 641,
+      "skipped": 1,
+      "failed": 0,
+      "error": 0,
+      "exit_code": 0,
+      "sha256": "470b4fead4ae893bf1159f4b4509a9008777477c7a7a988e71fec37cde7f087e"
+    },
+    {
+      "suite": "local_not_slow_selector",
+      "selector": "-k \"not slow\"",
+      "log_file": "A.log",
+      "started_at": "2026-12-22T21:32:50Z",
+      "finished_at": "2026-12-22T21:33:03Z",
+      "passed": 641,
+      "skipped": 1,
+      "failed": 0,
+      "error": 0,
+      "exit_code": 0,
+      "sha256": "83864448a6e4babc5360a1182ca27c603eb8ca147a5dc0248d0bf1b4b5eff48f",
+      "note": "El selector no excluyó tests; el resultado es equivalente a la suite completa local. No se declara como la Suite A histórica."
+    }
+  ],
+  "historical_reference": {
+    "manifest": "docs/audit/evidence/test_runs/test_run_manifest.json",
+    "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+    "status": "historical_only"
+  },
+  "scope": {
+    "local_execution": true,
+    "production_certification": false,
+    "runtime_invariants_closed": false,
+    "k1_key_iso_closed": false
+  }
+}

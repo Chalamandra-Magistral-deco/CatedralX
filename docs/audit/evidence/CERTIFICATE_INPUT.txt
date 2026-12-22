@@ -1,0 +1,7 @@
+HEAD=f8c8147a37d1c9f2b6b5b973f19532677d9d302f
+ORIGIN=f8c8147a37d1c9f2b6b5b973f19532677d9d302f
+DATE=2026-12-22T21:37:19Z
+## main...origin/main
+?? docs/audit/evidence/CERTIFICATE_INPUT.txt
+?? docs/audit/evidence/test_runs_f8c8147/
+1cd5708bb50eeccd44b90c0358f38e05b75bf4304ee3f2265697c881945b3af6  scripts/K_interface_frontier.py
