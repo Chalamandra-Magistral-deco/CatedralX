@@ -105,8 +105,7 @@
           261
         ],
         "field": "automatic_retraining",
-        "value": "False",
-        "note": "Las líneas 127, 162, 261 contienen automatic_retraining=False. elite/bin/user_feedback.py:68 también contiene automatic_retraining=False pero con línea distinta. El anchor_set canónico es FEX/FEEDBACK (generate_invariant_traceability_v1_2.py:167). trading_enabled en líneas 128, 262 pertenece a K1-FEX-TRADE."
+        "note": "Ruta canónica del invariante es elite/FEX/FEEDBACK/user_feedback.py. elite/bin/user_feedback.py:68 también contiene automatic_retraining=False pero las líneas citadas como evidencia (127, 162, 261) solo existen en FEX/FEEDBACK — sin ambigüedad de ubicación para las líneas específicas."
       }
     },
     {
@@ -127,7 +126,7 @@
   "pending": [],
   "corrections_from_v1": [
     "K1-FEX-TRADE: AÑADIDO como PASS_EMPIRICAL (107 sitios, 0 True en prod, rechazo activo, 17 tests)",
-    "K1-FEX-RETRAIN: RESOLVED (era ambiguo benigno)",
+    "K1-FEX-RETRAIN: RESOLVED (field=automatic_retraining, líneas 127/162/261 en FEX/FEEDBACK/user_feedback.py; bin/user_feedback.py:68 también tiene el campo — la ambigüedad es de líneas, no de ausencia)",
     "K1-KEY-ISO: LOCALIZED_WITH_LINES (3 dominios con líneas exactas)",
     "K1-DSX-AUTH: absorbed en K1-KEY-ISO verify_fn",
     "K1-DSX-TTL: LOCATED con TTL=30s + fallback legacy",
