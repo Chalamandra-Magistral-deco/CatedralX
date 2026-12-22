@@ -1,10 +1,33 @@
 {
-  "schema": "catedralx_invariants/2",
+  "schema": "catedralx_invariants/2.1",
+  "artifact_status": "corrected_manual_inventory",
   "generated_at": "2026-12-22",
-  "supersedes": "catedralx_invariants_v1.json",
-  "supersedes_sha256": "UNKNOWN",
-  "verified": "declared_manually",
-  "verification_method": "auditor_human_review + static AST + git evidence",
+  "evaluated_head": "d8e2a9d6cb8e1867a2225d2a4e28b97d9182f875",
+  "repository_head_before_correction": "3f1720d35cb1fd73c67ad7da9865545c9bc57a7b",
+  "code_equivalence": "elite, tests and scripts unchanged from evaluated_head to repository_head_before_correction",
+  "scope": "selected_5_of_17",
+  "canonical_traceability": {
+    "path": "docs/audit/invariant_traceability_v1_2.json",
+    "sha256": "1e00f32176c5d77a53d34b82a091b72d048178ecc964a4d66b461f312d602a34",
+    "invariants": 17
+  },
+  "supersedes": {
+    "path": "docs/audit/catedralx_invariants_v2.json",
+    "sha256": "8269a66161ad5b27775fc50886611d3e9ab35474be12a9e5deefcd8eabc7886e",
+    "merge_commit": "3f1720d35cb1fd73c67ad7da9865545c9bc57a7b",
+    "pull_request": 76
+  },
+  "predecessor_claim": {
+    "claimed_path": "docs/audit/catedralx_invariants_v1.json",
+    "status": "not_located_at_claimed_path_in_evaluated_head",
+    "supersession_accredited": false
+  },
+  "verification": {
+    "mode": "manual_review_with_machine_evidence",
+    "derived_status": false,
+    "certification": "not_granted",
+    "operational_runtime_verified": 0
+  },
   "not_verified": [
     "runtime_behavior",
     "operational_enforcement",
@@ -16,7 +39,7 @@
   "invariants": [
     {
       "id": "K1-FEX-TRADE",
-      "status": "PASS_EMPIRICAL",
+      "status": "PARTIAL",
       "evidence": {
         "ast_dict_literal_False": 37,
         "ast_subscript_assign_False": 1,
@@ -26,26 +49,77 @@
         "rejection_function": "elite/FEX/GOVERNANCE/economic_cycle.py:80",
         "rejection_calls": [
           "elite/FEX/GOVERNANCE/economic_cycle.py:271",
-          "elite/FEX/GOVERNANCE/economic_cycle.py:436",
-          "elite/FEX/GOVERNANCE/economic_cycle.py:447"
+          "elite/FEX/GOVERNANCE/economic_cycle.py:436"
         ],
-        "negative_tests": "tests/test_economic_cycle.py:138,151,172,181,245,257,269"
-      }
+        "negative_tests": "tests/test_economic_cycle.py:138,151,172,181,245,257,269",
+        "ast_universe": "tracked Python files outside docs/audit",
+        "ast_dict_literal_lowercase_false_location": "tests/test_economic_cycle.py:172",
+        "controls_check": "elite/FEX/GOVERNANCE/economic_cycle.py:447",
+        "governed_outputs": [
+          "elite/FEX/GOVERNANCE/economic_cycle.py:396",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:521",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:586",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:598",
+          "elite/bin/dispatch_authorized_cycles.py:164"
+        ],
+        "negative_test_nodes": [
+          "tests/test_economic_cycle.py::test_registrar_rejects_trading_enabled_claims",
+          "tests/test_economic_cycle.py::test_load_rejects_persisted_trading_enabled_claims"
+        ]
+      },
+      "declaration": "El ciclo económico FEX auditado declara trading_enabled=False en sus salidas gobernadas y rechaza claims recursivos distintos de False en escritura y carga.",
+      "scope": "Salidas gobernadas de economic_cycle y resumen de dispatch; no ausencia global de trading.",
+      "limitations": [
+        "No excluye construcción dinámica de claves ni mutación posterior de diccionarios devueltos.",
+        "El diccionario devuelto por el verificador de identidad no pasa por el rechazo recursivo.",
+        "No acredita comportamiento operacional."
+      ],
+      "next_evidence": [
+        "Vincular AST, salidas gobernadas y nodos de test en el generador v1.3.",
+        "Decidir si authorization anidada debe pasar por rechazo recursivo."
+      ]
     },
     {
       "id": "K1-ORDERS-NO",
-      "status": "PASS_EMPIRICAL",
+      "status": "PARTIAL",
       "evidence": {
-        "execute_order_denial": "elite/AEX/ejecutor.py:71",
-        "orders_true_assignments": 0,
-        "h01_removed_api_count": 17,
-        "h01_test": "tests/test_order_safety.py:69",
-        "note": "H-01: order-authoring API was removed; APPROVER_IDENTITY_VERIFIER survives only for economic cycles"
-      }
+        "execute_order": {
+          "file": "elite/AEX/ejecutor.py",
+          "lines": [
+            71,
+            79
+          ],
+          "behavior": "unconditional DENIED with trading_enabled=False, orders_created=False, orders_executed=False"
+        },
+        "production_callers_found_in_text_search": 0,
+        "search_scope": "git grep execute_order -- elite scripts tests; matches were definition, comment, relation string and test",
+        "contract_guards": [
+          "elite/contracts/result_store.py:81",
+          "elite/contracts/result_store.py:266",
+          "elite/contracts/schemas/economic_opportunity_result.json:69",
+          "elite/contracts/schemas/economic_opportunity_result.json:70"
+        ],
+        "test_reference": "tests/test_cathedral_vectors.py:48",
+        "inherited_h01_claim": {
+          "removed_api_count": 17,
+          "test": "tests/test_order_safety.py:69",
+          "status": "not_revalidated_in_this_correction"
+        }
+      },
+      "declaration": "execute_order retorna DENIED de forma incondicional en el path AEX auditado.",
+      "scope": "Función execute_order, callers localizados por búsqueda textual y guardas de contrato citadas; no ausencia global de APIs de órdenes.",
+      "limitations": [
+        "No excluye rutas dinámicas o externas no localizadas por la búsqueda.",
+        "El conteo H-01 heredado no fue revalidado en esta corrección."
+      ],
+      "next_evidence": [
+        "Inventario AST y de callers de APIs de órdenes.",
+        "Revalidar símbolos H-01 removidos y su test asociado."
+      ]
     },
     {
       "id": "K1-KEY-ISO",
-      "status": "LOCATED_WITH_LINES",
+      "status": "PARTIAL",
       "evidence": [
         {
           "domain": "DSX",
@@ -92,11 +166,22 @@
           "compare_digest_line": 126
         }
       ],
-      "note": "3 keyrings independientes, 3 env vars separadas"
+      "note": "Tres namespaces y funciones de keyring localizados. La independencia de valores y el rechazo cruzado no están demostrados.",
+      "declaration": "DSX, FEX y HORMONAS tienen namespaces y funciones de keyring localizados por separado.",
+      "scope": "Localización arquitectónica; no independencia de valores secretos.",
+      "limitations": [
+        "No demuestra rechazo cruzado entre dominios.",
+        "No define política si dos dominios reciben el mismo valor secreto.",
+        "No acredita rotación operacional."
+      ],
+      "next_evidence": [
+        "Tests de rechazo cruzado DSX-FEX, DSX-HORMONAS y FEX-HORMONAS.",
+        "Decidir y probar política ante valores secretos iguales entre dominios."
+      ]
     },
     {
       "id": "K1-FEX-RETRAIN",
-      "status": "RESOLVED",
+      "status": "PARTIAL",
       "evidence": {
         "file": "elite/FEX/FEEDBACK/user_feedback.py",
         "lines": [
@@ -105,35 +190,145 @@
           261
         ],
         "field": "automatic_retraining",
-        "note": "Líneas 127, 162, 261 contienen automatic_retraining=False. Líneas 128 y 262 son trading_enabled (K1-FEX-TRADE)."
-      }
+        "note": "Ruta canónica citada: elite/FEX/FEEDBACK/user_feedback.py líneas 127, 162 y 261. elite/bin/user_feedback.py:68 también declara automatic_retraining=False. Líneas 128 y 262 son trading_enabled.",
+        "production_declarations": [
+          "elite/FEX/FEEDBACK/feedback_loop.py:465",
+          "elite/FEX/FEEDBACK/user_feedback.py:127",
+          "elite/FEX/FEEDBACK/user_feedback.py:162",
+          "elite/FEX/FEEDBACK/user_feedback.py:261",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:397",
+          "elite/FEX/GOVERNANCE/economic_cycle.py:597",
+          "elite/REASON/fex_feedback_adapter.py:40",
+          "elite/REASON/master_cycle.py:135",
+          "elite/bin/feedback_report.py:33",
+          "elite/bin/user_feedback.py:68"
+        ],
+        "test_references": [
+          "tests/test_acceptance_contract.py::[STRIPPED 69 bytes]",
+          "tests/test_chalamandra_fex_feedback_adapter.py:34",
+          "tests/test_chalamandra_fex_feedback_adapter.py:63",
+          "tests/test_chalamandra_master_cycle.py:136",
+          "tests/test_feedback_loop.py:136",
+          "tests/test_user_feedback.py:28",
+          "tests/test_user_feedback.py:89"
+        ]
+      },
+      "declaration": "Los outputs FEX feedback auditados declaran automatic_retraining=False.",
+      "scope": "Outputs enumerados en la evidencia; no ausencia universal de disparadores de entrenamiento.",
+      "limitations": [
+        "Falta inventario completo de disparadores train/fit/update_model.",
+        "No acredita comportamiento operacional."
+      ],
+      "next_evidence": [
+        "Inventario de disparadores de entrenamiento y callers.",
+        "Vincular outputs y tests en el generador v1.3."
+      ]
     },
     {
       "id": "K1-DSX-TTL",
-      "status": "LOCATED",
+      "status": "PARTIAL",
       "evidence": {
         "ttl_seconds": 30,
         "ttl_line": "elite/DSX/DEFENSE/guards.py:23",
         "fallback_legacy_env": "CATEDRALX_DSX_AUTH_SECRET",
-        "note": "TTL=30s + fallback legacy ≥32 bytes existe (no solo keyring versionado)"
-      }
+        "note": "TTL de 30 segundos y rechazo posterior al TTL probado. El fallback legacy existe y es superficie de migración, no evidencia adicional de seguridad.",
+        "age_condition": "elite/DSX/DEFENSE/guards.py:92",
+        "behavior_test": "tests/test_order_safety.py::test_dsx_authorization_expires_after_ttl"
+      },
+      "declaration": "La autorización DSX se rechaza cuando su edad supera 30 segundos en el path probado.",
+      "scope": "Condición de edad en guards y test conductual posterior al TTL.",
+      "limitations": [
+        "Borde exacto de 30 segundos sin test conductual explícito.",
+        "issued_at futuro determinado por código, sin test explícito.",
+        "Fallback legacy sigue siendo superficie de migración."
+      ],
+      "next_evidence": [
+        "Tests de borde exacto, issued_at futuro y path keyring versionado.",
+        "Definir fecha o condición de retiro del fallback legacy."
+      ]
     }
   ],
   "evidence_versioned": {
-    "note": "Evidencia de test runs ya versionada en docs/audit/evidence/",
-    "hashes": "76c32de51b4241b9c7a5855a8e173c0f88fe6c2d7ec57aa842505c2780fbd194  docs/audit/evidence/CERTIFICATE_INPUT.txt\nc2e00279105bfd82f1085f55508b5592525b3a3f2b9b35fdddeaa61f36026be9  docs/audit/evidence/test_runs/A.log\n0edeba1195ad424b2105b37ba34b07924ee4866a9b356690c56a5d94d3533644  docs/audit/evidence/test_runs/B.log\nc25c0fd0942ab41c5857c3884203d2e4142e3fae92ffaffae2681b181a25990e  docs/audit/evidence/test_runs/VALIDATION_226.log\n89323835c8ad6a01867dda467fd974c98031fe2bc7937311a93cba2b78d81031  docs/audit/evidence/test_runs/test_run_manifest.json\n1b8537f62f5ebcc845b0c7eff237badf9893643f9bfb11f0e7a8cc3ad1ef756b  docs/audit/evidence/test_runs_f8c8147/SHA256SUMS.txt\n2fa2a6828398192c683540acbf12d60a3f2a569b03df76ea89d7edb705554057  docs/audit/evidence/test_runs_f8c8147/test_run_manifest.json"
+    "note": "Hashes recomputados desde archivos versionados en docs/audit/evidence.",
+    "hashes": [
+      {
+        "path": "docs/audit/evidence/CERTIFICATE_INPUT.txt",
+        "sha256": "76c32de51b4241b9c7a5855a8e173c0f88fe6c2d7ec57aa842505c2780fbd194"
+      },
+      {
+        "path": "docs/audit/evidence/test_runs/A.log",
+        "sha256": "c2e00279105bfd82f1085f55508b5592525b3a3f2b9b35fdddeaa61f36026be9"
+      },
+      {
+        "path": "docs/audit/evidence/test_runs/B.log",
+        "sha256": "0edeba1195ad424b2105b37ba34b07924ee4866a9b356690c56a5d94d3533644"
+      },
+      {
+        "path": "docs/audit/evidence/test_runs/VALIDATION_226.log",
+        "sha256": "c25c0fd0942ab41c5857c3884203d2e4142e3fae92ffaffae2681b181a25990e"
+      },
+      {
+        "path": "docs/audit/evidence/test_runs/test_run_manifest.json",
+        "sha256": "89323835c8ad6a01867dda467fd974c98031fe2bc7937311a93cba2b78d81031"
+      },
+      {
+        "path": "docs/audit/evidence/test_runs_f8c8147/SHA256SUMS.txt",
+        "sha256": "1b8537f62f5ebcc845b0c7eff237badf9893643f9bfb11f0e7a8cc3ad1ef756b"
+      },
+      {
+        "path": "docs/audit/evidence/test_runs_f8c8147/test_run_manifest.json",
+        "sha256": "2fa2a6828398192c683540acbf12d60a3f2a569b03df76ea89d7edb705554057"
+      }
+    ]
   },
-  "pending": [],
-  "corrections_from_v1": [
-    "K1-FEX-TRADE: AÑADIDO como PASS_EMPIRICAL (107 sitios, 0 True en prod, rechazo activo, 17 tests)",
-    "K1-FEX-RETRAIN: RESOLVED (field=automatic_retraining, líneas 127/162/261 en FEX/FEEDBACK/user_feedback.py; bin/user_feedback.py:68 también tiene el campo — la ambigüedad es de líneas, no de ausencia)",
-    "K1-KEY-ISO: LOCALIZED_WITH_LINES (3 dominios con líneas exactas)",
-    "K1-DSX-AUTH: absorbed en K1-KEY-ISO verify_fn",
-    "K1-DSX-TTL: LOCATED con TTL=30s + fallback legacy",
-    "K1-ORDERS-NO: AÑADIDO (H-01 removió order-authoring API)",
-    "verified: declared_manually (no true automático)",
-    "not_verified explícito: 6 dimensiones",
-    "verification_method: declared_manually + static AST + git evidence",
-    "K1-FEX-RETRAIN: líneas corregidas de [128,262] a [127,162,261]. Campo es automatic_retraining, no trading_enabled (ese es K1-FEX-TRADE)."
+  "pending": [
+    {
+      "invariant": "K1-FEX-TRADE",
+      "next_evidence": [
+        "Vincular AST, salidas gobernadas y nodos de test en el generador v1.3.",
+        "Decidir si authorization anidada debe pasar por rechazo recursivo."
+      ]
+    },
+    {
+      "invariant": "K1-ORDERS-NO",
+      "next_evidence": [
+        "Inventario AST y de callers de APIs de órdenes.",
+        "Revalidar símbolos H-01 removidos y su test asociado."
+      ]
+    },
+    {
+      "invariant": "K1-KEY-ISO",
+      "next_evidence": [
+        "Tests de rechazo cruzado DSX-FEX, DSX-HORMONAS y FEX-HORMONAS.",
+        "Decidir y probar política ante valores secretos iguales entre dominios."
+      ]
+    },
+    {
+      "invariant": "K1-FEX-RETRAIN",
+      "next_evidence": [
+        "Inventario de disparadores de entrenamiento y callers.",
+        "Vincular outputs y tests en el generador v1.3."
+      ]
+    },
+    {
+      "invariant": "K1-DSX-TTL",
+      "next_evidence": [
+        "Tests de borde exacto, issued_at futuro y path keyring versionado.",
+        "Definir fecha o condición de retiro del fallback legacy."
+      ]
+    }
+  ],
+  "corrections_from_merged_a4_v2": [
+    "Estados manuales PASS_EMPIRICAL, RESOLVED, LOCATED y LOCATED_WITH_LINES sustituidos por PARTIAL.",
+    "pending vacío sustituido por pendientes por invariante.",
+    "Supersesión de v1 marcada como no acreditada por predecesor no localizado.",
+    "Alcance declarado como selected_5_of_17 frente a trazabilidad v1.2.",
+    "K1-FEX-TRADE: llamada de rechazo 447 reclasificada como controls_check.",
+    "K1-FEX-TRADE: literal lowercase false ubicado en test negativo.",
+    "K1-ORDERS-NO: conteo H-01 marcado como no revalidado en esta corrección.",
+    "K1-KEY-ISO: independencia de claves retirada como afirmación demostrada.",
+    "K1-FEX-RETRAIN: restaurada evidencia de elite/bin/user_feedback.py:68 e inventario amplio.",
+    "K1-DSX-TTL: añadidos condición de edad y test conductual de expiración.",
+    "Hashes de evidencia convertidos a registros estructurados y recomputados."
   ]
 }
