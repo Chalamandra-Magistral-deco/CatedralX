@@ -1,0 +1,24 @@
+PASS tarjan_equals_kosaraju
+PASS tarjan_equals_networkx
+PASS kosaraju_equals_networkx
+PASS bridges_equals_networkx
+PASS articulations_equals_networkx
+PASS graph_has_111_nodes
+PASS graph_has_129_directed_edges
+PASS graph_has_128_undirected_edges
+PASS git_repository_identified
+PASS script_exists
+
+SCC: 110 110 110
+PUENTES: 39 39
+ARTICULACIONES: 19 19
+
+BRANCH: main
+HEAD: 93e850868e6ae5d385f5bb26be5ffcec88e80ad0
+TREE: e65c828e50471226ae3daf31b47a0de7f57d9759
+WORKING_TREE_CLEAN: True
+GRAPH_SHA256: 5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0
+SCRIPT_SHA256: aaaf9a42a41c4b16cde7ae4312afc34415898363347bc2b7927e1356dbbc6170
+ALL_CHECKS_PASSED: True
+MANIFEST: /data/data/com.termux/files/home/catedralx_certificacion_integral.json
+MANIFEST_SHA256: 93c6de3c6f6cdff83a746afba004bbb41e68c8890b0379cc79b51612be5cd4c7
