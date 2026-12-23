@@ -1,0 +1,92 @@
+{
+  "document": "C9 — Certificación: consumo de la tríada temporal",
+  "version": "1.0",
+  "date": "2026-12-22",
+  "repository": "CatedralX",
+  "branch": "audit/graph-certification-evidence-20261222",
+  "audited_commit": "bb69846cee7fbfc9af506afd381ccaa59b841ba9",
+  "compared_head": "eeb029ebd4d7cbaf4e6f82b1f65a521e3c65e6b3",
+  "comparison": {
+    "semantic_difference_in_audited_node": false,
+    "scope": "elite/REASON/orchestrator.py y ruta de cálculo/serialización de la tríada"
+  },
+  "status": "CERTIFICADO",
+  "verdict": "CUMPLE_CON_LIMITACIONES",
+  "subject": "Consumo de la tríada temporal en el ciclo REASON",
+  "evidence": {
+    "file": "elite/REASON/orchestrator.py",
+    "import_line": 33,
+    "call_line": 284,
+    "serialization_line": 513,
+    "call": "calcular_triada_temporal(estado_hormonal, error_prediccion=fe)",
+    "serialization": "cognitive[\"triada_temporal\"] = triada",
+    "executed_inside_cycle": true
+  },
+  "signal_origin": {
+    "cortisol_default": 0.3,
+    "glutamate_default": 0.6,
+    "hurst_cortisol_adjustment": 0.1,
+    "direct_bdnf_injection_into_triad_call": false,
+    "direct_plasticity_block_flag_injection_into_triad_call": false
+  },
+  "separate_chains": {
+    "sensory": [
+      "PERCEIVE",
+      "TRPV1/BDNF",
+      "SensoryInput",
+      "orchestrator",
+      "cognitive.sensores_biologicos",
+      "percepcion_espacial",
+      "diagnostic_evidence_not_gate"
+    ],
+    "temporal_triad": [
+      "orchestrator",
+      "estado_hormonal",
+      "calcular_triada_temporal",
+      "pasado_memoria.plasticidad",
+      "pasado_memoria.estado",
+      "cognitive.triada_temporal"
+    ]
+  },
+  "operational_authority": {
+    "triad_serialized": true,
+    "blocked_state_changes_control_flow": false,
+    "growth_allowed_false_derived_from_triad": false,
+    "blocked_state_classification": "diagnostic_in_this_audit_scope",
+    "triad_persistence_between_cycles_verified": false
+  },
+  "separate_hormonal_gate": {
+    "orchestrator_cortisol_ok_line": 425,
+    "orchestrator_size_dsx_line": 432,
+    "flujo_neural_gate_lines": [
+      103,
+      104
+    ],
+    "affects_size_dsx": true,
+    "equivalent_to_triad_blocked_state": false,
+    "final_effect_of_size_dsx": "not_certified; consumers remain to be inspected"
+  },
+  "node_closure": {
+    "C6": "CUMPLE",
+    "C7": "CUMPLE",
+    "C7.1": "CUMPLE",
+    "C8": "CUMPLE",
+    "C9": "CUMPLE"
+  },
+  "limitations": [
+    "No demonstrated BDNF-to-cortisol/triad bridge",
+    "No demonstrated BLOQUEADO-to-growth_allowed veto",
+    "No verified triad persistence between cycles in the audited fragment",
+    "No declared pain/TRPV1-to-cognitive-block causality demonstrated",
+    "Biological docstring must describe diagnostic authority, not an unverified veto"
+  ],
+  "next_audit": {
+    "target_files": [
+      "elite/REASON/flujo_neural.py",
+      "elite/REASON/orchestrator.py"
+    ],
+    "target": "Trace every consumer of size_dsx and determine its actual effect on assimilation, growth, or sizing",
+    "global_block_claim_allowed": false
+  },
+  "scope_limit": "This record does not certify production runtime, global veto behavior, or biological causality."
+}
