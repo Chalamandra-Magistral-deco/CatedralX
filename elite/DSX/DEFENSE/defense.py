@@ -37,13 +37,8 @@ def limitar_tasa(
     ventana: int = 60,
 ) -> bool:
     """Record a call and report whether the rolling limit is reached."""
-    ahora = time.time()
-    while timestamps and ahora - timestamps[0] > ventana:
-        timestamps.pop(0)
-    if len(timestamps) >= max_calls:
-        return True
-    timestamps.append(ahora)
-    return False
+    from DSX.DEFENSE.lateral_core import rate_limited
+    return rate_limited(timestamps, max_calls, ventana)
 
 
 def _panic_path() -> Path:
