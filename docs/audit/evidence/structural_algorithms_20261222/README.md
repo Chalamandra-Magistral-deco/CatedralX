@@ -41,3 +41,22 @@ correctness of graph extraction.
 
 It does not replace or retroactively modify the original
 structural certification.
+
+## Reproducibility evidence
+
+The package includes an independent reconstruction procedure:
+
+- `reproduce_structural_algorithms.py`: verifies input hashes and
+  reconstructs the canonical JSON in memory.
+- `REPRODUCIBILITY_SHA256.md`: records the execution result and scope.
+
+Observed result:
+
+- Nodes: 111
+- Directed edges: 129
+- Canonical bytes: 11625
+- Expected and reconstructed SHA-256:
+  `bb6f469c5ac31836bd633a6c2bfcfc446eca30a20e304dcfb2d3c55e6992b12a`
+- Match: true
+- Process exit code: 0
+- Reference JSON written or modified: no

@@ -1,0 +1,92 @@
+{
+  "meta_data": {
+    "origen": "CATEDRAL_VECTOR_1_SCX",
+    "timestamp_ciclo": 1798091983,
+    "hash_seguro": true,
+    "version": "4.0",
+    "cycle_id": "5588ad16-8c5e-45e3-9a8d-4be0705c379c",
+    "decision": "hold",
+    "regime": "NEURAL_INHIBITION_HOLD",
+    "signal_strength": 0.0,
+    "evaluation_gate": "BLOCKED_UNCERTAINTY",
+    "market_source": "binance_spot_public:BTCUSDT:1m",
+    "observed_at": "2026-12-24T05:58:59.999000+00:00"
+  },
+  "concentracion_actual": {
+    "oxitocina_O": 0.3603,
+    "dopamina_D": 0.0,
+    "serotonina_S": 0.097,
+    "cortisol_C": 0.411,
+    "adrenalina_A": 0.8542,
+    "melatonina_M": 0.2
+  },
+  "derivadas_estado_dt": {
+    "dO_dt": -0.0048,
+    "dD_dt": -0.042,
+    "dS_dt": -0.0348,
+    "dC_dt": 0.003,
+    "dA_dt": 0.028,
+    "dM_dt": 0.0
+  },
+  "macro_estados_sinteticos": {
+    "felicidad": 0.1524,
+    "ansiedad": 0.6326,
+    "motivacion": 0.0425,
+    "estres_critico": false,
+    "fase_oscilacion": "DIURNA_COS",
+    "_derivation": {
+      "felicidad": "(oxitocina_O + dopamina_D + serotonina_S) / 3",
+      "ansiedad": "(cortisol_C + adrenalina_A) / 2",
+      "fase_oscilacion": "DIURNA_COS if melatonina_M < 0.5 else NOCTURNA",
+      "motivacion": "cognitive_state.calcular_triada_temporal",
+      "derivadas": "delta (after - before) por ciclo"
+    }
+  },
+  "percepcion_espacial": {
+    "hurst": 0.7773,
+    "gap_detectado": 0.0,
+    "inercia": -0.00027927812775285776,
+    "free_energy": 0.7005,
+    "trpv1_dolor": 0.0,
+    "bdnf_plasticidad": 0.9978,
+    "plasticidad_bloqueada": false,
+    "precio_actual": 47788.46,
+    "volatilidad_realizada": 0.0008592157,
+    "volatilidad_reciente": 0.0013741919,
+    "volatilidad_baseline": 0.0006953204,
+    "max_drawdown_pct": -0.459901,
+    "retorno_acumulado_pct": 1.269416,
+    "observaciones": 59
+  },
+  "giroscopio": {
+    "fase": "CAOS",
+    "orientacion": "NEUTRO",
+    "omega": -0.4753358324512331,
+    "precesion": -0.03766015670462402,
+    "estabilidad": 0.0792285246210378,
+    "entropia": 0.9207714753789622,
+    "confianza": 0.04156836791641378,
+    "hurst_corto": 0.5396142623105189,
+    "hurst_largo": 0.7772821785361355
+  },
+  "razon_anarmonica": {
+    "cross_ratio": 1.4377653697099755,
+    "señal": "buy",
+    "zona": "indefinido",
+    "score": 0.0018,
+    "señal_combinada": "lateral",
+    "dist_equilibrio_pct": 0.24377653697099752,
+    "pivots_usados": [],
+    "punto_equilibrio": 41992.65090253132,
+    "score_eliptico": 0.0018094358535333263
+  },
+  "historico_contextual": {
+    "market_phase": "NEURAL_INHIBITION_HOLD",
+    "geometry_regime": "HIPERBOLICO",
+    "señal_combinada": "lateral",
+    "last_decision": "hold",
+    "decision_financiera": "hold",
+    "modo": "PROTECCION",
+    "carga_mental": 0.194
+  }
+}
