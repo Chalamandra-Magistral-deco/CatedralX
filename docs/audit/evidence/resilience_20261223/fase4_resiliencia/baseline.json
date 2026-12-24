@@ -1,0 +1,14 @@
+{
+  "fase": "4.1",
+  "descripcion": "Linea base topologica",
+  "canonical_json": "~/catedralx_ge_v10_canonical.json",
+  "canonical_sha256": "5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0",
+  "nodos": 111,
+  "aristas_dirigidas": 129,
+  "aristas_no_dirigidas": 128,
+  "componentes_debiles": 27,
+  "tamano_componente_gigante": 83,
+  "alcance_dirigido_total": 319,
+  "nodos_sin_conexiones": 24,
+  "lazos_dirigidos": 0
+}

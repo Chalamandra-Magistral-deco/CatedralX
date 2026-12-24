@@ -1,0 +1,916 @@
+{
+  "fase": "3",
+  "sistema": "CatedralX",
+  "head": "eeb029ebd4d7cbaf4e6f82b1f65a521e3c65e6b3",
+  "tree": "82d3b91ec8bbaeb6b16df587df71ded8205b5a00",
+  "grafo_usado": "../../docs/audit/evidence/graph_certification_93e8508/graph_input.json",
+  "estado": "ARTICULADORES_CERTIFICADOS_CORTES_MEDIDOS",
+  "nodos_count": 111,
+  "aristas_count": 129,
+  "componentes_base": 27,
+  "pares_alcanzables_base": 319,
+  "total_articuladores": 19,
+  "articuladores": [
+    "elite/AEX/DECISION/operador",
+    "elite/AEX/DECISION/ordenes",
+    "elite/DSX/DEFENSE/guards",
+    "elite/ENERGY/resource_governor",
+    "elite/FEX/FEEDBACK/feedback_loop",
+    "elite/FEX/GOVERNANCE/economic_cycle",
+    "elite/MCX/OPTIMIZE/ganancias",
+    "elite/MCX/multicriteria",
+    "elite/MSX/provenance",
+    "elite/PERCEIVE/bunker",
+    "elite/PERCEIVE/http_transport",
+    "elite/PERCEIVE/stream_altar",
+    "elite/REASON/flujo_neural",
+    "elite/REASON/multicriteria",
+    "elite/REASON/orchestrator",
+    "elite/bin/dispatch_agents",
+    "elite/bin/nexus",
+    "elite/contracts/actions",
+    "elite/contracts/result_store"
+  ],
+  "bridges_certificados": [
+    [
+      "elite/AEX/DECISION/black_scholes",
+      "elite/AEX/DECISION/operador"
+    ],
+    [
+      "elite/AEX/DECISION/operador",
+      "elite/AEX/DECISION/posicion"
+    ],
+    [
+      "elite/AEX/DECISION/ordenes",
+      "elite/FEX/GOVERNANCE/economic_cycle"
+    ],
+    [
+      "elite/AEX/DECISION/ordenes",
+      "elite/bin/verify_approver_identity"
+    ],
+    [
+      "elite/AEX/DECISION/riesgo",
+      "elite/contracts/actions"
+    ],
+    [
+      "elite/DSX/DEFENSE/f_codec",
+      "elite/DSX/DEFENSE/guards"
+    ],
+    [
+      "elite/DSX/DEFENSE/fragmenter",
+      "elite/DSX/DEFENSE/guards"
+    ],
+    [
+      "elite/DSX/DEFENSE/guardian_ram",
+      "elite/PERCEIVE/bunker"
+    ],
+    [
+      "elite/DSX/DEFENSE/guards",
+      "elite/DSX/DEFENSE/sandbox_deceptor"
+    ],
+    [
+      "elite/DSX/DEFENSE/guards",
+      "elite/FEX/GOVERNANCE/sustainability"
+    ],
+    [
+      "elite/ENERGY/resource_governor",
+      "elite/ENERGY/virtual_vanadium_battery"
+    ],
+    [
+      "elite/ENERGY/resource_governor",
+      "elite/MSX/energy_ledger"
+    ],
+    [
+      "elite/FEX/FEEDBACK/feedback_loop",
+      "elite/FEX/GOVERNANCE/producer"
+    ],
+    [
+      "elite/FEX/FEEDBACK/feedback_loop",
+      "elite/bin/feedback_report"
+    ],
+    [
+      "elite/FEX/FEEDBACK/trainer",
+      "elite/FEX/trainer"
+    ],
+    [
+      "elite/FEX/FEEDBACK/user_feedback",
+      "elite/bin/user_feedback"
+    ],
+    [
+      "elite/FEX/GOVERNANCE/economic_cycle",
+      "elite/bin/impact_cycle"
+    ],
+    [
+      "elite/FEX/GOVERNANCE/economic_cycle",
+      "elite/bin/reconcile_venous_feedback"
+    ],
+    [
+      "elite/MCX/OPTIMIZE/ganancias",
+      "elite/MCX/OPTIMIZE/mental"
+    ],
+    [
+      "elite/MCX/OPTIMIZE/ganancias",
+      "elite/MCX/OPTIMIZE/poder_real"
+    ],
+    [
+      "elite/MCX/OPTIMIZE/ganancias",
+      "elite/MCX/OPTIMIZE/sentiment_engine"
+    ],
+    [
+      "elite/MCX/OPTIMIZE/ganancias",
+      "elite/MCX/OPTIMIZE/system_entropy"
+    ],
+    [
+      "elite/MCX/OPTIMIZE/homeostasis",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/MCX/OPTIMIZE/kelly_vince",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/MCX/__init__",
+      "elite/MCX/multicriteria"
+    ],
+    [
+      "elite/MCX/multicriteria",
+      "elite/REASON/multicriteria"
+    ],
+    [
+      "elite/MSX/cycle_manifest",
+      "elite/MSX/provenance"
+    ],
+    [
+      "elite/PERCEIVE/http_transport",
+      "elite/bin/dispatch_agents"
+    ],
+    [
+      "elite/PERCEIVE/radar_watcher",
+      "elite/PERCEIVE/stream_altar"
+    ],
+    [
+      "elite/REASON/active_inference",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/REASON/affective",
+      "elite/REASON/flujo_neural"
+    ],
+    [
+      "elite/REASON/cerebellum",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/REASON/dynamic_constraints",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/REASON/economic_feedback",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/REASON/free_energy",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/REASON/hamiltonian",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/REASON/mental_power",
+      "elite/REASON/orchestrator"
+    ],
+    [
+      "elite/bin/consola_vectores",
+      "elite/bin/nexus"
+    ],
+    [
+      "elite/bin/verify_result_store",
+      "elite/contracts/result_store"
+    ]
+  ],
+  "cortes": [
+    {
+      "cut_id": "CUT-001",
+      "nodo": "elite/AEX/DECISION/operador",
+      "componentes_despues": 29,
+      "delta_componentes": 2,
+      "pares_despues": 304,
+      "pares_perdidos": 15,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-002",
+      "nodo": "elite/AEX/DECISION/ordenes",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 313,
+      "pares_perdidos": 6,
+      "huerfanos_count": 67,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback",
+        "elite/FEX/GOVERNANCE/__init__"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-003",
+      "nodo": "elite/DSX/DEFENSE/guards",
+      "componentes_despues": 31,
+      "delta_componentes": 4,
+      "pares_despues": 290,
+      "pares_perdidos": 29,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "CRITICO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-004",
+      "nodo": "elite/ENERGY/resource_governor",
+      "componentes_despues": 29,
+      "delta_componentes": 2,
+      "pares_despues": 299,
+      "pares_perdidos": 20,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-005",
+      "nodo": "elite/FEX/FEEDBACK/feedback_loop",
+      "componentes_despues": 29,
+      "delta_componentes": 2,
+      "pares_despues": 291,
+      "pares_perdidos": 28,
+      "huerfanos_count": 68,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-006",
+      "nodo": "elite/FEX/GOVERNANCE/economic_cycle",
+      "componentes_despues": 30,
+      "delta_componentes": 3,
+      "pares_despues": 310,
+      "pares_perdidos": 9,
+      "huerfanos_count": 68,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "CRITICO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-007",
+      "nodo": "elite/MCX/OPTIMIZE/ganancias",
+      "componentes_despues": 31,
+      "delta_componentes": 4,
+      "pares_despues": 301,
+      "pares_perdidos": 18,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "CRITICO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-008",
+      "nodo": "elite/MCX/multicriteria",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 312,
+      "pares_perdidos": 7,
+      "huerfanos_count": 67,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-009",
+      "nodo": "elite/MSX/provenance",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 312,
+      "pares_perdidos": 7,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-010",
+      "nodo": "elite/PERCEIVE/bunker",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 273,
+      "pares_perdidos": 46,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-011",
+      "nodo": "elite/PERCEIVE/http_transport",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 314,
+      "pares_perdidos": 5,
+      "huerfanos_count": 65,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-012",
+      "nodo": "elite/PERCEIVE/stream_altar",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 311,
+      "pares_perdidos": 8,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-013",
+      "nodo": "elite/REASON/flujo_neural",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 316,
+      "pares_perdidos": 3,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-014",
+      "nodo": "elite/REASON/multicriteria",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 308,
+      "pares_perdidos": 11,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-015",
+      "nodo": "elite/REASON/orchestrator",
+      "componentes_despues": 37,
+      "delta_componentes": 10,
+      "pares_despues": 160,
+      "pares_perdidos": 159,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "CRITICO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-016",
+      "nodo": "elite/bin/dispatch_agents",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 314,
+      "pares_perdidos": 5,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-017",
+      "nodo": "elite/bin/nexus",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 308,
+      "pares_perdidos": 11,
+      "huerfanos_count": 67,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-018",
+      "nodo": "elite/contracts/actions",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 301,
+      "pares_perdidos": 18,
+      "huerfanos_count": 68,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/DECISION/riesgo",
+        "elite/AEX/__init__",
+        "elite/AEX/ejecutor",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    {
+      "cut_id": "CUT-019",
+      "nodo": "elite/contracts/result_store",
+      "componentes_despues": 28,
+      "delta_componentes": 1,
+      "pares_despues": 310,
+      "pares_perdidos": 9,
+      "huerfanos_count": 67,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "ALTO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    }
+  ]
+}

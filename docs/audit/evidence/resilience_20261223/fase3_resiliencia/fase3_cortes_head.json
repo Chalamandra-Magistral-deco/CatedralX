@@ -1,0 +1,9 @@
+{
+  "fase": "3",
+  "sistema": "CatedralX",
+  "head": "eeb029ebd4d7cbaf4e6f82b1f65a521e3c65e6b3",
+  "tree": "82d3b91ec8bbaeb6b16df587df71ded8205b5a00",
+  "estado": "PENDIENTE_EXTRACCION_GRAFO",
+  "grafo_usado": "../../docs/audit/evidence/structural_algorithms_20261222/catedralx_algoritmos_estructurales.json",
+  "nota": "Falta cargar el grafo canonico del HEAD; no se inventan articuladores ni cortes."
+}

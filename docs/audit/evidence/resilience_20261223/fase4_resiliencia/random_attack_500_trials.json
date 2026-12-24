@@ -1,0 +1,32 @@
+{
+  "fase": "4.4",
+  "descripcion": "Retirada aleatoria",
+  "semilla": 20261223,
+  "trials_por_k": 500,
+  "max_k": 10,
+  "simulaciones_totales": 5000,
+  "metodo": "permutacion aleatoria sin reemplazo",
+  "baseline": {
+    "giant": 83,
+    "componentes": 27,
+    "alcance": 319
+  },
+  "comparacion": [
+    {"k": 1, "random_giant_media": 81.74, "random_giant_mediana": 82.0, "random_giant_min": 69, "random_giant_max": 83, "target_giant": 69, "random_reach_media": 312.08, "target_reach": 160, "random_components_media": 27.14},
+    {"k": 2, "random_giant_media": 80.33, "random_giant_mediana": 81.0, "random_giant_min": 64, "random_giant_max": 83, "target_giant": 55, "random_reach_media": 302.39, "target_reach": 142, "random_components_media": 27.43},
+    {"k": 3, "random_giant_media": 78.94, "random_giant_mediana": 80.0, "random_giant_min": 50, "random_giant_max": 83, "target_giant": 55, "random_reach_media": 294.65, "target_reach": 137, "random_components_media": 27.61},
+    {"k": 4, "random_giant_media": 77.74, "random_giant_mediana": 79.0, "random_giant_min": 49, "random_giant_max": 83, "target_giant": 55, "random_reach_media": 287.64, "target_reach": 134, "random_components_media": 27.73},
+    {"k": 5, "random_giant_media": 76.53, "random_giant_mediana": 78.0, "random_giant_min": 49, "random_giant_max": 82, "target_giant": 55, "random_reach_media": 280.84, "target_reach": 131, "random_components_media": 27.79},
+    {"k": 6, "random_giant_media": 75.34, "random_giant_mediana": 77.0, "random_giant_min": 49, "random_giant_max": 81, "target_giant": 52, "random_reach_media": 275.01, "target_reach": 109, "random_components_media": 27.84},
+    {"k": 7, "random_giant_media": 74.18, "random_giant_mediana": 75.0, "random_giant_min": 48, "random_giant_max": 80, "target_giant": 27, "random_reach_media": 268.51, "target_reach": 97, "random_components_media": 27.95},
+    {"k": 8, "random_giant_media": 72.95, "random_giant_mediana": 74.0, "random_giant_min": 47, "random_giant_max": 80, "target_giant": 24, "random_reach_media": 261.59, "target_reach": 88, "random_components_media": 28.08},
+    {"k": 9, "random_giant_media": 71.60, "random_giant_mediana": 73.0, "random_giant_min": 36, "random_giant_max": 79, "target_giant": 22, "random_reach_media": 254.45, "target_reach": 73, "random_components_media": 28.22},
+    {"k": 10, "random_giant_media": 70.33, "random_giant_mediana": 72.0, "random_giant_min": 36, "random_giant_max": 79, "target_giant": 22, "random_reach_media": 247.58, "target_reach": 66, "random_components_media": 28.37}
+  ],
+  "control_k10": {
+    "random_giant": [70.33, 72.0, 36, 79],
+    "random_reach": [247.584, 259.0, 106, 307],
+    "targeted": [22, 56, 66]
+  },
+  "archivos_escritos_por_experimento": false
+}

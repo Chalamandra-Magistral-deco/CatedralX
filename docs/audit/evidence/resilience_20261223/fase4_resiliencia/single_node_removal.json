@@ -1,0 +1,105 @@
+{
+  "fase": "4.2",
+  "descripcion": "Retirada individual de cada nodo",
+  "baseline": {
+    "giant": 83,
+    "alcance": 319,
+    "componentes": 27
+  },
+  "mayor_perdida_giant": [
+    {
+      "nodo": "elite/REASON/orchestrator",
+      "giant": 69,
+      "perdida_giant": 14,
+      "componentes": 37,
+      "alcance": 160,
+      "perdida_alcance": 159
+    },
+    {
+      "nodo": "elite/PERCEIVE/http_transport",
+      "giant": 75,
+      "perdida_giant": 8,
+      "componentes": 28,
+      "alcance": 314,
+      "perdida_alcance": 5
+    },
+    {
+      "nodo": "elite/bin/dispatch_agents",
+      "giant": 76,
+      "perdida_giant": 7,
+      "componentes": 28,
+      "alcance": 314,
+      "perdida_alcance": 5
+    },
+    {
+      "nodo": "elite/DSX/DEFENSE/guards",
+      "giant": 78,
+      "perdida_giant": 5,
+      "componentes": 31,
+      "alcance": 290,
+      "perdida_alcance": 29
+    },
+    {
+      "nodo": "elite/MCX/OPTIMIZE/ganancias",
+      "giant": 78,
+      "perdida_giant": 5,
+      "componentes": 31,
+      "alcance": 301,
+      "perdida_alcance": 18
+    },
+    {
+      "nodo": "elite/FEX/GOVERNANCE/economic_cycle",
+      "giant": 78,
+      "perdida_giant": 5,
+      "componentes": 30,
+      "alcance": 310,
+      "perdida_alcance": 9
+    }
+  ],
+  "mayor_perdida_alcance": [
+    {
+      "nodo": "elite/REASON/orchestrator",
+      "alcance": 160,
+      "perdida_alcance": 159,
+      "giant": 69,
+      "perdida_giant": 14
+    },
+    {
+      "nodo": "elite/REASON/razon",
+      "alcance": 270,
+      "perdida_alcance": 49,
+      "giant": 82,
+      "perdida_giant": 1
+    },
+    {
+      "nodo": "elite/REASON/procesador",
+      "alcance": 272,
+      "perdida_alcance": 47,
+      "giant": 82,
+      "perdida_giant": 1
+    },
+    {
+      "nodo": "elite/PERCEIVE/bunker",
+      "alcance": 273,
+      "perdida_alcance": 46,
+      "giant": 81,
+      "perdida_giant": 2
+    },
+    {
+      "nodo": "elite/DSX/DEFENSE/guards",
+      "alcance": 290,
+      "perdida_alcance": 29,
+      "giant": 78,
+      "perdida_giant": 5
+    },
+    {
+      "nodo": "elite/FEX/FEEDBACK/feedback_loop",
+      "alcance": 291,
+      "perdida_alcance": 28,
+      "giant": 80,
+      "perdida_giant": 3
+    }
+  ],
+  "nodos_evaluados": 111,
+  "archivos_escritos_por_experimento": false
+}
