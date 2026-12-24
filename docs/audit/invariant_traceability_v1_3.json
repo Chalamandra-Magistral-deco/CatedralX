@@ -1,0 +1,1352 @@
+{
+  "invariants": [
+    {
+      "anchor_set": [
+        {
+          "file": "elite/AEX/ejecutor.py",
+          "lines": "63-79",
+          "pattern": "def execute_order",
+          "snippet_sha256": "76a8ff150d3b0e1cc60a53d749780e721a8e6e921ccc13902b2683d9013140b6"
+        },
+        {
+          "file": "elite/AEX/ejecutor.py",
+          "lines": "4-8",
+          "pattern": "DENIED",
+          "snippet_sha256": "dcbc9493271606314015826a46e6a18254bcfc7304ec33c38dea36e33bdd3543"
+        },
+        {
+          "file": "elite/AEX/ejecutor.py",
+          "lines": "72-76",
+          "pattern": "DENIED",
+          "snippet_sha256": "a0a32eb86b5c659752e5420073f1ec8d4eab8f944abbf3df0a08dea1c212a277"
+        }
+      ],
+      "control_point": {
+        "file": "elite/AEX/ejecutor.py",
+        "lines": "63-79",
+        "snippet_sha": "76a8ff150d3b",
+        "snippet_sha256": "76a8ff150d3b0e1cc60a53d749780e721a8e6e921ccc13902b2683d9013140b6"
+      },
+      "declaration": "execute_order() retorna DENIED y no ejecuta órdenes en el path AEX auditado",
+      "domain": "AEX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-AEX-EXEC",
+      "notes": "Runtime operacional pendiente. No se afirma ausencia global de otros ejecutores fuera del path auditado.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de función execute_order()",
+        "result": "Retorno explícito {'status': 'DENIED', 'trading_enabled': False}",
+        "type": "static_ast"
+      },
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_refs": [
+        "tests/test_cathedral_vectors.py::test_action_boundary_never_executes",
+        "tests/test_action_contract.py::test_operator_never_claims_live_execution_is_authorized"
+      ],
+      "test_status": "PASADO_SUITE_A",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/AEX/ejecutor.py",
+          "lines": "9-33",
+          "pattern": "def preparar_intencion",
+          "snippet_sha256": "891fc90265dc26351e3a649e650fc4fbc5f41ffac69de007278e50b16016fece"
+        },
+        {
+          "file": "elite/AEX/DECISION/operador.py",
+          "lines": "89-97",
+          "pattern": "\"ejecucion_autorizada\": False",
+          "snippet_sha256": "9a9463fe5615cfc04cd2dcdf7dc206b08d91963ec6df90202fcb326e8a1bd439"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "444-450",
+          "pattern": "BLOCKED_REVIEW_ONLY",
+          "snippet_sha256": "8366daa3f86b5af9422b4721f8898274308fa73904a6005ceea49632e0ad3a95"
+        }
+      ],
+      "control_point": {
+        "file": "elite/AEX/ejecutor.py",
+        "lines": "9-33",
+        "snippet_sha": "891fc90265dc",
+        "snippet_sha256": "891fc90265dc26351e3a649e650fc4fbc5f41ffac69de007278e50b16016fece"
+      },
+      "declaration": "El handoff AEX es review-only bloqueado; puede conservar candidato direccional y tamaño, pero ejecucion_autorizada/trading/orders permanecen False",
+      "domain": "AEX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-AEX-INTENT",
+      "notes": "HOLD/tamaño cero se fuerza ante panic, bloqueo DSX final o firma inválida; no en todo paso válido.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de retorno de preparar_intencion()",
+        "result": "Diccionario de retorno contiene los tres campos en False",
+        "type": "static_ast"
+      },
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_refs": [
+        "tests/test_action_contract.py::test_action_boundary_normalizes_without_enabling_execution",
+        "tests/test_acceptance_contract.py::test_acceptance_real_orchestrator_passes_authenticated_fex_to_dsx_but_aex_stays_review_only"
+      ],
+      "test_status": "PASADO_SUITE_A",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "96-98",
+          "pattern": "financial_execution_authorized",
+          "snippet_sha256": "43afe2b13ae4e07f73aafa8b3fe6bf8bf872ab2d23cb16b476d32b9dc08218c3"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "191-193",
+          "pattern": "financial_execution_authorized",
+          "snippet_sha256": "478e90026737d573d8fc3d024da1202fdc6061b480f0fb2541353d31e049ea9a"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "207-209",
+          "pattern": "financial_execution_authorized",
+          "snippet_sha256": "11c9130fc24f19c2ad685f0e4263a004e869a35bcd48bd7e5627b8af6e08008d"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "219-221",
+          "pattern": "financial_execution_authorized",
+          "snippet_sha256": "ca31b91bd6a863ad1fcd1e396f4c3306f33ef23ae1ceb5214926fb351ce5dba1"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "399-405",
+          "pattern": "\"tamano\": 0\\.0",
+          "snippet_sha256": "15851114f9617cd61f08a7f19841b4b602cfc3575a5ba20b20dd929c9c29b96a"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "15-19",
+          "pattern": "verificar_autorizacion_ejecucion",
+          "snippet_sha256": "0416de6ba65a1469be4de111ce30916eb6af17d870cb4cbbc9990dc23f3d22db"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "408-412",
+          "pattern": "verificar_autorizacion_ejecucion",
+          "snippet_sha256": "1c4547ac65c1fdbfa8b16fadd221e6fe182a7b3a0923cf58f3f96a9fcb279526"
+        }
+      ],
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py",
+        "lines": "96-98",
+        "snippet_sha": "43afe2b13ae4",
+        "snippet_sha256": "43afe2b13ae4e07f73aafa8b3fe6bf8bf872ab2d23cb16b476d32b9dc08218c3"
+      },
+      "declaration": "DSX emite autorización firmada ligada a contexto de revisión tamaño cero; no autoriza ejecución financiera",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "7 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DSX-AUTH",
+      "notes": "Pendiente enumerar exhaustivamente todos los retornos alternativos de guards en v1.2.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Búsqueda de literal 'financial_execution_authorized': False",
+        "result": "4 ocurrencias confirmadas en funciones de guard",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_acceptance_contract.py::test_acceptance_real_orchestrator_rejects_expired_or_invalid_dsx_authorization",
+        "tests/test_order_safety.py::test_operator_filters_never_claim_explicit_execution_authorization"
+      ],
+      "test_status": "PASADO_SUITE_A_B_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "21-25",
+          "pattern": "DSX_AUTH_TTL_SECONDS|TTL.*30|30.*TTL",
+          "snippet_sha256": "363bb09f2d7c1bca5ba7c6ae63826bf3da03b42ff3002b2bc8ed30a5276e67ee"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "90-94",
+          "pattern": "DSX_AUTH_TTL_SECONDS|TTL.*30|30.*TTL",
+          "snippet_sha256": "45ef3955621c50458e5388cb67ad798a7cc2bb09ae7dc32cb84907e53befa4d0"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "8-48",
+          "pattern": "def _dsx_auth_keyring",
+          "snippet_sha256": "fcdebb2484f6829b2c1f0741ab93680835f7062286de84300bb8c098e48dbaad"
+        }
+      ],
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py",
+        "lines": "21-25",
+        "snippet_sha": "363bb09f2d7c",
+        "snippet_sha256": "363bb09f2d7c1bca5ba7c6ae63826bf3da03b42ff3002b2bc8ed30a5276e67ee"
+      },
+      "declaration": "La autorización DSX usa TTL de 30s y keyring versionado o secreto legacy permitido",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DSX-TTL",
+      "notes": "Legacy secret es ventana de compatibilidad declarada, no equivalencia permanente.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de DSX_AUTH_TTL_SECONDS y _dsx_auth_keyring()",
+        "result": "Constante TTL = 30, keyring cargado desde variable de entorno",
+        "type": "static_ast"
+      },
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_refs": [
+        "tests/test_order_safety.py::test_dsx_authorization_expires_after_ttl"
+      ],
+      "test_status": "PASADO_SUITE_B",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/DSX/DEFENSE/defense.py",
+          "lines": "41-57",
+          "pattern": "def _panic_path",
+          "snippet_sha256": "027cb82d555db0828b0cdea32ed1be8f0288f623256dcbdf41229bd62c490da1"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "392-396",
+          "pattern": "panic_active = defense\\._panic_path\\(\\)\\.exists\\(\\)",
+          "snippet_sha256": "325a967664739e0ce01ae455c7063d150fc547103d27aba76145f061c1cdc2c3"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "451-455",
+          "pattern": "\"panic_active\"",
+          "snippet_sha256": "a9ccb5b0a891926b9f1535338667b416def3c217d94834f046b1514d4f74f464"
+        }
+      ],
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/defense.py",
+        "lines": "41-57",
+        "snippet_sha": "027cb82d555d",
+        "snippet_sha256": "027cb82d555db0828b0cdea32ed1be8f0288f623256dcbdf41229bd62c490da1"
+      },
+      "declaration": "El archivo panic bloquea los guards DSX que reciben panic y fuerza HOLD en el handoff orchestrator",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DSX-PANIC",
+      "notes": "No se declara bloqueo inmediato de todos los guards del repo; hay lecturas separadas del path panic.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de _panic_path() y verificación en guards",
+        "result": "Archivo de panic verificado en guards.py:122, 154",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_dsx_mcx_contracts.py::TestDSXDefenseContracts::test_cognitive_execution_guard_vetos_on_panic",
+        "tests/test_acceptance_contract.py::test_acceptance_real_orchestrator_emergency_panic_blocks_final_handoff"
+      ],
+      "test_status": "PASADO_SUITE_A",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/DSX/DEFENSE/guardian_ram.py",
+          "lines": "10-34",
+          "pattern": "def hay_suficiente_recurso",
+          "snippet_sha256": "7fd1feac3f16899b652755c29666fe46d05646944481541e43d67da812078f5c"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guardian_ram.py",
+          "lines": "22-24",
+          "pattern": "85|90",
+          "snippet_sha256": "965d4a80c9aa0b046d22348278c2bda08fd3e27ad1cf676259e8adbd592546c0"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guardian_ram.py",
+          "lines": "23-25",
+          "pattern": "85|90",
+          "snippet_sha256": "14d5cc7a45fffccbeca1be219d2dad7ff4d2c2cbe5408557c013dacda5026c0b"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guardian_ram.py",
+          "lines": "50-52",
+          "pattern": "85|90",
+          "snippet_sha256": "0c9dd22aa29f92a3fd633e35cce13001682ff57221a09baca63e0c407c7ae49f"
+        }
+      ],
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guardian_ram.py",
+        "lines": "10-34",
+        "snippet_sha": "7fd1feac3f16",
+        "snippet_sha256": "7fd1feac3f16899b652755c29666fe46d05646944481541e43d67da812078f5c"
+      },
+      "declaration": "hay_suficiente_recurso aplica umbrales RAM/CPU; integración como gate de ejecución no queda probada por el ancla",
+      "domain": "DSX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "4 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DSX-RES",
+      "notes": "VALIDATION_226 corrió test_resource_monitor; integración como gate de ejecución y mapeo de callers siguen pendientes.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de función hay_suficiente_recurso()",
+        "result": "Umbrales hardcodeados: RAM 85%, CPU 90%",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_resource_monitor.py::test_resource_gate_allows_usage_below_thresholds",
+        "tests/test_resource_monitor.py::test_resource_gate_respects_thresholds",
+        "tests/test_resource_monitor.py::test_ram_risk_is_normalized_and_clamped",
+        "tests/test_resource_monitor.py::test_bunker_uses_the_required_resource_monitor"
+      ],
+      "test_status": "EXISTE_NO_CORRIDO_EN_SUITE_A_B",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/FEX/GOVERNANCE/sustainability.py",
+          "lines": "23-35",
+          "pattern": "def hash_evidencia_sostenibilidad",
+          "snippet_sha256": "b23801bc8ef6daa2cc8d514e68993d7599eec72842e0b46b65952b9e003a3122"
+        },
+        {
+          "file": "elite/FEX/GOVERNANCE/sustainability.py",
+          "lines": "65-101",
+          "pattern": "def verificar_integridad_evidencia",
+          "snippet_sha256": "d0d48b7ba9d887d587637bc307432138b9bef683ee19c261c7082b36ce4d7962"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "16-20",
+          "pattern": "verificar_integridad_evidencia|sustainability_evidence_integrity_failed",
+          "snippet_sha256": "a7598c62a1f74f58872ca234928d4fed27888d7cea6007e5b92de21f5fb2a8f9"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "157-161",
+          "pattern": "verificar_integridad_evidencia|sustainability_evidence_integrity_failed",
+          "snippet_sha256": "5f09dc36b31fcfc07a80392eabec9ac98118eb527f2c092c604edb2668a757cf"
+        },
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "158-162",
+          "pattern": "verificar_integridad_evidencia|sustainability_evidence_integrity_failed",
+          "snippet_sha256": "e2e08e98d666fb3f6385f92690689de02624287ebdadac93a3a88c80e8ab5fcf"
+        }
+      ],
+      "control_point": {
+        "file": "elite/FEX/GOVERNANCE/sustainability.py",
+        "lines": "23-35",
+        "snippet_sha": "b23801bc8ef6",
+        "snippet_sha256": "b23801bc8ef6daa2cc8d514e68993d7599eec72842e0b46b65952b9e003a3122"
+      },
+      "declaration": "DSX verifica hash canónico y firma HMAC de evidencia FEX sin recalcular métricas desde inputs",
+      "domain": "DSX/FEX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "5 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DSX-FEX-VERIFY",
+      "notes": "Legacy sin evidence_key_id verifica durante overlap; al retirar clave legacy falla cerrado.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de verificar_integridad_evidencia()",
+        "result": "HMAC-SHA256 sobre canonical JSON, sin recálculo de métricas",
+        "type": "static_ast"
+      },
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_refs": [
+        "tests/test_acceptance_contract.py::test_acceptance_dsx_rejects_missing_disconnected_and_tampered_fex_report",
+        "tests/test_sustainability_governance.py::test_fex_legacy_evidence_remains_verifiable_during_key_overlap"
+      ],
+      "test_status": "PASADO_SUITE_A_B",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/FEX/FEEDBACK/feedback_loop.py",
+          "lines": "463-467",
+          "pattern": "automatic_retraining",
+          "snippet_sha256": "2ad2fd3774c03e06fdb9041af2c90806359d78fcf35ca864158f7c240100994a"
+        },
+        {
+          "file": "elite/FEX/FEEDBACK/user_feedback.py",
+          "lines": "125-129",
+          "pattern": "automatic_retraining|auto_change|sin.*autom",
+          "snippet_sha256": "0c3f15c8945023041c84a25c9066c00a0211d6c2ed64c833cc504a12f6eb4e84"
+        },
+        {
+          "file": "elite/FEX/FEEDBACK/user_feedback.py",
+          "lines": "160-164",
+          "pattern": "automatic_retraining|auto_change|sin.*autom",
+          "snippet_sha256": "35155dea2a557de6acc09448c796b2d8c8cb81ab9d019d14f479cb5e70be3f7f"
+        },
+        {
+          "file": "elite/FEX/FEEDBACK/user_feedback.py",
+          "lines": "259-263",
+          "pattern": "automatic_retraining|auto_change|sin.*autom",
+          "snippet_sha256": "cd9020526d3170db1507200af73e610e0861d7a5055a83f393076ae2ae616379"
+        }
+      ],
+      "control_point": {
+        "file": "elite/FEX/FEEDBACK/feedback_loop.py",
+        "lines": "463-467",
+        "snippet_sha": "2ad2fd3774c0",
+        "snippet_sha256": "2ad2fd3774c03e06fdb9041af2c90806359d78fcf35ca864158f7c240100994a"
+      },
+      "declaration": "Los outputs FEX feedback auditados declaran automatic_retraining=False y no disparan reentrenamiento automático",
+      "domain": "FEX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "4 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-FEX-RETRAIN",
+      "notes": "Ambigüedad de ubicación se resuelve como anchor_set; no se afirma todo output FEX posible. Otros outputs automatic_retraining=False fuera del anchor_set.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Búsqueda de literal 'automatic_retraining': False",
+        "result": "Confirmado en feedback_loop.py:465 y user_feedback.py (múltiples ubicaciones)",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_acceptance_contract.py::test_acceptance_feedback_report_keeps_trading_and_retraining_disabled",
+        "tests/test_user_feedback.py::test_summary_waits_for_sample_then_recommends_review_without_auto_change"
+      ],
+      "test_status": "PASADO_SUITE_A_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/FEX/GOVERNANCE/economic_cycle.py",
+          "lines": "367-369",
+          "pattern": "trading_enabled",
+          "snippet_sha256": "1f4f63a2cc26b0c5c4148d0937d01834b92beb4d88495673cf969ba1d6783ad6"
+        },
+        {
+          "file": "elite/FEX/GOVERNANCE/economic_cycle.py",
+          "lines": "537-539",
+          "pattern": "trading_enabled",
+          "snippet_sha256": "76d774a7eb7e0d220a3156fd130be0038ab128e69656cb1ae4bb8ce63a7a3a12"
+        },
+        {
+          "file": "elite/FEX/GOVERNANCE/economic_cycle.py",
+          "lines": "549-551",
+          "pattern": "trading_enabled",
+          "snippet_sha256": "08de8e3b6df554b6c2736e879300b0234b3d476e38e445bea9c549d8bc5cba84"
+        }
+      ],
+      "control_point": {
+        "file": "elite/FEX/GOVERNANCE/economic_cycle.py",
+        "lines": "367-369",
+        "snippet_sha": "1f4f63a2cc26",
+        "snippet_sha256": "1f4f63a2cc26b0c5c4148d0937d01834b92beb4d88495673cf969ba1d6783ad6"
+      },
+      "declaration": "El ciclo económico FEX auditado declara trading_enabled=False en sus salidas gobernadas",
+      "domain": "FEX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-FEX-TRADE",
+      "notes": "VALIDATION_226 corrió el ciclo económico; trading_enabled=False en salidas gobernadas no prueba ausencia de override en todos los paths.",
+      "partial_reason": "Correspondencia parcial justificada: el test prueba salidas gobernadas del ciclo económico auditado; no inventaría todos los paths de override ni prueba ausencia global de trading. Cierre requiere inventario de asignaciones y callers de trading_enabled con evidencia negativa de override.",
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Búsqueda de literal 'trading_enabled': False",
+        "result": "3 ocurrencias confirmadas en economic_cycle.py",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_economic_cycle.py::test_cycle_requires_ordered_explicit_approval_and_stays_non_operational",
+        "tests/test_economic_cycle.py::test_catedral_cli_exposes_governed_impact_report"
+      ],
+      "test_status": "EXISTE_NO_CORRIDO_EN_SUITE_A_B",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/DSX/DEFENSE/guards.py",
+          "lines": "23-25",
+          "pattern": "CATEDRALX_DSX_AUTH_KEYRING",
+          "snippet_sha256": "64c88ab6cac11d18a0fcdd9148db4e7ca34d912a45bc77996b7ff7dbd5db014f"
+        },
+        {
+          "file": "elite/FEX/GOVERNANCE/sustainability.py",
+          "lines": "36-38",
+          "pattern": "CATEDRALX_FEX_KEYRING",
+          "snippet_sha256": "1499a147e7083e14d1e3c8d08169a1a8a90726dd327edb232f022cf893c4aca8"
+        },
+        {
+          "file": "elite/REASON/procesador.py",
+          "lines": "27-29",
+          "pattern": "CATEDRALX_HORMONAS_KEYRING",
+          "snippet_sha256": "273397672ebed306ab0f928cde61c67519a3d0816f5d683db31411e285d95857"
+        }
+      ],
+      "control_point": {
+        "file": "elite/DSX/DEFENSE/guards.py",
+        "lines": "23-25",
+        "snippet_sha": "64c88ab6cac1",
+        "snippet_sha256": "64c88ab6cac11d18a0fcdd9148db4e7ca34d912a45bc77996b7ff7dbd5db014f"
+      },
+      "declaration": "DSX, FEX y HORMONAS usan namespaces de entorno de keyring distintos; igualdad de valores configurados no está prohibida por código",
+      "domain": "CRYPTO",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-KEY-ISO",
+      "is_architectural_property": true,
+      "notes": "Aislamiento de namespace DSX/FEX/HORMONAS verificado; snapshot y dispatch JWT son namespaces separados fuera del alcance declarado. Refs prueban rotación y fail-closed por namespace; no prueban rechazo cruzado DSX-FEX ni prohiben igualdad de valores configurados. Aislamiento criptográfico operacional pendiente. Evidencia v1.1 CATEDRALX_DSX_KEYRING superseded por CATEDRALX_DSX_AUTH_KEYRING.",
+      "partial_reason": "Correspondencia parcial justificada: las refs prueban namespaces distintos, rotación y fail-closed por keyring; no hay test de rechazo cruzado DSX-FEX y la igualdad de valores configurados no está prohibida por código. Cierre requiere test cruzado DSX-FEX y decisión de política sobre igualdad de valores.",
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de variables de entorno para keyrings",
+        "result": "DSX: CATEDRALX_DSX_KEYRING, FEX: CATEDRALX_FEX_KEYRING, HORMONAS: CATEDRALX_HORMONAS_KEYRING",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ARQUITECTÓNICO",
+      "test_refs": [
+        "tests/test_order_safety.py::test_versioned_dsx_and_fex_key_rotation_keeps_overlap_then_rejects_retired_keys",
+        "tests/test_order_safety.py::test_versioned_keyrings_fail_closed_on_missing_active_key",
+        "tests/test_order_safety.py::test_versioned_keyrings_fail_closed_for_unknown_key_ids",
+        "tests/test_sustainability_governance.py::test_fex_legacy_evidence_remains_verifiable_during_key_overlap",
+        "tests/test_sustainability_governance.py::test_fex_keyring_invalid_configuration_fails_closed",
+        "tests/test_hormonal_state_integrity.py::test_state_signed_with_retired_key_fails_closed",
+        "tests/test_order_safety.py::test_versioned_keyrings_keep_overlap_keys_verifiable_during_rotation"
+      ],
+      "test_status": "PASADO_SUITE_B_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/MCX/OPTIMIZE/homeostasis.py",
+          "lines": "32-34",
+          "pattern": "orders_allowed",
+          "snippet_sha256": "8932b5566ea7eb7b751969d2a6c26f9c099e36d86a5e892517fd0b1f74361553"
+        },
+        {
+          "file": "elite/MCX/OPTIMIZE/homeostasis.py",
+          "lines": "41-43",
+          "pattern": "orders_allowed",
+          "snippet_sha256": "d4504fd8e0d043eaf90debea3c34d402617902d9e2e67dbb56f9bfe79640d740"
+        },
+        {
+          "file": "elite/MCX/OPTIMIZE/homeostasis.py",
+          "lines": "178-180",
+          "pattern": "orders_allowed",
+          "snippet_sha256": "5cacdb49f27340a5c6532892f3edf9b3003b24a40e88d0fe3bce3750f5605c11"
+        },
+        {
+          "file": "elite/MCX/OPTIMIZE/homeostasis.py",
+          "lines": "239-241",
+          "pattern": "orders_allowed",
+          "snippet_sha256": "02a3ec9122fa18c80c16f9d9920e33dd2983d99a36132e10da7b58d507581ff1"
+        },
+        {
+          "file": "elite/MCX/OPTIMIZE/ganancias.py",
+          "lines": "25-29",
+          "pattern": "orders_executed_by_this_module|orders_created|orders_executed",
+          "snippet_sha256": "a78d700c450cd53a18bf6fb3872e0b1d3eca17ee8d3ff46c83ec5cbb25db4b0a"
+        },
+        {
+          "file": "elite/MCX/OPTIMIZE/ganancias.py",
+          "lines": "218-222",
+          "pattern": "orders_executed_by_this_module|orders_created|orders_executed",
+          "snippet_sha256": "1b56de94385486dae3d30fb7f809176deeca744543a030019ba0016caddb714e"
+        },
+        {
+          "file": "elite/MCX/OPTIMIZE/ganancias.py",
+          "lines": "219-223",
+          "pattern": "orders_executed_by_this_module|orders_created|orders_executed",
+          "snippet_sha256": "e8f7c04ebacdffd93aa380ba44d445283802cb7e918e9a2bca357dbb4e3c7c71"
+        }
+      ],
+      "control_point": {
+        "file": "elite/MCX/OPTIMIZE/homeostasis.py",
+        "lines": "32-34",
+        "snippet_sha": "8932b5566ea7",
+        "snippet_sha256": "8932b5566ea7eb7b751969d2a6c26f9c099e36d86a5e892517fd0b1f74361553"
+      },
+      "declaration": "MCX homeostasis/ganancias calculan métricas y declaran no ejecución; ganancias ledger es append-only con side effect de persistencia",
+      "domain": "MCX",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "7 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-MCX-CALC",
+      "notes": "No se declara cálculo puro global de MCX.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Búsqueda de literal 'orders_allowed': False",
+        "result": "Confirmado en homeostasis.py y ganancias.py",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_cathedral_vectors.py::test_mcx_outputs_are_bounded_and_defensive",
+        "tests/test_mcx_ganancias.py::test_append_only_ledger_marks_no_order_execution"
+      ],
+      "test_status": "PASADO_SUITE_A_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/REASON/core_contract.py",
+          "lines": "22-26",
+          "pattern": "LIVE_DEFAULT_ENABLED\\s*=\\s*False",
+          "snippet_sha256": "5aab16ab582412e242ef189d635991876843bec2e35c4965dd33371e0f3b8762"
+        }
+      ],
+      "control_point": {
+        "file": "elite/REASON/core_contract.py",
+        "lines": "22-26",
+        "snippet_sha": "5aab16ab5824",
+        "snippet_sha256": "5aab16ab582412e242ef189d635991876843bec2e35c4965dd33371e0f3b8762"
+      },
+      "declaration": "El contrato central declara LIVE_DEFAULT_ENABLED=False; override operacional no queda excluido por la constante",
+      "domain": "REASON",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "1 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-REASON-LIVE",
+      "notes": "Pendiente mapear consumidores y overrides de LIVE_DEFAULT_ENABLED.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de constante LIVE_DEFAULT_ENABLED",
+        "result": "Asignación explícita: LIVE_DEFAULT_ENABLED = False",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_cognitive_state.py::test_integrated_report_keeps_trading_disabled_and_unknowns_explicit"
+      ],
+      "test_status": "PASADO_SUITE_A_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "310-318",
+          "pattern": "neural_block = True",
+          "snippet_sha256": "6e032e6033a6a06174bbc2145e4346abba0deaca198f798c96ec89e6ecca74f4"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "34-42",
+          "pattern": "HAMILTONIAN_PROTECTION_LIMIT",
+          "snippet_sha256": "ba4a8e561fb41b93f919ddbe7621d51d95e6345a95e6fe81f2b6498a0adb9007"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "314-322",
+          "pattern": "HAMILTONIAN_PROTECTION_LIMIT",
+          "snippet_sha256": "dd20ba2c9791ffa4178ab34f0d17c61f82d0fdf3e375f09b685bdd28c9ec2175"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "12-20",
+          "pattern": "final_execution_guard",
+          "snippet_sha256": "a02fc40e0e89e0a2294b1bb0946baa18e5fd27ba5ed94945405c000d13537daa"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "402-410",
+          "pattern": "final_execution_guard",
+          "snippet_sha256": "9153b58ffbf1f8c5be2c4c90d52df3d30d3afd62faa97a358a995b4d76e79f17"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "408-412",
+          "pattern": "dsx_signature_valid",
+          "snippet_sha256": "1c4547ac65c1fdbfa8b16fadd221e6fe182a7b3a0923cf58f3f96a9fcb279526"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "414-418",
+          "pattern": "dsx_signature_valid",
+          "snippet_sha256": "8d307d8ae9dffed52445d83467bf83a35beac51e07f118fa23748577c1094b49"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "454-458",
+          "pattern": "dsx_signature_valid",
+          "snippet_sha256": "bddb9aaad2d091cf4d2158e13ac7f3a985206653d795b34b24f68d82ff5f1c1c"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "462-466",
+          "pattern": "dsx_signature_valid",
+          "snippet_sha256": "2714052f6a37a0853a72e091e65830654af69dcde33825595f1c6bfe45979baf"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "475-479",
+          "pattern": "dsx_signature_valid",
+          "snippet_sha256": "25501f76ee271525b651f23b918ae57f5ec1495d097eae029cb4e41d89e05dce"
+        },
+        {
+          "file": "elite/REASON/orchestrator.py",
+          "lines": "479-483",
+          "pattern": "dsx_signature_valid",
+          "snippet_sha256": "d3a604f27ff8d29d138c003f7d070b75efd6f4ab8828188b9d6b1ad18b577fdf"
+        }
+      ],
+      "control_point": {
+        "file": "elite/REASON/orchestrator.py",
+        "lines": "310-318",
+        "snippet_sha": "6e032e6033a6",
+        "snippet_sha256": "6e032e6033a6a06174bbc2145e4346abba0deaca198f798c96ec89e6ecca74f4"
+      },
+      "declaration": "Orchestrator aplica gates neural, hamiltoniano, DSX cognitivo/final, panic y firma antes del handoff review-only",
+      "domain": "REASON",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "11 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-REASON-GATES",
+      "notes": "Neural marca hard_block; hamiltoniano fuerza hold analítico sin marcar hard_block directamente. Faltan tests nombrados neural/hamiltoniano.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de flujo de control en execute_cycle()",
+        "result": "Gates confirmados: neural, hamiltonian, DSX final, signature verification",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_acceptance_contract.py::test_acceptance_real_orchestrator_blocks_missing_fex_and_aex_handoff",
+        "tests/test_acceptance_contract.py::test_acceptance_real_orchestrator_emergency_panic_blocks_final_handoff"
+      ],
+      "test_status": "PASADO_SUITE_A_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/REASON/procesador.py",
+          "lines": "78-110",
+          "pattern": "def _verify_state_integrity",
+          "snippet_sha256": "b9817ff4f63e0d4f24cf552144f68adf292ccc169a3e32ddd306dfbc37bb2b17"
+        },
+        {
+          "file": "elite/REASON/procesador.py",
+          "lines": "279-299",
+          "pattern": "def migrar_estado_legacy",
+          "snippet_sha256": "4ee1a750cf2eb88818fd234bf313cd37f47c9c119f226c071b3e10c905f1e5b9"
+        },
+        {
+          "file": "elite/REASON/procesador.py",
+          "lines": "185-221",
+          "pattern": "def guardar",
+          "snippet_sha256": "034f7e08318dfd944e2db02db2a997e1f437063bff47a71e651ab50af8de0e03"
+        }
+      ],
+      "control_point": {
+        "file": "elite/REASON/procesador.py",
+        "lines": "78-110",
+        "snippet_sha": "b9817ff4f63e",
+        "snippet_sha256": "b9817ff4f63e0d4f24cf552144f68adf292ccc169a3e32ddd306dfbc37bb2b17"
+      },
+      "declaration": "Persistencia hormonal requiere HMAC-SHA256 válido; unsigned legacy se rechaza hasta migración explícita con backup",
+      "domain": "REASON",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "3 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-H03-SIGN",
+      "notes": "Deriva documental en docstrings legacy; comportamiento fail-closed.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de _sign_state() y _verify_state_integrity()",
+        "result": "HMAC-SHA256 con keyring versionado, fail-closed en verificación",
+        "type": "static_ast"
+      },
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_refs": [
+        "tests/test_hormonal_state_integrity.py::test_unsigned_legacy_state_is_rejected_until_explicit_migration",
+        "tests/test_hormonal_state_integrity.py::test_legacy_migration_refuses_to_overwrite_existing_backup",
+        "tests/test_hormonal_state_integrity.py::test_removing_integrity_from_signed_state_is_rejected"
+      ],
+      "test_status": "PASADO_SUITE_B",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/bin/dispatch_agents.py",
+          "lines": "70-138",
+          "pattern": "def _validate_api_url",
+          "snippet_sha256": "7b2828c344da886fa38bdc0ca724ba1557a77cea2e82f368b8365700e5b9b108"
+        }
+      ],
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "70-138",
+        "snippet_sha": "7b2828c344da",
+        "snippet_sha256": "7b2828c344da886fa38bdc0ca724ba1557a77cea2e82f368b8365700e5b9b108"
+      },
+      "declaration": "Dispatch valida URL destino; HTTP privado requiere opt-in explícito y loopback es el camino local auditado",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "1 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DISP-SSRF",
+      "notes": "Pendiente declarar alcance DNS/redirect/HTTPS público con evidencia específica.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de _validate_api_url()",
+        "result": "Validación de loopback, opt-in para redes privadas vía CATEDRALX_ALLOW_PRIVATE_HTTP",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_dispatch_agents.py::test_private_network_http_requires_explicit_opt_in",
+        "tests/test_dispatch_agents.py::test_private_network_http_allowed_only_with_explicit_opt_in",
+        "tests/test_dispatch_agents.py::test_private_http_opt_in_still_rejects_public_destination"
+      ],
+      "test_status": "PASADO_SUITE_B_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226_PARCIAL"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/bin/dispatch_agents.py",
+          "lines": "27-63",
+          "pattern": "def _make_service_jwt",
+          "snippet_sha256": "0c6335130ba04d4a35f73897c5441dd972def57f04dcc142f62de672be0a5e19"
+        },
+        {
+          "file": "elite/bin/dispatch_agents.py",
+          "lines": "189-193",
+          "pattern": "\"Authorization\": \"Bearer \"",
+          "snippet_sha256": "28ee41fa62d1772f7773d6a84bffae924e57bb9fc90037e448498b29586cec79"
+        }
+      ],
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "27-63",
+        "snippet_sha": "0c6335130ba0",
+        "snippet_sha256": "0c6335130ba04d4a35f73897c5441dd972def57f04dcc142f62de672be0a5e19"
+      },
+      "declaration": "Dispatch emisor firma JWT HS256 con exp=iat+60 usando secreto dedicado; verificación receptora es externa a CatedralX",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "2 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DISP-JWT",
+      "notes": "Secreto real CHALAMANDRA_CATEDRALX_JWT_SECRET; longitud mínima y receptor Agents pendientes de evidencia. Evidencia v1.1 CATEDRALX_DISPATCH_SECRET superseded.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de _make_service_jwt()",
+        "result": "JWT HS256 con exp = iat + 60, clave desde CATEDRALX_DISPATCH_SECRET",
+        "type": "static_ast"
+      },
+      "static_status": "PARCIAL_ESTÁTICO",
+      "test_refs": [
+        "tests/test_dispatch_agents.py::test_dispatch_task_posts_payload_with_scoped_short_lived_jwt",
+        "tests/test_dispatch_agents.py::test_dispatch_requires_jwt_secret"
+      ],
+      "test_status": "PASADO_SUITE_B_EMISOR",
+      "validation_status": "PASADO_VALIDATION_226_EMISOR"
+    },
+    {
+      "anchor_set": [
+        {
+          "file": "elite/bin/dispatch_agents.py",
+          "lines": "51-79",
+          "pattern": "def _make_traceparent",
+          "snippet_sha256": "9d372b9a7da42942529215d7b0bea2b7407d3fe574e16ade3a97a6c137f84411"
+        }
+      ],
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "51-79",
+        "snippet_sha": "9d372b9a7da4",
+        "snippet_sha256": "9d372b9a7da42942529215d7b0bea2b7407d3fe574e16ade3a97a6c137f84411"
+      },
+      "declaration": "Dispatch emisor valida/genera traceparent W3C y rechaza trace_id cero o formato inválido",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "1 anchor(s) found",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DISP-TRACE",
+      "notes": "Test directo de traceparent malformado existe en dispatch emisor; recepción y propagación en Agents pendientes de evidencia externa.",
+      "partial_reason": null,
+      "provenance_status": "ANCLADO_EN_HEAD_EVALUADO",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "source_evidence_v1_1": {
+        "method": "Inspección de _make_traceparent()",
+        "result": "Regex de validación W3C, rechazo de trace_id = 0",
+        "type": "static_ast"
+      },
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_refs": [
+        "tests/test_dispatch_agents.py::test_dispatch_sends_w3c_traceparent",
+        "tests/test_dispatch_agents.py::test_dispatch_rejects_invalid_w3c_traceparent",
+        "tests/test_trace_propagation.py::test_execute_cycle_propagates_explicit_trace_id_and_provenance",
+        "tests/test_trace_propagation.py::test_execute_cycle_generates_trace_and_cycle_provenance",
+        "tests/test_trace_propagation.py::test_execute_cycle_rejects_invalid_explicit_trace_id"
+      ],
+      "test_status": "PASADO_SUITE_B_PARCIAL",
+      "validation_status": "PASADO_VALIDATION_226"
+    },
+    {
+      "control_point": {
+        "file": "elite/bin/dispatch_agents.py",
+        "lines": "161-175",
+        "snippet_sha": "9d10e4d1d0e2",
+        "snippet_sha256": "9d10e4d1d0e284444a576efd3b4ab06f66abe3c60c73a289cd4c115bc80b3278"
+      },
+      "declaration": "Idempotency-Key en dispatch_task() debe ser 8-128 chars, sin CR ni LF ni espacios vacíos; dispatch_authorized_cycles usa fallback determinista 'catedralx-economic-cycle:<cycle_id>' cuando falta",
+      "domain": "DISPATCH",
+      "evidence": {
+        "method": "Regex anchor search at evaluated HEAD with full SHA-256 snippet hashes",
+        "result": "6 anchor(s) found: validation 8-128 chars, no CR, no LF, fallback determinista, header propagation",
+        "type": "static_anchor_search"
+      },
+      "id": "K1-DISP-IDEM",
+      "notes": "G^T: snippet crítico sin invariante hasta v1.3. Test negativo añadido en commit 1b8b4cf (5 rechazos + 3 positivos + 2 de fuente). Pendiente: test de integración E2E contra el API real y validación 226.",
+      "runtime_status": "PENDIENTE_RUNTIME",
+      "static_status": "VERIFICADO_ESTÁTICAMENTE",
+      "test_status": "PASADO_SUITE_C",
+      "validation_status": "PENDIENTE_VALIDATION_226"
+    }
+  ],
+  "meta": {
+    "artifact_commit": null,
+    "certification": "not_granted",
+    "document": "invariant_traceability_matrix_v1.3",
+    "evaluated_head": "1b8b4cfda4ded26e92312fe2777bd4debf64c52f",
+    "generation_branch": "audit/graph-certification-evidence-20261222",
+    "repo": "CatedralX",
+    "snippet_sha_algorithm": "sha256(normalized), normalized = '\\n'.join(line.rstrip() for line in cited_lines)",
+    "source_artifact": "docs/audit/invariant_traceability_v1_2.json",
+    "source_meta_v1_1": {
+      "branch": "audit/k1-merge-main-20261219",
+      "document": "invariant_traceability_matrix_v1.1",
+      "graph_sha256_ref": "5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0",
+      "head": "e7338fc37a89c882910947921d1b4868705607fb",
+      "head_matches_dictamen": true,
+      "invariants_sha256_ref": "3150c7265000725eac2f8016fd2754683218cb9e9a54685b66f018ea5ad330e5",
+      "repo": "CatedralX",
+      "snippet_sha_algorithm": "sha256(normalized)[:12], normalized = '\\n'.join(line.rstrip() for line in cited_lines)"
+    },
+    "source_meta_v1_2": {
+      "artifact_commit": null,
+      "certification": "not_granted",
+      "document": "invariant_traceability_matrix_v1.2",
+      "evaluated_head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+      "generation_branch": "audit/invariant-traceability-v1-2",
+      "repo": "CatedralX",
+      "snippet_sha_algorithm": "sha256(normalized), normalized = '\\n'.join(line.rstrip() for line in cited_lines)",
+      "source_artifact": "docs/audit/invariant_traceability_v1_1.json",
+      "source_meta_v1_1": {
+        "branch": "audit/k1-merge-main-20261219",
+        "document": "invariant_traceability_matrix_v1.1",
+        "graph_sha256_ref": "5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0",
+        "head": "e7338fc37a89c882910947921d1b4868705607fb",
+        "head_matches_dictamen": true,
+        "invariants_sha256_ref": "3150c7265000725eac2f8016fd2754683218cb9e9a54685b66f018ea5ad330e5",
+        "repo": "CatedralX",
+        "snippet_sha_algorithm": "sha256(normalized)[:12], normalized = '\\n'.join(line.rstrip() for line in cited_lines)"
+      },
+      "source_sha256": "05416134ac2ca2333648cd53ccf5103dc33cf493100ce78f1ab3547ccd657a18",
+      "test_evidence": [
+        {
+          "command": [
+            "/data/data/com.termux/files/usr/bin/python3",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_dsx_mcx_contracts.py",
+            "tests/test_acceptance_contract.py",
+            "tests/test_action_contract.py",
+            "tests/test_cathedral_vectors.py",
+            "tests/test_user_feedback.py",
+            "tests/test_mcx_ganancias.py",
+            "tests/test_chalamandra_master_cycle.py"
+          ],
+          "duration_seconds": 2.484,
+          "executed_at_utc": "2026-12-22T19:53:55.535804+00:00",
+          "exit_code": 0,
+          "files": [
+            "tests/test_dsx_mcx_contracts.py",
+            "tests/test_acceptance_contract.py",
+            "tests/test_action_contract.py",
+            "tests/test_cathedral_vectors.py",
+            "tests/test_user_feedback.py",
+            "tests/test_mcx_ganancias.py",
+            "tests/test_chalamandra_master_cycle.py"
+          ],
+          "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+          "log_file": "docs/audit/evidence/test_runs/A.log",
+          "log_sha256": "c2e00279105bfd82f1085f55508b5592525b3a3f2b9b35fdddeaa61f36026be9",
+          "passed": 134,
+          "provenance": "manifest_log_consistency_checked",
+          "suite": "A"
+        },
+        {
+          "command": [
+            "/data/data/com.termux/files/usr/bin/python3",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_hormonal_state_integrity.py",
+            "tests/test_dispatch_agents.py",
+            "tests/test_dispatch_authorized_cycles.py",
+            "tests/test_sustainability_governance.py",
+            "tests/test_chalamandra_master_cycle.py",
+            "tests/test_order_safety.py",
+            "tests/test_trace_propagation.py",
+            "tests/test_runtime_boundary_evidence.py"
+          ],
+          "duration_seconds": 2.953,
+          "executed_at_utc": "2026-12-22T19:53:58.489403+00:00",
+          "exit_code": 0,
+          "files": [
+            "tests/test_hormonal_state_integrity.py",
+            "tests/test_dispatch_agents.py",
+            "tests/test_dispatch_authorized_cycles.py",
+            "tests/test_sustainability_governance.py",
+            "tests/test_chalamandra_master_cycle.py",
+            "tests/test_order_safety.py",
+            "tests/test_trace_propagation.py",
+            "tests/test_runtime_boundary_evidence.py"
+          ],
+          "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+          "log_file": "docs/audit/evidence/test_runs/B.log",
+          "log_sha256": "0edeba1195ad424b2105b37ba34b07924ee4866a9b356690c56a5d94d3533644",
+          "passed": 94,
+          "provenance": "manifest_log_consistency_checked",
+          "suite": "B"
+        },
+        {
+          "command": [
+            "/data/data/com.termux/files/usr/bin/python3",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_acceptance_contract.py",
+            "tests/test_order_safety.py",
+            "tests/test_dsx_mcx_contracts.py",
+            "tests/test_resource_monitor.py",
+            "tests/test_sustainability_governance.py",
+            "tests/test_user_feedback.py",
+            "tests/test_economic_cycle.py",
+            "tests/test_hormonal_state_integrity.py",
+            "tests/test_cathedral_vectors.py",
+            "tests/test_action_contract.py",
+            "tests/test_mcx_ganancias.py",
+            "tests/test_cognitive_state.py",
+            "tests/test_dispatch_agents.py",
+            "tests/test_trace_propagation.py"
+          ],
+          "duration_seconds": 4.059,
+          "executed_at_utc": "2026-12-22T19:54:02.551736+00:00",
+          "exit_code": 0,
+          "files": [
+            "tests/test_acceptance_contract.py",
+            "tests/test_order_safety.py",
+            "tests/test_dsx_mcx_contracts.py",
+            "tests/test_resource_monitor.py",
+            "tests/test_sustainability_governance.py",
+            "tests/test_user_feedback.py",
+            "tests/test_economic_cycle.py",
+            "tests/test_hormonal_state_integrity.py",
+            "tests/test_cathedral_vectors.py",
+            "tests/test_action_contract.py",
+            "tests/test_mcx_ganancias.py",
+            "tests/test_cognitive_state.py",
+            "tests/test_dispatch_agents.py",
+            "tests/test_trace_propagation.py"
+          ],
+          "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+          "log_file": "docs/audit/evidence/test_runs/VALIDATION_226.log",
+          "log_sha256": "c25c0fd0942ab41c5857c3884203d2e4142e3fae92ffaffae2681b181a25990e",
+          "passed": 226,
+          "provenance": "manifest_log_consistency_checked",
+          "suite": "VALIDATION_226"
+        }
+      ],
+      "test_run_manifest": {
+        "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+        "path": "docs/audit/evidence/test_runs/test_run_manifest.json",
+        "reference_validation": "AST_EXISTENCE_AND_DECLARED_SUITE_MEMBERSHIP",
+        "sha256": "89323835c8ad6a01867dda467fd974c98031fe2bc7937311a93cba2b78d81031",
+        "validated_suites": [
+          "A",
+          "B",
+          "VALIDATION_226"
+        ]
+      },
+      "version": "1.2"
+    },
+    "source_sha256": "1e00f32176c5d77a53d34b82a091b72d048178ecc964a4d66b461f312d602a34",
+    "test_evidence": [
+      {
+        "command": [
+          "/data/data/com.termux/files/usr/bin/python3",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_dsx_mcx_contracts.py",
+          "tests/test_acceptance_contract.py",
+          "tests/test_action_contract.py",
+          "tests/test_cathedral_vectors.py",
+          "tests/test_user_feedback.py",
+          "tests/test_mcx_ganancias.py",
+          "tests/test_chalamandra_master_cycle.py"
+        ],
+        "duration_seconds": 2.484,
+        "executed_at_utc": "2026-12-22T19:53:55.535804+00:00",
+        "exit_code": 0,
+        "files": [
+          "tests/test_dsx_mcx_contracts.py",
+          "tests/test_acceptance_contract.py",
+          "tests/test_action_contract.py",
+          "tests/test_cathedral_vectors.py",
+          "tests/test_user_feedback.py",
+          "tests/test_mcx_ganancias.py",
+          "tests/test_chalamandra_master_cycle.py"
+        ],
+        "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+        "log_file": "docs/audit/evidence/test_runs/A.log",
+        "log_sha256": "c2e00279105bfd82f1085f55508b5592525b3a3f2b9b35fdddeaa61f36026be9",
+        "passed": 134,
+        "provenance": "manifest_log_consistency_checked",
+        "suite": "A"
+      },
+      {
+        "command": [
+          "/data/data/com.termux/files/usr/bin/python3",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_hormonal_state_integrity.py",
+          "tests/test_dispatch_agents.py",
+          "tests/test_dispatch_authorized_cycles.py",
+          "tests/test_sustainability_governance.py",
+          "tests/test_chalamandra_master_cycle.py",
+          "tests/test_order_safety.py",
+          "tests/test_trace_propagation.py",
+          "tests/test_runtime_boundary_evidence.py"
+        ],
+        "duration_seconds": 2.953,
+        "executed_at_utc": "2026-12-22T19:53:58.489403+00:00",
+        "exit_code": 0,
+        "files": [
+          "tests/test_hormonal_state_integrity.py",
+          "tests/test_dispatch_agents.py",
+          "tests/test_dispatch_authorized_cycles.py",
+          "tests/test_sustainability_governance.py",
+          "tests/test_chalamandra_master_cycle.py",
+          "tests/test_order_safety.py",
+          "tests/test_trace_propagation.py",
+          "tests/test_runtime_boundary_evidence.py"
+        ],
+        "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+        "log_file": "docs/audit/evidence/test_runs/B.log",
+        "log_sha256": "0edeba1195ad424b2105b37ba34b07924ee4866a9b356690c56a5d94d3533644",
+        "passed": 94,
+        "provenance": "manifest_log_consistency_checked",
+        "suite": "B"
+      },
+      {
+        "command": [
+          "/data/data/com.termux/files/usr/bin/python3",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_acceptance_contract.py",
+          "tests/test_order_safety.py",
+          "tests/test_dsx_mcx_contracts.py",
+          "tests/test_resource_monitor.py",
+          "tests/test_sustainability_governance.py",
+          "tests/test_user_feedback.py",
+          "tests/test_economic_cycle.py",
+          "tests/test_hormonal_state_integrity.py",
+          "tests/test_cathedral_vectors.py",
+          "tests/test_action_contract.py",
+          "tests/test_mcx_ganancias.py",
+          "tests/test_cognitive_state.py",
+          "tests/test_dispatch_agents.py",
+          "tests/test_trace_propagation.py"
+        ],
+        "duration_seconds": 4.059,
+        "executed_at_utc": "2026-12-22T19:54:02.551736+00:00",
+        "exit_code": 0,
+        "files": [
+          "tests/test_acceptance_contract.py",
+          "tests/test_order_safety.py",
+          "tests/test_dsx_mcx_contracts.py",
+          "tests/test_resource_monitor.py",
+          "tests/test_sustainability_governance.py",
+          "tests/test_user_feedback.py",
+          "tests/test_economic_cycle.py",
+          "tests/test_hormonal_state_integrity.py",
+          "tests/test_cathedral_vectors.py",
+          "tests/test_action_contract.py",
+          "tests/test_mcx_ganancias.py",
+          "tests/test_cognitive_state.py",
+          "tests/test_dispatch_agents.py",
+          "tests/test_trace_propagation.py"
+        ],
+        "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+        "log_file": "docs/audit/evidence/test_runs/VALIDATION_226.log",
+        "log_sha256": "c25c0fd0942ab41c5857c3884203d2e4142e3fae92ffaffae2681b181a25990e",
+        "passed": 226,
+        "provenance": "manifest_log_consistency_checked",
+        "suite": "VALIDATION_226"
+      },
+      {
+        "exit_code": 0,
+        "files": [
+          "tests/test_dispatch_agents.py",
+          "tests/test_dispatch_authorized_cycles.py"
+        ],
+        "head": "1b8b4cfda4ded26e92312fe2777bd4debf64c52f",
+        "new_tests_added": 10,
+        "passed": 28,
+        "scope": "k1_disp_idem_idempotency_key_validation_and_existing_regression",
+        "suite": "C"
+      }
+    ],
+    "test_run_manifest": {
+      "head": "eb641b61e114bd26059481cb9a4165923f9ee256",
+      "path": "docs/audit/evidence/test_runs/test_run_manifest.json",
+      "reference_validation": "AST_EXISTENCE_AND_DECLARED_SUITE_MEMBERSHIP",
+      "sha256": "89323835c8ad6a01867dda467fd974c98031fe2bc7937311a93cba2b78d81031",
+      "validated_suites": [
+        "A",
+        "B",
+        "VALIDATION_226"
+      ]
+    },
+    "version": "1.3"
+  },
+  "summary": {
+    "ambiguous_locations": 0,
+    "architectural_properties": 1,
+    "by_domain": {
+      "AEX": 2,
+      "CRYPTO": 1,
+      "DISPATCH": 4,
+      "DSX": 4,
+      "DSX/FEX": 1,
+      "FEX": 2,
+      "MCX": 1,
+      "REASON": 3
+    },
+    "by_runtime_status": {
+      "PENDIENTE_RUNTIME": 18
+    },
+    "by_static_status": {
+      "PARCIAL_ARQUITECTÓNICO": 1,
+      "PARCIAL_ESTÁTICO": 10,
+      "VERIFICADO_ESTÁTICAMENTE": 7
+    },
+    "by_test_status": {
+      "EXISTE_NO_CORRIDO_EN_SUITE_A_B": 2,
+      "PASADO_SUITE_A": 3,
+      "PASADO_SUITE_A_B": 1,
+      "PASADO_SUITE_A_B_PARCIAL": 1,
+      "PASADO_SUITE_A_PARCIAL": 4,
+      "PASADO_SUITE_B": 2,
+      "PASADO_SUITE_B_EMISOR": 1,
+      "PASADO_SUITE_B_PARCIAL": 3,
+      "PASADO_SUITE_C": 1
+    },
+    "by_validation_status": {
+      "PASADO_VALIDATION_226": 7,
+      "PASADO_VALIDATION_226_EMISOR": 1,
+      "PASADO_VALIDATION_226_PARCIAL": 9,
+      "PENDIENTE_VALIDATION_226": 1
+    },
+    "certification": "not_granted",
+    "operational_runtime_verified": 0,
+    "total_invariants": 18
+  }
+}
