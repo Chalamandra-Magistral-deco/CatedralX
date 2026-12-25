@@ -215,6 +215,6 @@ def calcular_triada_temporal(hormonas: dict[str, float], error_prediccion: float
         },
         "futuro_prediccion": {
             "motivacion": round(motivacion, 4),
-            "estado": "MOTIVADO" if motivacion > 0.5 else "DESMOTIVADO"
+            "estado": "MOTIVADO" if motivacion > 0.35 else "DESMOTIVADO"
         }
     }
