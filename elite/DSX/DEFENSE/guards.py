@@ -135,7 +135,9 @@ def cognitive_execution_guard(coherence: dict[str, Any],
             reasons.append("invalid_counterevidence")
         elif force > counterevidence_threshold:
             reasons.append("counterevidence_threshold_exceeded")
-    elif counterevidence.get("evidence_status") not in {"computed", "no_opposing_signal_observed"}:
+    elif counterevidence.get("evidence_status") not in {
+        "computed", "no_opposing_signal_observed", "non_directional_decision",
+    }:
         reasons.append("counterevidence_unavailable")
     blocked = bool(reasons)
     return {"allowed": not blocked, "blocked": blocked, "reasons": reasons,
