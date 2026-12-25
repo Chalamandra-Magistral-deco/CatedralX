@@ -18,8 +18,6 @@ from .state_paths import canonical_state_path
 
 logger = logging.getLogger(__name__)
 
-RUTA_HORMONAS = canonical_state_path()
-
 # H-03: integrity of the hormonal state. HMAC-SHA256 over the canonical
 # state body, same keyring pattern as DSX guards / snapshot signing
 # (versioned keyring, legacy secret fallback, keys >= 32 bytes).
