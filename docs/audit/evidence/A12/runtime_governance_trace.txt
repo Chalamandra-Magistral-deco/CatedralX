@@ -1,0 +1,212 @@
+elite/contracts/result_store.py-160-        "schema_version", "result_id", "engine", "evaluation_domain", "status", "opportunity_id",
+elite/contracts/result_store.py-161-        "income_model", "currency", "horizon_months", "financials", "scenarios", "decision_candidate",
+elite/contracts/result_store.py-162-        "risk_flags", "assumptions", "evidence", "evidence_status", "uncertainty", "provenance",
+elite/contracts/result_store.py-163-        "trace_id", "evaluation_hash", "analysis_only", "orders_created", "orders_executed",
+elite/contracts/result_store.py:164:        "authorization", "independent_acceptance_required",
+elite/contracts/result_store.py-165-    }
+elite/contracts/result_store.py-166-    missing = sorted(required - set(record))
+elite/contracts/result_store.py-167-    if missing:
+elite/contracts/result_store.py-168-        raise ValueError("EconomicOpportunityResult incompleto: faltan " + ", ".join(missing))
+--
+elite/contracts/result_store.py-264-    if record["evaluation_hash"] != _opportunity_hash(record):
+elite/contracts/result_store.py-265-        raise ValueError("evaluation_hash no coincide con el contenido económico")
+elite/contracts/result_store.py-266-    if record["analysis_only"] is not True or record["orders_created"] is not False or record["orders_executed"] is not False:
+elite/contracts/result_store.py-267-        raise ValueError("EconomicOpportunityResult viola los límites de no ejecución")
+elite/contracts/result_store.py:268:    if record["authorization"] != "NOT_GRANTED" or record["independent_acceptance_required"] is not True:
+elite/contracts/result_store.py-269-        raise ValueError("EconomicOpportunityResult requiere autorización humana y aceptación independiente")
+elite/contracts/result_store.py-270-
+elite/contracts/result_store.py-271-
+elite/contracts/result_store.py-272-def _validate_result(record: dict[str, Any]) -> None:
+--
+elite/contracts/schemas/economic_opportunity_result.json-7-    "opportunity_id", "income_model", "currency", "horizon_months", "financials", "scenarios",
+elite/contracts/schemas/economic_opportunity_result.json-8-    "decision_candidate", "risk_flags", "assumptions", "evidence",
+elite/contracts/schemas/economic_opportunity_result.json-9-    "evidence_status", "uncertainty", "provenance", "trace_id",
+elite/contracts/schemas/economic_opportunity_result.json-10-    "evaluation_hash", "analysis_only", "orders_created", "orders_executed",
+elite/contracts/schemas/economic_opportunity_result.json:11:    "authorization", "independent_acceptance_required"
+elite/contracts/schemas/economic_opportunity_result.json-12-  ],
+elite/contracts/schemas/economic_opportunity_result.json-13-  "properties": {
+elite/contracts/schemas/economic_opportunity_result.json-14-    "schema_version": { "const": "catedralx.economic-opportunity/1.0" },
+elite/contracts/schemas/economic_opportunity_result.json-15-    "result_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+--
+elite/contracts/schemas/economic_opportunity_result.json-68-    "analysis_only": { "const": true },
+elite/contracts/schemas/economic_opportunity_result.json-69-    "orders_created": { "const": false },
+elite/contracts/schemas/economic_opportunity_result.json-70-    "orders_executed": { "const": false },
+elite/contracts/schemas/economic_opportunity_result.json-71-    "authorization": { "const": "NOT_GRANTED" },
+elite/contracts/schemas/economic_opportunity_result.json:72:    "independent_acceptance_required": { "const": true }
+elite/contracts/schemas/economic_opportunity_result.json-73-  },
+elite/contracts/schemas/economic_opportunity_result.json-74-  "$defs": {
+elite/contracts/schemas/economic_opportunity_result.json-75-    "scenario": {
+elite/contracts/schemas/economic_opportunity_result.json-76-      "type": "object",
+--
+elite/PERCEIVE/percepcion.py-45-        raise ValueError("CENTRAL_DIMENSIONS_BP debe ser un objeto cuando se proporciona")
+elite/PERCEIVE/percepcion.py-46-    if any(not isinstance(key, str) for key in dynamic_constraints):
+elite/PERCEIVE/percepcion.py-47-        raise ValueError("Las claves de DYNAMIC_CONSTRAINTS deben ser cadenas")
+elite/PERCEIVE/percepcion.py-48-    allowed_dimensions = {
+elite/PERCEIVE/percepcion.py:49:        "viability_bp", "human_value_bp", "distribution_bp",
+elite/PERCEIVE/percepcion.py-50-        "resilience_bp", "evidence_bp",
+elite/PERCEIVE/percepcion.py-51-    }
+elite/PERCEIVE/percepcion.py-52-    if any(not isinstance(key, str) for key in central_dimensions_bp):
+elite/PERCEIVE/percepcion.py-53-        raise ValueError("Las claves de CENTRAL_DIMENSIONS_BP deben ser cadenas")
+--
+elite/MCX/multicriteria.py-55-        "score_min_bp": SCORE_MIN_BP,
+elite/MCX/multicriteria.py-56-        "weights_bp": {
+elite/MCX/multicriteria.py-57-            "viability": W_VIABILITY_BP,
+elite/MCX/multicriteria.py-58-            "resilience": W_RESILIENCE_BP,
+elite/MCX/multicriteria.py:59:            "human_value": W_HUMAN_BP,
+elite/MCX/multicriteria.py-60-            "distribution": W_DISTRIBUTION_BP,
+elite/MCX/multicriteria.py-61-        },
+elite/MCX/multicriteria.py-62-    }
+elite/MCX/multicriteria.py-63-
+--
+elite/MCX/multicriteria.py-148-
+elite/MCX/multicriteria.py-149-    def __init__(
+elite/MCX/multicriteria.py-150-        self,
+elite/MCX/multicriteria.py-151-        viability: Any,
+elite/MCX/multicriteria.py:152:        human_value: Any,
+elite/MCX/multicriteria.py-153-        distribution: Any,
+elite/MCX/multicriteria.py-154-        reinvestment: Any,
+elite/MCX/multicriteria.py-155-        resilience: Any,
+elite/MCX/multicriteria.py-156-        evidence: Any,
+elite/MCX/multicriteria.py-157-    ) -> None:
+elite/MCX/multicriteria.py-158-        raw_scores = {
+elite/MCX/multicriteria.py-159-            "viability": viability,
+elite/MCX/multicriteria.py:160:            "human_value": human_value,
+elite/MCX/multicriteria.py-161-            "distribution": distribution,
+elite/MCX/multicriteria.py-162-            "resilience": resilience,
+elite/MCX/multicriteria.py-163-            "evidence": evidence,
+elite/MCX/multicriteria.py-164-        }
+--
+elite/MCX/multicriteria.py-186-        if reasons:
+elite/MCX/multicriteria.py-187-            return _attach_evaluation_hash({
+elite/MCX/multicriteria.py-188-                "status": "BLOCKED_UNCERTAINTY",
+elite/MCX/multicriteria.py-189-                "score": 0,
+elite/MCX/multicriteria.py:190:                "reason": "GOBERNANZA_NO_VERIFICADA",
+elite/MCX/multicriteria.py-191-                "next_action": "RECOLECTAR_METRICAS_VERIFICABLES",
+elite/MCX/multicriteria.py-192-                "blocking_reasons": reasons,
+elite/MCX/multicriteria.py-193-                "invalid_inputs": sorted(self._invalid_inputs),
+elite/MCX/multicriteria.py-194-                "dimensions": dict(self.dimensions),
+--
+elite/MCX/multicriteria.py-206-            })
+elite/MCX/multicriteria.py-207-
+elite/MCX/multicriteria.py-208-        # Revalidate mutable dimensions before using them in the score.
+elite/MCX/multicriteria.py-209-        required_scores = (
+elite/MCX/multicriteria.py:210:            "viability", "human_value", "distribution", "resilience", "evidence"
+elite/MCX/multicriteria.py-211-        )
+elite/MCX/multicriteria.py-212-        validated_scores: dict[str, int] = {}
+elite/MCX/multicriteria.py-213-        invalid_score_dimensions: list[str] = []
+elite/MCX/multicriteria.py-214-
+--
+elite/MCX/multicriteria.py-266-
+elite/MCX/multicriteria.py-267-        score = (
+elite/MCX/multicriteria.py-268-            W_VIABILITY_BP * validated_scores["viability"]
+elite/MCX/multicriteria.py-269-            + W_RESILIENCE_BP * validated_scores["resilience"]
+elite/MCX/multicriteria.py:270:            + W_HUMAN_BP * validated_scores["human_value"]
+elite/MCX/multicriteria.py-271-            + W_DISTRIBUTION_BP * validated_scores["distribution"]
+elite/MCX/multicriteria.py-272-        ) // 10000
+elite/MCX/multicriteria.py-273-
+elite/MCX/multicriteria.py-274-        if score >= SCORE_MIN_BP:
+--
+elite/FEX/GOVERNANCE/producer.py-30-        salida["viability_bp"] = BLOCKED
+elite/FEX/GOVERNANCE/producer.py-31-
+elite/FEX/GOVERNANCE/producer.py-32-    horas = datos.get("horas_ahorradas")
+elite/FEX/GOVERNANCE/producer.py-33-    if isinstance(horas, (int, float)) and horas > 0:
+elite/FEX/GOVERNANCE/producer.py:34:        salida["human_value_bp"] = max(0, min(10000, int((horas / 40) * 10000)))
+elite/FEX/GOVERNANCE/producer.py-35-    else:
+elite/FEX/GOVERNANCE/producer.py:36:        salida["human_value_bp"] = BLOCKED
+elite/FEX/GOVERNANCE/producer.py-37-
+elite/FEX/GOVERNANCE/producer.py-38-    tipo = datos.get("tipo")
+elite/FEX/GOVERNANCE/producer.py-39-    if isinstance(tipo, str) and tipo != BLOCKED:
+elite/FEX/GOVERNANCE/producer.py-40-        salida["distribution_bp"] = 10000 if tipo == "PRD" else 5000
+--
+elite/REASON/core_contract.py-378-        "analysis_only": True,
+elite/REASON/core_contract.py-379-        "orders_created": False,
+elite/REASON/core_contract.py-380-        "orders_executed": False,
+elite/REASON/core_contract.py-381-        "authorization": "NOT_GRANTED",
+elite/REASON/core_contract.py:382:        "independent_acceptance_required": True,
+elite/REASON/core_contract.py-383-    }
+elite/REASON/core_contract.py-384-    result["evaluation_hash"] = _digest(result)
+elite/REASON/core_contract.py-385-    return result
+elite/REASON/core_contract.py-386-
+--
+elite/FEX/GOVERNANCE/economic_cycle.py-408-    return identifier
+elite/FEX/GOVERNANCE/economic_cycle.py-409-
+elite/FEX/GOVERNANCE/economic_cycle.py-410-
+elite/FEX/GOVERNANCE/economic_cycle.py-411-
+elite/FEX/GOVERNANCE/economic_cycle.py:412:def cargar_propuesta_autorizada(path: str | Path, cycle_id: str) -> dict[str, Any]:
+elite/FEX/GOVERNANCE/economic_cycle.py-413-    """Load and validate one authorized proposal using the canonical economic ledger."""
+elite/FEX/GOVERNANCE/economic_cycle.py-414-    identifier = _text(cycle_id, "cycle_id")
+elite/FEX/GOVERNANCE/economic_cycle.py-415-    records = _read(Path(path).expanduser())
+elite/FEX/GOVERNANCE/economic_cycle.py-416-    events = [row for row in records if row.get("cycle_id") == identifier]
+--
+elite/FEX/GOVERNANCE/economic_cycle.py-531-            "prohibited": [
+elite/FEX/GOVERNANCE/economic_cycle.py-532-                "publications", "external_contact", "ad_spend", "purchases",
+elite/FEX/GOVERNANCE/economic_cycle.py-533-                "financial_orders", "automatic_reinvestment",
+elite/FEX/GOVERNANCE/economic_cycle.py-534-            ],
+elite/FEX/GOVERNANCE/economic_cycle.py:535:            "independent_acceptance_required": True,
+elite/FEX/GOVERNANCE/economic_cycle.py-536-        },
+elite/FEX/GOVERNANCE/economic_cycle.py-537-    }
+elite/FEX/GOVERNANCE/economic_cycle.py-538-
+elite/FEX/GOVERNANCE/economic_cycle.py-539-
+elite/FEX/GOVERNANCE/economic_cycle.py-540-def despachar_propuesta_autorizada(path: str | Path, cycle_id: str) -> dict[str, Any]:
+elite/FEX/GOVERNANCE/economic_cycle.py:541:    """Valida con cargar_propuesta_autorizada y marca despacho unico. Solo aqui hay merma."""
+elite/FEX/GOVERNANCE/economic_cycle.py:542:    prop = cargar_propuesta_autorizada(path, cycle_id)
+elite/FEX/GOVERNANCE/economic_cycle.py-543-    subj = prop["authorization"].get("approver", "")
+elite/FEX/GOVERNANCE/economic_cycle.py-544-    if _ya_despachado(cycle_id):
+elite/FEX/GOVERNANCE/economic_cycle.py-545-        raise PermissionError(f"Despacho bloqueado: ciclo {cycle_id} ya despachado")
+elite/FEX/GOVERNANCE/economic_cycle.py-546-    _marcar_despachado(cycle_id, subj)
+--
+elite/FEX/GOVERNANCE/economic_cycle.py-586-                "identity_verified": _auth_verified,
+elite/FEX/GOVERNANCE/economic_cycle.py-587-                "identity_verification_status": "verified_at_write_nonce_claimed" if _auth_verified else "not_reverified_read_only",
+elite/FEX/GOVERNANCE/economic_cycle.py-588-                "human_authorized": _auth_verified,
+elite/FEX/GOVERNANCE/economic_cycle.py-589-                # Dispatch eligibility is established only by
+elite/FEX/GOVERNANCE/economic_cycle.py:590:                # cargar_propuesta_autorizada(), never by this summary.
+elite/FEX/GOVERNANCE/economic_cycle.py-591-                "dispatch_eligible": False,
+elite/FEX/GOVERNANCE/economic_cycle.py-592-                "money_moved": False,
+elite/FEX/GOVERNANCE/economic_cycle.py-593-                "trading_enabled": False,
+elite/FEX/GOVERNANCE/economic_cycle.py-594-            }
+--
+elite/REASON/orchestrator.py-305-            if "neural_flow_inhibited" not in financial["risk_flags"]:
+elite/REASON/orchestrator.py-306-                financial["risk_flags"].append("neural_flow_inhibited")
+elite/REASON/orchestrator.py-307-            financial["signal"] = "hold"
+elite/REASON/orchestrator.py-308-            financial["combined_signal"] = "lateral"
+elite/REASON/orchestrator.py:309:            financial["regime"] = "NEURAL_INHIBITION_HOLD"
+elite/REASON/orchestrator.py-310-            financial["signal_strength"] = 0.0
+elite/REASON/orchestrator.py-311-            financial["decision_reason"] = (
+elite/REASON/orchestrator.py-312-                "Bloqueo por homeostasis química: flujo neural inhibido o futuro desmotivado."
+elite/REASON/orchestrator.py-313-            )
+--
+elite/REASON/orchestrator.py-890-            blocking_reasons = []
+elite/REASON/orchestrator.py-891-
+elite/REASON/orchestrator.py-892-        engine = CathedralEvaluation(
+elite/REASON/orchestrator.py-893-            viability=central_dimensions.get("viability_bp"),
+elite/REASON/orchestrator.py:894:            human_value=central_dimensions.get("human_value_bp"),
+elite/REASON/orchestrator.py-895-            distribution=central_dimensions.get("distribution_bp"),
+elite/REASON/orchestrator.py-896-            reinvestment=dynamic_inputs.get("reinvestment_surplus"),
+elite/REASON/orchestrator.py-897-            resilience=central_dimensions.get("resilience_bp"),
+elite/REASON/orchestrator.py-898-            evidence=central_dimensions.get("evidence_bp"),
+--
+elite/REASON/master_cycle.py-191-    result["diagnostics"] = {
+elite/REASON/master_cycle.py-192-        "coherence": coherence,
+elite/REASON/master_cycle.py-193-        "counterevidence": opposing,
+elite/REASON/master_cycle.py-194-        "dsx": dsx,
+elite/REASON/master_cycle.py:195:        "independent_acceptance": {
+elite/REASON/master_cycle.py-196-            "status": "not_provided",
+elite/REASON/master_cycle.py-197-            "verified": False,
+elite/REASON/master_cycle.py-198-            "required_for_non_hold_decision": True,
+elite/REASON/master_cycle.py-199-        },
+--
+elite/bin/dispatch_agents.py-137-# Keep the CLI as a thin adapter; cycle validation belongs to CatedralX's canonical ledger.
+elite/bin/dispatch_agents.py-138-ELITE_DIR = Path(__file__).resolve().parents[1]
+elite/bin/dispatch_agents.py-139-if str(ELITE_DIR) not in sys.path:
+elite/bin/dispatch_agents.py-140-    sys.path.insert(0, str(ELITE_DIR))
+elite/bin/dispatch_agents.py:141:from FEX.GOVERNANCE.economic_cycle import cargar_propuesta_autorizada  # noqa: E402
+elite/bin/dispatch_agents.py-142-
+elite/bin/dispatch_agents.py-143-
+elite/bin/dispatch_agents.py-144-def load_authorized_proposal(ledger_path: Path, cycle_id: str) -> dict:
+elite/bin/dispatch_agents.py-145-    """Compatibility wrapper around CatedralX's canonical proposal validator."""
+elite/bin/dispatch_agents.py-146-    try:
+elite/bin/dispatch_agents.py:147:        return cargar_propuesta_autorizada(ledger_path, cycle_id)
+elite/bin/dispatch_agents.py-148-    except PermissionError:
+elite/bin/dispatch_agents.py-149-        # Preserve fail-closed identity/governance denials across the adapter.
+elite/bin/dispatch_agents.py-150-        raise
+elite/bin/dispatch_agents.py-151-    except OSError as exc:
