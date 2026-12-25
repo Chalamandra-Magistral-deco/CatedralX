@@ -234,5 +234,36 @@
       "4. Resultados + Validacion (Evidence Ledgers): no convierte la incertidumbre en deuda.",
       "5. Circuito Empresarial: no declara valor sin captura real."
     ]
+  },
+  "reconciliacion_diagramas_2026_12_25": {
+    "rama": "audit/cut015-runtime-20261224",
+    "commits_cableado": [
+      "4f13d89",
+      "7c94615"
+    ],
+    "modulos_cableados_en_runtime": {
+      "elite/MCX/OPTIMIZE/ganancias.py": [
+        "resico.py",
+        "entropia.py"
+      ],
+      "elite/AEX/DECISION/operador.py": [
+        "delta_neutral.py",
+        "limites.py"
+      ]
+    },
+    "legacy_descartado_no_existe": [
+      "elite/core/",
+      "01-TARGETS",
+      "02-WORKSPACE",
+      "03-OUTPUT",
+      "memory.py",
+      "guardian.py"
+    ],
+    "mapeo_componentes_reales": {
+      "elite/core/": "elite/{AEX,DSX,ENERGY,FEX,MCX,MSX,PERCEIVE,REASON,contracts,bin}",
+      "01-TARGETS/02-WORKSPACE/03-OUTPUT": "BIN/catedral -> DecisionResult (analysis_only=True) + MCX/OPTIMIZE/system_entropy.py",
+      "memory.py": "elite/REASON/procesador.py + elite/contracts/result_store.py",
+      "guardian.py": "elite/DSX/DEFENSE/guards.py + guardian_ram.py"
+    }
   }
 }
