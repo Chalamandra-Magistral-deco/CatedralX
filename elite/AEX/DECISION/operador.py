@@ -14,6 +14,8 @@ from typing import Any
 
 from contracts.actions import normalizar_senal
 from .black_scholes import black_scholes_greeks, black_scholes_price, implied_volatility
+from .delta_neutral import DeltaNeutral
+from .limites import calcular_tamano_final
 from .posicion import decision_con_histeresis
 
 
@@ -118,9 +120,11 @@ def evaluar_decision_cuantitativa(
     *args: Any,
     **kwargs: Any,
 ) -> dict[str, Any]:
-    """Unified AEX/DECISION entry point connecting operador, posicion and black_scholes."""
+    """Unified AEX/DECISION entry point connecting operador, posicion, black_scholes, delta_neutral and limites."""
     return {
         "posicion_histeresis": decision_con_histeresis,
+        "delta_neutral": DeltaNeutral,
+        "calcular_tamano_final": calcular_tamano_final,
         "black_scholes_price": black_scholes_price,
         "black_scholes_greeks": black_scholes_greeks,
         "implied_volatility": implied_volatility,
