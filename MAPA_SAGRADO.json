@@ -201,5 +201,38 @@
     "trading_enabled": false,
     "orders_created": false,
     "orders_executed": false
+  },
+  "reconciliacion_verificada": {
+    "fecha_utc": "2026-12-25T12:55:30Z",
+    "rama": "audit/cut015-runtime-20261224",
+    "arquitectura": "bicameral_5_niveles",
+    "axioma": "Quien establece el rumbo, no calcula. Quien calcula, no ejecuta. Quien ejecuta, no verifica.",
+    "conteo_ast_elite": {
+      "vivos": 68,
+      "sin_importador_interno": 23,
+      "nota_sin_importador": "Incluye CLIs en elite/bin/, puntos de entrada internos y modulos aislados/homonimos."
+    },
+    "puentes_verificados_en_vivo": {
+      "orchestrator_to_procesador": "TransductorEndocrino = ProcesadorEndocrino (elite/REASON/procesador.py:401)",
+      "bateria_bio_vrfb": "MCX.OPTIMIZE.homeostasis.BateriaVanadioReal (Nernst, GHK, beta, softmax)",
+      "bateria_contable_vrfb": "ENERGY.virtual_vanadium_battery.VirtualVanadiumBattery via ENERGY.resource_governor",
+      "compuerta_energia": "AND logico: si falla BateriaVanadioReal o VirtualVanadiumBattery -> VRFB_ENERGY_HOLD",
+      "retorno_venoso": "elite/bin/reconcile_venous_feedback.py (CLI Ed25519 -> FEX.GOVERNANCE.economic_cycle)"
+    },
+    "aislados_pendientes_revision": [
+      "elite/MCX/OPTIMIZE/resico.py",
+      "elite/AEX/DECISION/delta_neutral.py",
+      "elite/AEX/DECISION/limites.py",
+      "elite/AEX/DECISION/riesgo.py",
+      "elite/MCX/OPTIMIZE/entropia.py",
+      "elite/DSX/DEFENSE/lateral_core.py"
+    ],
+    "niveles_topologia": [
+      "1. Chalamandra (Gobierno): estrategia, objetivos y presupuesto; no ejecuta directamente.",
+      "2. CatedralX (Razonamiento): percepcion, evaluacion y propuestas; no autoriza por si mismo.",
+      "3. Agents + API (Ejecucion): chalamandra-agent-engine; todo acto exige autorizacion.",
+      "4. Resultados + Validacion (Evidence Ledgers): no convierte la incertidumbre en deuda.",
+      "5. Circuito Empresarial: no declara valor sin captura real."
+    ]
   }
 }
