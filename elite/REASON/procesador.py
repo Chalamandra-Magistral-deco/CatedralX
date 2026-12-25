@@ -30,11 +30,11 @@ _INTEGRITY_ALG = "HMAC-SHA256"
 _MIN_KEY_BYTES = 32
 
 PARAMS = {
-    "prod_O": 0.05, "prod_D": 0.08, "prod_S": 0.06, "prod_C": 0.005,
+    "prod_O": 0.05, "prod_D": 0.15, "prod_S": 0.08, "prod_C": 0.005,
     "prod_A": 0.03, "prod_M": 0.01, "decay_O": 0.15, "decay_D": 0.12,
     "decay_S": 0.10, "decay_C": 0.25, "decay_A": 0.20, "decay_M": 0.05,
     "alpha1": 0.3, "alpha2": 0.2, "gamma1": 0.4, "gamma2": 0.1,
-    "beta1": 0.05, "beta2": 0.15, "lam": 0.1, "theta": 0.05,
+    "beta1": 0.02, "beta2": 0.15, "lam": 0.1, "theta": 0.05,
 }
 
 
