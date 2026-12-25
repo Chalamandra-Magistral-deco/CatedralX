@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import logging
+import math
 import os
 import tempfile
 from copy import deepcopy
@@ -130,6 +131,52 @@ def _verify_state_integrity(data: dict[str, Any]) -> None:
         raise ValueError("hormonas.json: integridad inválida (contenido manipulado o corrupto)")
 
 
+
+def _macro_estados(conc, disonancia=None):
+    O, D, S, C, A = [float(conc.get(k, 0.0)) for k in ("oxitocina_O", "dopamina_D", "serotonina_S", "cortisol_C", "adrenalina_A")]
+    clip = lambda v: round(max(0.0, min(1.0, v)), 4)
+    return {
+        "felicidad": clip(0.3 * O + 0.4 * D + 0.3 * S - 0.2 * C),
+        "ansiedad": clip(0.4 * A + 0.5 * C - 0.1 * O - 0.2 * S),
+        "motivacion": clip(0.6 * D + 0.2 * O - 0.2 * C),
+        "estres_critico": bool(C > 0.7 or (isinstance(disonancia, (int, float)) and disonancia > 0.6)),
+        "fase_oscilacion": "no_evaluable_sin_hora_local",
+        "modelo": "heuristico_sintetico_no_calibrado",
+    }
+
+def _vistas_cognitivas(capas, contexto):
+    d = lambda x: x if isinstance(x, dict) else {}
+    cog = d(capas.get("cognicion", {}))
+    coh, contra, meta = d(cog.get("coherencia", {})), d(cog.get("contraevidencia", {})), d(cog.get("metacognicion", {}))
+    tri, pol = d(cog.get("triada_temporal", {})), d(cog.get("operational_policy", {}))
+    fut, res = d(tri.get("futuro_prediccion", {})), d(contexto.get("dynamic_constraints", {}))
+    opuestas = contra.get("senales_opuestas", [])
+    return {
+        "coherencia_cognitiva": {
+            "alineacion_vectores": coh.get("coherencia"), "disonancia": coh.get("disonancia"),
+            "consenso_interno": coh.get("consenso_cualitativo", "NO_EVALUABLE"),
+            "conflictos": [x.get("name") for x in opuestas if isinstance(x, dict)],
+            "fuerza_contra": contra.get("fuerza_contra"), "evidence_status": coh.get("evidence_status"),
+        },
+        "prediccion_inmediata": {
+            "direccion_probable": contexto.get("señal_combinada"), "decision": contexto.get("last_decision"),
+            "confianza": contexto.get("signal_strength"), "confianza_es_probabilidad": False,
+            "motivacion": fut.get("motivacion"), "estado_futuro": fut.get("estado"),
+            "horizonte_segundos": None, "prob_reversion": None, "riesgo_caos": meta.get("riesgo_caos"),
+        },
+        "calidad_sensorial": {
+            "estado_restricciones": res.get("state"), "growth_allowed": contexto.get("growth_allowed"),
+            "sensores_biologicos": cog.get("sensores_biologicos", {}),
+            "latencia_api_ms": None, "fuentes_activas": None, "integridad_datos": None,
+            "evidence_status": "sin_medicion_de_latencia_ni_fuentes",
+        },
+        "estado_metacognitivo": {
+            **meta, "carga_mental": contexto.get("carga_mental"), "modo_operativo": pol.get("status"),
+            "hard_block": pol.get("hard_block"), "autoconfianza": None,
+            "fatiga_decisional": None, "capacidad_adaptativa": None,
+        },
+    }
+
 class ProcesadorEndocrino:
     """Translate surprise and market dynamics into hormone concentrations."""
 
@@ -145,6 +192,18 @@ class ProcesadorEndocrino:
         }
         self.contexto: dict[str, Any] = {"market_phase": "desconocido", "señal_combinada": "LATERAL"}
         self._estado: dict[str, Any] = {"concentracion_actual": self.conc.copy()}
+        self.capas = {}
+        self.derivadas = {}
+        self.macro_estados = {}
+        self.dinamica_temporal = {}
+        self.contexto_reciente = {}
+        self.economic_feedback = {}
+        self._conc_antes = self.conc.copy()
+        self._derivadas_previas = {}
+        self._fase_anterior = None
+        self._persistencia_regimen = 0
+        self._fase_desde_ts = None
+        self._pendiente_dinamica = False
         self._cargar()
 
     def _cargar(self) -> None:
@@ -176,6 +235,27 @@ class ProcesadorEndocrino:
                         self.conc[name] = float(np.clip(float(loaded[name]), 0.0, 1.0))
             if isinstance(data.get("contexto"), dict):
                 self.contexto.update(data["contexto"])
+            if isinstance(data.get("economic_feedback"), dict):
+                self.economic_feedback = deepcopy(data["economic_feedback"])
+            self.capas = {_k: deepcopy(data[_k]) for _k in ("percepcion_espacial", "giroscopio", "razon_anarmonica", "cognicion") if isinstance(data.get(_k), dict)}
+            self.capas["cycle_id"] = data.get("cycle_id")
+            self.capas["timestamp"] = data.get("timestamp_ciclo")
+            if isinstance(data.get("derivadas_estado_dt"), dict):
+                self.derivadas = deepcopy(data["derivadas_estado_dt"])
+                self._derivadas_previas = deepcopy(self.derivadas)
+            if isinstance(data.get("macro_estados_sinteticos"), dict):
+                self.macro_estados = deepcopy(data["macro_estados_sinteticos"])
+            if isinstance(data.get("dinamica_temporal"), dict):
+                self.dinamica_temporal = deepcopy(data["dinamica_temporal"])
+                _p = self.dinamica_temporal.get("persistencia_regimen", 0)
+                self._persistencia_regimen = _p if isinstance(_p, int) else 0
+                _ts = data.get("timestamp_ciclo")
+                _tiempo = self.dinamica_temporal.get("tiempo_en_fase_segundos")
+                if isinstance(_ts, (int, float)) and isinstance(_tiempo, (int, float)):
+                    self._fase_desde_ts = _ts - _tiempo
+            if isinstance(data.get("contexto_reciente"), dict):
+                self.contexto_reciente = deepcopy(data["contexto_reciente"])
+            self._fase_anterior = self.contexto.get("market_phase")
             self._estado = data
         except (TypeError, ValueError) as exc:
             raise ValueError("hormonas.json corrupto: concentraciones inválidas") from exc
@@ -213,6 +293,20 @@ class ProcesadorEndocrino:
             "estres_critico": self.conc["cortisol_C"] > 0.7,
             "contexto": deepcopy(self.contexto),
             "economic_feedback": deepcopy(getattr(self, "economic_feedback", {})),
+            "cycle_id": getattr(self, "capas", {}).get("cycle_id"),
+            "timestamp_ciclo": getattr(self, "capas", {}).get("timestamp"),
+            "derivadas_estado_dt": self._derivadas_para_guardar(),
+            "macro_estados_sinteticos": deepcopy(getattr(self, "macro_estados", {})),
+            "dinamica_temporal": deepcopy(getattr(self, "dinamica_temporal", {})),
+            "contexto_reciente": deepcopy(getattr(self, "contexto_reciente", {})),
+            "percepcion_espacial": deepcopy(getattr(self, "capas", {}).get("percepcion_espacial", {})),
+            "giroscopio": deepcopy(getattr(self, "capas", {}).get("giroscopio", {})),
+            "razon_anarmonica": deepcopy(getattr(self, "capas", {}).get("razon_anarmonica", {})),
+            "cognicion": deepcopy(getattr(self, "capas", {}).get("cognicion", {})),
+            "coherencia_cognitiva": self._vista_para_guardar("coherencia_cognitiva"),
+            "prediccion_inmediata": self._vista_para_guardar("prediccion_inmediata"),
+            "calidad_sensorial": self._vista_para_guardar("calidad_sensorial"),
+            "estado_metacognitivo": self._vista_para_guardar("estado_metacognitivo"),
         }
         integrity = _sign_state(data)
         if integrity is not None:
@@ -255,11 +349,59 @@ class ProcesadorEndocrino:
         self._estado = data
         return deepcopy(data)
 
+
+    def _actualizar_capas_derivadas(self):
+        cog = self.capas.get("cognicion", {}) if isinstance(self.capas, dict) else {}
+        coh = cog.get("coherencia", {}) if isinstance(cog, dict) else {}
+        self.macro_estados = _macro_estados(self.conc, coh.get("disonancia") if isinstance(coh, dict) else None)
+        if not getattr(self, "_pendiente_dinamica", False):
+            return
+        mapa = {"dO_dt": "oxitocina_O", "dD_dt": "dopamina_D", "dS_dt": "serotonina_S", "dC_dt": "cortisol_C", "dA_dt": "adrenalina_A", "dM_dt": "melatonina_M"}
+        antes = getattr(self, "_conc_antes", {}) or {}
+        derivadas = {dk: round(float(self.conc.get(ck, 0.0)) - float(antes.get(ck, self.conc.get(ck, 0.0))), 6) for dk, ck in mapa.items()}
+        velocidad = math.sqrt(sum(v * v for v in derivadas.values()))
+        aceleracion = math.sqrt(sum((derivadas[k] - float(self._derivadas_previas.get(k, 0.0))) ** 2 for k in derivadas))
+        fase, ts = self.contexto.get("market_phase"), self.capas.get("timestamp")
+        if fase == self._fase_anterior:
+            self._persistencia_regimen += 1
+        else:
+            self._persistencia_regimen, self._fase_desde_ts = 1, ts
+        tiempo = max(0, int(ts - self._fase_desde_ts)) if isinstance(ts, (int, float)) and isinstance(self._fase_desde_ts, (int, float)) else 0
+        self.derivadas, self._derivadas_previas = derivadas, deepcopy(derivadas)
+        self.dinamica_temporal = {"velocidad_cambio": round(velocidad, 6), "aceleracion_emocional": round(aceleracion, 6), "persistencia_regimen": self._persistencia_regimen, "tiempo_en_fase_segundos": tiempo, "volatilidad_interna": round(velocidad, 6), "unidad_derivadas": "delta_por_ciclo"}
+        fases = list(self.contexto_reciente.get("ultimas_fases", []))
+        if fase is not None and (not fases or fases[-1] != fase):
+            fases.append(fase)
+        transicion = self.contexto_reciente.get("ultima_transicion", "")
+        if self._fase_anterior is not None and fase != self._fase_anterior:
+            transicion = f"{self._fase_anterior}→{fase}"
+        critico = ts if self.contexto.get("financial_risk_flags") else self.contexto_reciente.get("ultimo_evento_critico", 0)
+        self.contexto_reciente = {"ultimas_fases": fases[-20:], "ultima_anomalia": self.contexto.get("financial_risk_flags") or None, "ultimo_evento_critico": critico, "ultima_transicion": transicion}
+        self._fase_anterior, self._conc_antes, self._pendiente_dinamica = fase, self.conc.copy(), False
+
+    def _derivadas_para_guardar(self):
+        self._actualizar_capas_derivadas()
+        return deepcopy(self.derivadas)
+
+    def _vista_para_guardar(self, nombre):
+        self._actualizar_capas_derivadas()
+        return deepcopy(_vistas_cognitivas(self.capas, self.contexto).get(nombre, {}))
+
     def volcar_estado_quimico(self, inputs_entorno: dict[str, Any]) -> None:
         """Compatibility entry point used by the reasoning orchestrator."""
         perception = inputs_entorno.get("percepcion_espacial", {})
         self.contexto = inputs_entorno.get("contexto", self.contexto)
         self.economic_feedback = inputs_entorno.get("economic_feedback", {})
+        self._conc_antes = self.conc.copy()
+        self.capas = {
+            "cycle_id": inputs_entorno.get("cycle_id"),
+            "timestamp": inputs_entorno.get("timestamp"),
+            "percepcion_espacial": deepcopy(inputs_entorno.get("percepcion_espacial", {})),
+            "giroscopio": deepcopy(inputs_entorno.get("giroscopio", {})),
+            "razon_anarmonica": deepcopy(inputs_entorno.get("razon_anarmonica", {})),
+            "cognicion": deepcopy(inputs_entorno.get("cognicion", {})),
+        }
+        self._pendiente_dinamica = True
         # PRIORIDAD CUÁNTICA: Si la inferencia activa calculó la sorpresa, usamos esa.
         # Si no, caemos en el fallback heurístico del free_energy clásico.
         sorpresa_entrante = perception.get(

@@ -9,7 +9,6 @@ from typing import Any
 
 import numpy as np
 from ENERGY.resource_governor import consume_cycle_budget
-from AEX.ejecutor import preparar_intencion
 from DSX.DEFENSE import defense
 from DSX.DEFENSE.guards import (
     cognitive_execution_guard,
@@ -362,6 +361,10 @@ class Orchestrator:
                 "gyroscope_confidence": giro.get("confianza"),
             },
         )
+        cognitive["triada_temporal"] = triada
+        cognitive["flujo_neural"] = neuro_flujo
+        cognitive["carga_mental"] = cognitive_load
+        cognitive["free_energy"] = fe
         # DSX owns enforcement; SCX only reports coherence and counterevidence.
         dsx_gate = cognitive_execution_guard(
             cognitive["coherencia"], cognitive["contraevidencia"],
@@ -421,16 +424,15 @@ class Orchestrator:
         from AEX.DECISION.operador import ensamblar_operacion
         from MCX.OPTIMIZE.kelly_vince import kelly_clasico
 
-        neuro = cognitive.get("flujo_neural", {})
-        cortisol_ok = neuro.get("cortisol_ok", True)
-        agresividad = neuro.get("agresividad_base", 0.0)
+        cortisol_ok = float(estado_hormonal.get("cortisol_C", 0.3)) <= 0.5
+        agresividad = max(0.0, min(1.0, float(neuro_flujo.get("flujo_neto", 0.0))))
 
         confianza = float(signal_strength)
         size_kelly = kelly_clasico(max(0.1, confianza), 2.0, 1.0)
-        size_kelly_adapted = size_kelly * (1.0 - cognitive.get("carga_mental", 0.5))
+        size_kelly_adapted = size_kelly * (1.0 - min(1.0, max(0.0, cognitive_load)))
         size_mcx = agresividad
         size_dsx = 1.0 if cortisol_ok else 0.0
-        size_fe = max(0.0, 1.0 - cognitive.get("free_energy", 0.5))
+        size_fe = max(0.0, min(1.0, 1.0 - fe))
         size_expo = 0.1
 
         aex_intent = ensamblar_operacion(
@@ -524,12 +526,7 @@ class Orchestrator:
         package: dict[str, Any] = {
             "cycle_id": cycle_id,
             "timestamp": int(time.time()),
-            "economic_feedback": {
-                "status": "not_evaluated",
-                "reason": "verified_business_ledger_not_provided",
-                "money_moved": False,
-                "payments_executed": False,
-            },
+            "economic_feedback": _build_economic_feedback(fex_report),
             "contexto": {
                 "cycle_id": cycle_id,
                 "market_phase": financial["regime"],
