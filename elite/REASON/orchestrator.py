@@ -209,6 +209,17 @@ class Orchestrator:
         cr_val, score_anarmonico = anharmonic.analyze(prices)
         giro = gyroscope.gyro_state(prices, self._gyro_filter_state)
         self._gyro_filter_state = giro.pop("_estado_filtro", None)
+        if giro.get("bloqueo_tactico") and financial.get("signal") != "hold":
+            financial["risk_flags"] = list(financial.get("risk_flags", []))
+            if "hurst_no_trend_hold" not in financial["risk_flags"]:
+                financial["risk_flags"].append("hurst_no_trend_hold")
+            financial["signal"] = "hold"
+            financial["combined_signal"] = "lateral"
+            financial["signal_strength"] = 0.0
+            financial["regime"] = f"HURST_{giro.get('fase', 'CAOS')}_HOLD"
+            financial["decision_reason"] = (
+                "Bloqueo táctico por régimen Hurst sin tendencia fuerte."
+            )
 
         volatility = float(np.std(np.diff(np.log(np.maximum(prices[-20:], 1e-12)))) if len(prices) > 20 else 0.01)
         retorno = float(np.log(max(prices[-1], 1e-12) / max(prices[-2], 1e-12))) if len(prices) > 1 else 0.0

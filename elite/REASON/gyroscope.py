@@ -128,6 +128,10 @@ def gyro_state(
             "confianza": 0.0,
             "hurst_corto": 0.5,
             "hurst_largo": 0.5,
+            "etiqueta_afectiva": "ESTRES",
+            "postura": "DEFENSIVA",
+            "bloqueo_tactico": True,
+            "ejecucion_tactica_permitida": False,
             "_estado_filtro": None,
         }
 
@@ -156,12 +160,18 @@ def gyro_state(
 
     estabilidad = min(1.0, abs(h_short - 0.5) * 2.0)
     entropia = 1.0 - estabilidad
-    if h_short > 0.7:
-        fase = "TENDENCIA"
-    elif h_short < 0.4:
-        fase = "RANGO"
-    else:
+    if len(values) < 33:
         fase = "CAOS"
+    elif (h_short - 0.5) * (h_long - 0.5) < 0.0 and abs(h_short - h_long) >= 0.2:
+        fase = "INDETERMINADO"
+    elif h_short < 0.45:
+        fase = "REVERSION_MEDIA"
+    elif h_short <= 0.55:
+        fase = "RUIDO"
+    elif h_short <= 0.7:
+        fase = "PERSISTENCIA_DEBIL"
+    else:
+        fase = "TENDENCIA"
 
     recent = values[-5:]
     max_abs = float(np.max(np.abs(recent)))
@@ -178,6 +188,16 @@ def gyro_state(
 
     precesion = omega * estabilidad
     confianza = estabilidad * (1.0 - abs(omega))
+    if fase == "REVERSION_MEDIA":
+        etiqueta_afectiva = "CALMA"
+        postura = "ACUMULACION"
+    elif fase == "TENDENCIA":
+        etiqueta_afectiva = "CONFIANZA"
+        postura = "TACTICA_SUPERVISADA"
+    else:
+        etiqueta_afectiva = "ESTRES"
+        postura = "DEFENSIVA"
+    ejecucion_tactica_permitida = fase == "TENDENCIA"
     metrics = (omega, precesion, estabilidad, entropia, confianza)
     if not all(math.isfinite(value) for value in metrics):
         raise ValueError("El giroscopio produjo métricas no finitas.")
@@ -191,5 +211,9 @@ def gyro_state(
         "confianza": float(confianza),
         "hurst_corto": h_short,
         "hurst_largo": h_long,
+        "etiqueta_afectiva": etiqueta_afectiva,
+        "postura": postura,
+        "bloqueo_tactico": not ejecucion_tactica_permitida,
+        "ejecucion_tactica_permitida": ejecucion_tactica_permitida,
         "_estado_filtro": (x_new, p_new),
     }
