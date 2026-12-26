@@ -17,7 +17,7 @@ from typing import Any
 
 from REASON.affective import estado_afectivo, _AFFECTIVE_DEFAULTS
 from REASON.neurotransmisores import flujo_neto
-from REASON.state_paths import canonical_state_path
+from OPTIMIZE.state_paths import canonical_state_path
 
 
 

@@ -8,9 +8,9 @@ from AEX.ejecutor import execute_order, preparar_intencion
 from DSX.DEFENSE.lateral_core import rate_limited
 from FEX.FEEDBACK.feedback_loop import registrar_prediccion
 from REASON.affective import actualizar_estado
-from MCX.OPTIMIZE.entropia import entropia
-from MCX.OPTIMIZE.homeostasis import parametros_homeostaticos
-from MCX.OPTIMIZE.resico import estimar_reserva
+from OPTIMIZE.entropia import entropia
+from OPTIMIZE.homeostasis import parametros_homeostaticos
+from OPTIMIZE.resico import estimar_reserva
 from PERCEIVE.percepcion import construir_sensory_input
 from PERCEIVE.radar_watcher import detectar_movimiento
 from PERCEIVE.sensors import validate_price_history

@@ -1,6 +1,6 @@
 """Regression tests for the layered state grafted into ProcesadorEndocrino."""
 
-from REASON.procesador import ProcesadorEndocrino
+from OPTIMIZE.procesador import ProcesadorEndocrino
 
 def _package(cycle_id: str, timestamp: int) -> dict:
     return {

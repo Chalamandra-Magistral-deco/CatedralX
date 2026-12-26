@@ -1,4 +1,4 @@
-from elite.MCX.OPTIMIZE.homeostasis import tamaño_posicion_optimo
+from OPTIMIZE.homeostasis import tamaño_posicion_optimo
 
 
 def test_position_sizing_returns_zero_without_observations():

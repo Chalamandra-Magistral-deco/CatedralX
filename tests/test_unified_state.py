@@ -49,7 +49,7 @@ def _fake_state():
 def test_canonical_state_path_is_configurable_and_rejects_repo_paths(
     tmp_path, monkeypatch
 ):
-    from REASON.state_paths import canonical_state_path
+    from OPTIMIZE.state_paths import canonical_state_path
 
     external = tmp_path / "state" / "hormonas.json"
     monkeypatch.setenv("CATEDRALX_STATE_PATH", str(external))
@@ -141,7 +141,7 @@ def test_orchestrator_uses_the_configured_canonical_state_path(
     tmp_path, monkeypatch
 ):
     from REASON.orchestrator import Orchestrator
-    from REASON.state_paths import canonical_state_path
+    from OPTIMIZE.state_paths import canonical_state_path
 
     configured = tmp_path / "canonical" / "hormonas.json"
     monkeypatch.setenv("CATEDRALX_STATE_PATH", str(configured))
@@ -155,7 +155,7 @@ def test_orchestrator_uses_the_configured_canonical_state_path(
 def test_transductor_default_path_resolves_environment_when_constructed(
     tmp_path, monkeypatch
 ):
-    from REASON.procesador import ProcesadorEndocrino
+    from OPTIMIZE.procesador import ProcesadorEndocrino
 
     configured = tmp_path / "dynamic-state" / "hormonas.json"
     monkeypatch.setenv("CATEDRALX_STATE_PATH", str(configured))
@@ -173,7 +173,7 @@ def test_legacy_integrated_function_delegates_to_shared_transductor(
 
     from REASON import orchestrator
 
-    processor_module = importlib.import_module("REASON.procesador")
+    processor_module = importlib.import_module("OPTIMIZE.procesador")
     payload = {"contexto": {"decision_financiera": "hold"}}
     calls = []
     expected_state = {"contexto": {"decision_financiera": "hold"}}
@@ -200,7 +200,7 @@ def test_legacy_integrated_function_delegates_to_shared_transductor(
 def test_transductor_guardar_writes_json_and_cleans_temp(tmp_path):
     import json
 
-    from REASON.procesador import ProcesadorEndocrino
+    from OPTIMIZE.procesador import ProcesadorEndocrino
 
     target = tmp_path / "nested" / "hormonas.json"
     transductor = ProcesadorEndocrino(output_path=target)

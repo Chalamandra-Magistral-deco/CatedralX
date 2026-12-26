@@ -24,14 +24,14 @@ from .dynamic_constraints import DynamicConstraintInputs, evaluate_dynamic_const
 from .economic_feedback import evaluate_economic_cycle
 from .financial_engine import analyze_financial_market
 from .hamiltonian import HamiltonianEngine
-from MCX.OPTIMIZE.homeostasis import BateriaVanadioReal
+from OPTIMIZE.homeostasis import BateriaVanadioReal
 from .active_inference import ActiveInferenceEngine
-from .procesador import TransductorEndocrino
+from OPTIMIZE.procesador import TransductorEndocrino
 from .report_composition import build_cognitive_report
 from .schemas import CathedralState, SensoryInput
 from .cognitive_state import calcular_triada_temporal
 from .neurotransmisores import flujo_neto
-from .state_paths import canonical_state_path
+from OPTIMIZE.state_paths import canonical_state_path
 
 SNAPSHOT_PATH = rsx_snapshot_path()  # CANONICO RSX desde data_feeder - consolidado Paso2
 HAMILTONIAN_PROTECTION_LIMIT = 45.0
@@ -132,6 +132,25 @@ class Orchestrator:
     ) -> CathedralState:
         """Run one financial-analysis cycle and persist only its canonical state."""
         cycle_id = cycle_id or str(uuid.uuid4())
+
+        # Hook opt-in de bus físico I2C/UART (CATEDRALX_BUS != mock).
+        try:
+            import os as _os
+            if _os.getenv("CATEDRALX_BUS", "mock").strip().lower() != "mock":
+                from PERCEIVE.bus_hal import make_bus as _make_bus
+                from PERCEIVE.sensors import leer_estimulo_bus as _leer_bus
+                _bus = _make_bus()
+                _stim = _leer_bus(_bus)
+                _bus.close()
+                if _stim["trpv1_respuesta_hill"] > entrada.trpv1_dolor:
+                    entrada.trpv1_dolor = float(_stim["trpv1_respuesta_hill"])
+                if _stim["bdnf_plasticidad"] < entrada.bdnf_plasticidad:
+                    entrada.bdnf_plasticidad = float(_stim["bdnf_plasticidad"])
+                if entrada.bdnf_plasticidad < 0.3:
+                    entrada.plasticidad_bloqueada = True
+        except Exception:
+            pass  # bus físico ausente o error -> sigue con datos de mercado
+
         raw_prices = list(entrada.precio_historico)
         current = float(entrada.precio_actual)
         if not math.isfinite(current) or current <= 0:
@@ -392,6 +411,24 @@ class Orchestrator:
             cognitive["operational_policy"]["hard_block"] = True
             cognitive["operational_policy"]["status"] = "hold_for_review"
 
+        # --- BDNF plasticidad bloqueada (veto, spec v3.0) ---
+        if getattr(entrada, "plasticidad_bloqueada", False):
+            decision = "hold"
+            financial["signal"] = "hold"
+            financial["combined_signal"] = "lateral"
+            financial["regime"] = "BDNF_PLASTICIDAD_HOLD"
+            financial["signal_strength"] = 0.0
+            rf = list(financial.get("risk_flags", []))
+            if "bdnf_plasticidad_bloqueada" not in rf:
+                rf.append("bdnf_plasticidad_bloqueada")
+            financial["risk_flags"] = rf
+            financial["decision_reason"] = (
+                "Veto BDNF: plasticidad bajo umbral; no asimilar patrones corruptos."
+            )
+            cognitive["decision"] = decision
+            cognitive["operational_policy"]["hard_block"] = True
+            cognitive["operational_policy"]["status"] = "bdnf_plasticidad_bloqueada"
+
         # Actual cycle integration: SCX report + explicit FEX evidence -> final DSX gate -> AEX review-only stub.
         # Missing provider/report is deliberately fail-closed; no governance metrics are fabricated here.
         panic_active = defense._panic_path().exists()
@@ -422,7 +459,7 @@ class Orchestrator:
         # signal separately so it cannot be mistaken for an actionable order.
         # ─── INTEGRACIÓN DEL OPERADOR BIOLÓGICO (AEX) ───
         from AEX.DECISION.operador import ensamblar_operacion
-        from MCX.OPTIMIZE.kelly_vince import kelly_clasico
+        from OPTIMIZE.kelly_vince import kelly_clasico
 
         cortisol_ok = float(estado_hormonal.get("cortisol_C", 0.3)) <= 0.5
         agresividad = max(0.0, min(1.0, float(neuro_flujo.get("flujo_neto", 0.0))))
@@ -516,6 +553,11 @@ class Orchestrator:
         cognitive["flujo_neural"] = neuro_flujo
         
         cognitive["estado_bateria_vrfb"] = estado_bateria
+        try:
+            from OPTIMIZE.vrfb_semantic import build_semantic_state as _build_vrfb_sem
+            cognitive["vrfb_semantic"] = _build_vrfb_sem(estado_bateria)
+        except Exception:
+            cognitive["vrfb_semantic"] = None
         cognitive["sensores_biologicos"] = {
             "trpv1_dolor": float(entrada.trpv1_dolor),
             "bdnf_plasticidad": float(entrada.bdnf_plasticidad),
@@ -579,6 +621,22 @@ class Orchestrator:
             "cognicion": cognitive,
         }
         self.transductor.volcar_estado_quimico(package)
+        # --- Secreción hormonal + snapshot (El Sagrario) ---
+        try:
+            from REASON.flujo_neural import evaluar_flujo as _ef
+            from OPTIMIZE.state_paths import snapshot_hormonas as _snap
+            _dictamen = _ef()
+            _snap(
+                self.transductor.leer_estado_actual().get("concentracion_actual", {}),
+                tag=str(cycle_id)[:12],
+                extra={
+                    "ejecucion_permitida": _dictamen.get("ejecucion_permitida", False),
+                    "razon_bloqueo": _dictamen.get("razon_bloqueo"),
+                    "guards": _dictamen.get("guards", {}),
+                },
+            )
+        except Exception:
+            pass
         state = CathedralState(
             int(time.time()),
             decision,

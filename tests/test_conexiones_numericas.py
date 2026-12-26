@@ -1,6 +1,6 @@
 import pytest
 from DSX.DEFENSE.defense import limitar_tasa
-from MCX.OPTIMIZE import resico, reserve_estimator
+from OPTIMIZE import resico, reserve_estimator
 from AEX.DECISION.posicion import decision_con_histeresis
 
 def test_limite_de_tasa():

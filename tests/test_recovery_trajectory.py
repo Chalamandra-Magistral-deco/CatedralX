@@ -7,7 +7,7 @@ en saturación de adrenalina sin recuperación, este test lo frena.
 
 import pytest
 
-from REASON.procesador import ProcesadorEndocrino
+from OPTIMIZE.procesador import ProcesadorEndocrino
 
 
 def test_baseline_params_recover_from_saturation():

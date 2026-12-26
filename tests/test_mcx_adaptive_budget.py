@@ -2,7 +2,7 @@ import pytest
 
 from ENERGY.resource_governor import energy_budget_snapshot
 from FEX.FEEDBACK.feedback_loop import registrar_prediccion
-from MCX.OPTIMIZE.ganancias import financiar_analisis_adaptativo
+from OPTIMIZE.ganancias import financiar_analisis_adaptativo
 
 
 def configure(monkeypatch, tmp_path, *, adaptive_initial="5", adaptive_reserve="1"):

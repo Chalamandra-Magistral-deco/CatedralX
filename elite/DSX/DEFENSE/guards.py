@@ -245,3 +245,31 @@ def inspect_request_guard(metadata: dict[str, Any]) -> dict[str, Any]:
         if isinstance(src, str) and isinstance(dst, str) and src and dst:
             result["backup_path"] = str(backup_file(src, dst))
     return result
+
+
+def vrfb_brake_guard(vrfb_semantic: dict | None, *, panic: bool = False) -> dict[str, Any]:
+    """GABA (freno) sobre el Corazón Dual VRFB.
+
+    Fail-closed: si brake_engaged=True o hay síntomas críticos, bloquea.
+    No-op cuando no hay estado semántico (compatibilidad con tests legacy).
+    """
+    reasons: list[str] = []
+    if panic:
+        reasons.append("panic_active")
+    if isinstance(vrfb_semantic, dict):
+        if vrfb_semantic.get("brake_engaged"):
+            reasons.append("vrfb_brake_engaged")
+        symptoms = vrfb_semantic.get("symptoms") or []
+        for s in (
+            "agotamiento_reserva", "desbalance_hidrico", "reserva_baja",
+            "fuga_anolito", "sobretemperatura", "cortocircuito_hidraulico",
+        ):
+            if s in symptoms:
+                reasons.append(f"vrfb_{s}")
+    blocked = bool(reasons)
+    return {
+        "allowed": not blocked,
+        "blocked": blocked,
+        "reasons": reasons,
+        "enforcement_vector": "DSX_VRFB",
+    }

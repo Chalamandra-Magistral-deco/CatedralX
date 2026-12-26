@@ -162,7 +162,7 @@ def financiar_analisis_adaptativo(
     feedback_path: str | Path,
     amount: float | None = None,
 ) -> dict:
-    """Authorize MCX adaptive analysis only after FEX validates an observed outcome.
+    """Authorize OPTIMIZE adaptive analysis only after FEX validates an observed outcome.
 
     FEX validates prediction linkage, source, observed timestamps and elapsed
     horizon before the adaptive reserve can be debited. Predictions, signals
@@ -198,7 +198,7 @@ def financiar_analisis_adaptativo(
             raise
         fex_outcome_status = "skipped_idempotent"
 
-    # 2. Solo despues de FEX, MCX solicita consumo presupuestario.
+    # 2. Solo despues de FEX, OPTIMIZE solicita consumo presupuestario.
     #    FEX es verdad de outcome. ENERGY es verdad de creditos.
     cycle_id = f"mcx-outcome:{prediction_id}:{horizon}"
 
@@ -225,7 +225,7 @@ def financiar_analisis_adaptativo(
 
 
 def contexto_homeostatico_mcx() -> dict[str, object]:
-    """Unified MCX/OPTIMIZE entry point connecting mental, resico, entropia, poder_real, sentiment_engine and system_entropy."""
+    """Unified OPTIMIZE entry point connecting mental, resico, entropia, poder_real, sentiment_engine and system_entropy."""
     return {
         "estado_mental": estado_mental,
         "resistencia": resistencia,

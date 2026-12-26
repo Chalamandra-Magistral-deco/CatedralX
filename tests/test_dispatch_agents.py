@@ -55,6 +55,7 @@ def test_dispatch_task_posts_payload_with_scoped_short_lived_jwt(monkeypatch):
         "a-long-test-only-jwt-secret",
         timeout=3,
         idempotency_key="catedralx-cycle-test-1",
+        attach_hormones=False,
     )
 
     assert result["status"] == "queued"

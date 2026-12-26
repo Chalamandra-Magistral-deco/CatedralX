@@ -103,3 +103,4 @@ test.ledger.jsonl
 auditoria/
 architecture-map.json
 config/worker.env
+elite/MSX/snapshots/

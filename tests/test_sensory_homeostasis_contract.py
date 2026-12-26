@@ -1,8 +1,8 @@
 import pytest
 
-from MCX.OPTIMIZE.homeostasis import BateriaVanadioReal
+from OPTIMIZE.homeostasis import BateriaVanadioReal
 from PERCEIVE.percepcion import construir_sensory_input, from_snapshot
-from REASON.procesador import ProcesadorEndocrino
+from OPTIMIZE.procesador import ProcesadorEndocrino
 from REASON.schemas import SensoryInput
 
 def test_sensory_input_declares_bio_fields():

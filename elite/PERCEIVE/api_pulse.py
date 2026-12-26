@@ -15,7 +15,7 @@ from .snapshot_signing import (
 DEFAULT_MAX_AGE_SECONDS = 120.0
 FUTURE_CLOCK_TOLERANCE_SECONDS = 5.0
 
-def calcular_poiseuille(presion: float, radio: float, viscosidad: float = 0.01, longitud: float = 1.0) -> float:
+def calcular_poiseuille(presion: float, radio: float, viscosidad: float = 0.003, longitud: float = 0.1) -> float:
     """
     Ley de Poiseuille (Dinámica de Fluidos).
     Q = (pi * delta_P * r^4) / (8 * eta * L)
@@ -116,3 +116,63 @@ def check_snapshot(path: str | Path | None = None, max_age_seconds: float = DEFA
     result["exists"] = True
     result["path"] = str(target)
     return result
+
+# =====================================================================
+# Ley de Poiseuille para el caudal de tráfico / latencia (spec v3.0)
+# =====================================================================
+import math as _math
+
+VISCOSIDAD_OPERACIONAL = 0.003   # μ
+LONGITUD_CANAL = 0.1             # L
+
+
+def _finite_p(name: str, value) -> float:
+    if isinstance(value, bool):
+        raise ValueError(f"{name} debe ser un número finito")
+    try:
+        v = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} debe ser un número finito") from exc
+    if not _math.isfinite(v):
+        raise ValueError(f"{name} debe ser un número finito")
+    return v
+
+
+def caudal_poiseuille(
+    latencia_red_ms: float,
+    cola_tareas: float,
+    *,
+    viscosidad: float = VISCOSIDAD_OPERACIONAL,
+    longitud: float = LONGITUD_CANAL,
+) -> dict:
+    """Caudal de tráfico de red por Ley de Poiseuille.
+
+        Q = (π · r⁴ · ΔP) / (8 · μ · L)
+
+    Traducción física del spec:
+      - presion_red = max(1.0, latencia_red_ms)          → ΔP
+      - radio_banda = max(0.1, 100.0 - cola_tareas)      → r
+      - viscosidad  → μ  (viscosidad operacional)
+      - longitud    → L  (longitud del canal)
+    """
+    lat = _finite_p("latencia_red_ms", latencia_red_ms)
+    cola = _finite_p("cola_tareas", cola_tareas)
+    mu = _finite_p("viscosidad", viscosidad)
+    L = _finite_p("longitud", longitud)
+    if mu <= 0.0 or L <= 0.0:
+        raise ValueError("viscosidad y longitud deben ser > 0")
+
+    presion_red = max(1.0, lat)
+    radio_banda = max(0.1, 100.0 - cola)
+    caudal = (_math.pi * radio_banda**4 * presion_red) / (8.0 * mu * L)
+
+    return {
+        "presion_red": presion_red,
+        "radio_banda": radio_banda,
+        "viscosidad": mu,
+        "longitud": L,
+        "caudal": float(caudal),
+        "latencia_red_ms": lat,
+        "cola_tareas": cola,
+        "saturacion_canal": bool(radio_banda <= 0.1),
+    }

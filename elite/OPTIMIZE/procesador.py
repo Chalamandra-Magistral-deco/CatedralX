@@ -419,7 +419,7 @@ class ProcesadorEndocrino:
 
 def procesar_estado_integrado(inputs_entorno: dict[str, Any]) -> dict[str, Any]:
     """Compatibility API delegated to the canonical orchestrator transducer."""
-    from .orchestrator import _think_orchestrator
+    from REASON.orchestrator import _think_orchestrator
 
     transductor = _think_orchestrator.transductor
     transductor.volcar_estado_quimico(inputs_entorno)

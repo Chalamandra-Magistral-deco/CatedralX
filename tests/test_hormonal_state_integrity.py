@@ -10,7 +10,7 @@ import os
 from datetime import datetime
 
 import pytest
-from REASON.procesador import ProcesadorEndocrino, migrar_estado_legacy
+from OPTIMIZE.procesador import ProcesadorEndocrino, migrar_estado_legacy
 
 SECRET = "test-only-hormonal-state-hmac-key-32-bytes"
 
@@ -92,7 +92,7 @@ def test_legacy_singleton_remains_lazy_before_first_use(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     monkeypatch.setenv("CATEDRALX_STATE_PATH", str(target))
-    module = importlib.import_module("REASON.procesador")
+    module = importlib.import_module("OPTIMIZE.procesador")
     assert module.procesador._instance is None
 
 

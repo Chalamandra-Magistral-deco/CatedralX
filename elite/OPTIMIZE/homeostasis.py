@@ -187,22 +187,34 @@ def desvio(actual: dict[str, float], objetivo: dict[str, float] | None = None) -
     return {k: round(actual.get(k, 0.0) - t[k], 6) for k in t}
 
 class BateriaVanadioReal:
-    def __init__(self):
+    """Corazón Biomimético Dual (VRFB) de OPTIMIZE.
+
+    Anolito (V2+/V3+): polo de Potencia y Acción (dopamina).
+    Catolito (V4+/V5+): polo de Reserva y Reposo (cortisol/GABA).
+    Corazón dual: circulación sincronizada; rama menor limita flujo.
+    """
+    def __init__(self, tank_hal=None):
         self.ciclos = 0
-        self.anolito = {"V2": 0.5, "V3": 0.5}
-        self.catolito = {"VO2": 0.5, "VO2_plus": 0.5}
+        self.anolito = {"V2": 0.5, "V3": 0.5}       # V2 reducido, V3 oxidado
+        self.catolito = {"VO2": 0.5, "VO2_plus": 0.5}  # VO2=V4+ reducido, VO2_plus=V5+ oxidado
         self.serotonina = 0.5
         self.volatilidad = 0.0
         self.gap = 0.0
         self.potencial_celda = calcular_nernst(self.anolito["V3"], self.catolito["VO2_plus"])
         self.perdida = 0.25
+        self.tank_hal = tank_hal
+        self.tanques = None
 
     def inyectar_electrolitos(self, dopamina, cortisol, serotonina, volatilidad, gap):
         self.ciclos += 1
-        self.anolito["V3"] = _bounded(dopamina, "dopamina", 0.5)
-        self.anolito["V2"] = 1.0 - self.anolito["V3"]
-        self.catolito["VO2_plus"] = _bounded(cortisol, "cortisol", 0.3)
-        self.catolito["VO2"] = 1.0 - self.catolito["VO2_plus"]
+        dop = _bounded(dopamina, "dopamina", 0.5)
+        cort = _bounded(cortisol, "cortisol", 0.3)
+        # Anolito: dopamina -> oxidación (acción/potencia)
+        self.anolito["V3"] = dop
+        self.anolito["V2"] = 1.0 - dop
+        # Catolito: cortisol -> reducción (reserva/reposo)
+        self.catolito["VO2"] = cort
+        self.catolito["VO2_plus"] = 1.0 - cort
         
         self.serotonina = _bounded(serotonina, "serotonina", 0.5)
         self.volatilidad = float(volatilidad)
@@ -211,14 +223,16 @@ class BateriaVanadioReal:
             raise ValueError("volatilidad no finita")
         if self.gap != self.gap or abs(self.gap) == float("inf"):
             raise ValueError("gap no finito")
-        self.potencial_celda = calcular_nernst(dopamina, cortisol)
+        self.potencial_celda = calcular_nernst(self.anolito["V3"], self.catolito["VO2_plus"])
         self.perdida = round(0.25 * (0.5 ** (self.ciclos / 96)), 6)
+        if self.tank_hal is not None:
+            self.tanques = self.tank_hal.read().to_dict()
 
     def estado_bateria(self):
         modo = estado_homeostatico(
             {
                 "dopamina_D": self.anolito["V3"],
-                "cortisol_C": self.catolito["VO2_plus"],
+                "cortisol_C": self.catolito["VO2"],   # reducido = cortisol real (V4+)
                 "serotonina_S": self.serotonina,
             },
             {"volatilidad": self.volatilidad, "gap": self.gap}
@@ -238,4 +252,15 @@ class BateriaVanadioReal:
             "energia_ok": modo["operaciones_permitidas"],
             "ejecucion": modo["operaciones_permitidas"],
             "orders_allowed": modo["orders_allowed"],
+            "corazon": {
+                "anolito_rol": "Potencia/Accion",
+                "catolito_rol": "Reserva/Reposo",
+                "V2_reducido": self.anolito["V2"],
+                "V3_oxidado": self.anolito["V3"],
+                "V4_reducido_VO2": self.catolito["VO2"],
+                "V5_oxidado_VO2_plus": self.catolito["VO2_plus"],
+                "flujo_efectivo_mL_min": (self.tanques or {}).get("flow_effective_mL_min"),
+                "equilibrio_agua_drift_mL": (self.tanques or {}).get("water_balance_drift_mL"),
+            },
+            "tanques": self.tanques,
         }

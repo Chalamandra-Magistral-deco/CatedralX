@@ -62,4 +62,4 @@ def consolidacion(
     }
 
 
-from MCX.OPTIMIZE.reserve_estimator import estimar_reserva  # noqa: E402,F401
+from OPTIMIZE.reserve_estimator import estimar_reserva  # noqa: E402,F401

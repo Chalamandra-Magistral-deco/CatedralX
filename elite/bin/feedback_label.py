@@ -31,7 +31,7 @@ def main() -> int:
     parser.add_argument(
         "--financiar-adaptativo",
         action="store_true",
-        help="Usar MCX/ENERGY despues de validar el outcome FEX",
+        help="Usar OPTIMIZE/ENERGY despues de validar el outcome FEX",
     )
     parser.add_argument(
         "--autorizo-gasto-adaptativo",
@@ -68,7 +68,7 @@ def main() -> int:
             "neutral_threshold_pct": args.neutral_threshold_pct,
         }
         if args.financiar_adaptativo:
-            from MCX.OPTIMIZE.ganancias import financiar_analisis_adaptativo
+            from OPTIMIZE.ganancias import financiar_analisis_adaptativo
 
             result = financiar_analisis_adaptativo(
                 prediction_id=args.prediction_id,
