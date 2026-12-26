@@ -14,6 +14,8 @@ from typing import Any
 
 from contracts.actions import normalizar_senal
 from .black_scholes import black_scholes_greeks, black_scholes_price, implied_volatility
+from .delta_neutral import DeltaNeutral
+from .limites import calcular_tamano_final
 from .posicion import decision_con_histeresis
 
 
@@ -43,6 +45,10 @@ def ensamblar_operacion(
     size_dsx: float,
     size_fe: float,
     size_expo: float,
+    energia_libre: float = 0.0,
+    hurst: float = 0.5,
+    volatilidad: float = 0.0,
+    precio: float = 0.0,
 ) -> dict[str, Any]:
     """Collapse risk-size proposals into a normalized, review-only intent."""
     score = _finite_number(score_direccional)
@@ -65,11 +71,28 @@ def ensamblar_operacion(
         "size_fe": _safe_size(size_fe),
         "size_expo": _safe_size(size_expo),
     }
-    final_size = min(sizes.values())
+    fe_val = _safe_size(energia_libre)
+    limite_homeostatico = calcular_tamano_final(
+        tamano_kelly=sizes["size_kelly"],
+        tamano_optimizado=sizes["size_mcx"],
+        limite_defensa=sizes["size_dsx"],
+        energia_libre=fe_val,
+        limite_exposicion=sizes["size_expo"],
+    )
+    final_size = min(*sizes.values(), limite_homeostatico)
 
     if confidence < 0.40 or direction == "HOLD":
         final_size = 0.0
         direction = "HOLD"
+
+    signed_pos = final_size if direction == "BUY" else (-final_size if direction == "SELL" else 0.0)
+    dn = DeltaNeutral()
+    hedge_info = dn.ajustar_hedge(
+        posicion_spot=signed_pos,
+        hurst=_finite_number(hurst, default=0.5),
+        volatilidad=_finite_number(volatilidad, default=0.0),
+        precio=_finite_number(precio, default=0.0),
+    )
 
     if direction == "HOLD":
         decision_mode = "DEFENSIVE_HALT" if sizes["size_fe"] < 0.1 else "WATCH"
@@ -87,6 +110,8 @@ def ensamblar_operacion(
         "decision_canonical": canonical,
         "decision_mode": decision_mode,
         "size_final": round(final_size, 4),
+        "limite_homeostatico": round(limite_homeostatico, 4),
+        "delta_neutral": hedge_info,
         "filtros_aplicados": {name: round(value, 4) for name, value in sizes.items()},
         "review_required": review_required,
         "requiere_autorizacion_explicita": review_required,
@@ -118,9 +143,11 @@ def evaluar_decision_cuantitativa(
     *args: Any,
     **kwargs: Any,
 ) -> dict[str, Any]:
-    """Unified AEX/DECISION entry point connecting operador, posicion and black_scholes."""
+    """Unified AEX/DECISION entry point connecting operador, posicion, black_scholes, delta_neutral and limites."""
     return {
         "posicion_histeresis": decision_con_histeresis,
+        "delta_neutral": DeltaNeutral,
+        "calcular_tamano_final": calcular_tamano_final,
         "black_scholes_price": black_scholes_price,
         "black_scholes_greeks": black_scholes_greeks,
         "implied_volatility": implied_volatility,

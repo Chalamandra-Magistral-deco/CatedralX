@@ -135,7 +135,9 @@ def cognitive_execution_guard(coherence: dict[str, Any],
             reasons.append("invalid_counterevidence")
         elif force > counterevidence_threshold:
             reasons.append("counterevidence_threshold_exceeded")
-    elif counterevidence.get("evidence_status") not in {"computed", "no_opposing_signal_observed"}:
+    elif counterevidence.get("evidence_status") not in {
+        "computed", "no_opposing_signal_observed", "non_directional_decision",
+    }:
         reasons.append("counterevidence_unavailable")
     blocked = bool(reasons)
     return {"allowed": not blocked, "blocked": blocked, "reasons": reasons,
@@ -232,4 +234,14 @@ def final_execution_guard(coherence: dict[str, Any], counterevidence: dict[str, 
 
 def inspect_request_guard(metadata: dict[str, Any]) -> dict[str, Any]:
     """Unified DSX/DEFENSE entry point integrating sandbox_deceptor, f_codec and fragmenter."""
-    return inspect_request(metadata)
+    result = dict(inspect_request(metadata))
+    if result.get("suspicious"):
+        raw_text = metadata.get("payload") or metadata.get("reason")
+        if isinstance(raw_text, str) and raw_text:
+            result["obfuscated_payload"] = encode_text(raw_text)
+            result["obfuscation_enabled"] = True
+        src = metadata.get("backup_source")
+        dst = metadata.get("backup_destination")
+        if isinstance(src, str) and isinstance(dst, str) and src and dst:
+            result["backup_path"] = str(backup_file(src, dst))
+    return result

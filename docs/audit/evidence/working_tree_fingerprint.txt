@@ -1,0 +1,25 @@
+WORKING TREE FINGERPRINT
+capture_date: 2026-12-23
+branch: audit/graph-certification-evidence-20261222
+head: 43b458db596d26f7cbf731574b62640f5465d797
+
+tracked_diff:
+  method: git diff HEAD --binary
+  sha256: 1d556bc659c193e0ba8ace189307d83d19ebac094df2da1dfc27f0f5a40214f9
+  scope: all tracked changes relative to HEAD, including staged changes
+
+untracked_tree:
+  method: sorted paths; SHA256(path || NUL || SHA256(file_content) || NUL)
+  file_count: 19
+  sha256: a1bacff3dc92427082c749123cd803b299bb35dd03e6753b7fbe24bca68c04c6
+  exclusion: docs/audit/evidence/working_tree_fingerprint.txt
+
+historical_preliminary_values:
+  untracked_aggregate_before_record_creation: 0cc33b15aee8c6d549123e7b4a20d4e9ba4d6c84ca66b98512afeb40afae5144
+  untracked_aggregate_after_record_creation: 0e5c887fbf5251c26f440cc0f26105c8439ba9ee12793d94921b2274e9b38dfe
+  status: historical, non-canonical; not used as current fingerprint
+
+scope_limitations:
+  - Snapshot of repository state at capture time.
+  - Does not certify runtime behavior or functional correctness.
+  - Does not constitute human ratification.

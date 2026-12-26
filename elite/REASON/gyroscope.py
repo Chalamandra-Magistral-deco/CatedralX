@@ -131,8 +131,12 @@ def gyro_state(
             "_estado_filtro": None,
         }
 
-    h_short = hurst.hurst_exponent(values[-20:], max_lag=10) if len(values) >= 20 else 0.5
-    h_long = hurst.hurst_exponent(values[-60:], max_lag=30) if len(values) >= 60 else 0.5
+    if len(values) >= 33:
+        h_short = hurst.hurst_exponent(values[-40:], max_lag=10)
+        h_long = hurst.hurst_exponent(values[-60:], max_lag=30)
+    else:
+        h_short = 0.5
+        h_long = 0.5
     if not _finite_real(h_short) or not _finite_real(h_long):
         raise ValueError("Los estimadores de Hurst deben ser finitos.")
     h_short = float(h_short)

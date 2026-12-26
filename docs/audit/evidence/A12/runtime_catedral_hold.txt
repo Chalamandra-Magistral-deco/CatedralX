@@ -1,0 +1,7 @@
+comando: catedral
+decision: HOLD
+reason: NEURAL_INHIBITION_HOLD
+size: 0.0
+execution_permitted: False
+block: GOBERNANZA_NO_VERIFICADA
+missing: distribution, evidence, human_value, reinvestment, resilience, viability

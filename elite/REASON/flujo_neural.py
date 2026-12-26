@@ -20,13 +20,17 @@ from REASON.neurotransmisores import flujo_neto
 from REASON.state_paths import canonical_state_path
 
 
-_HORMONAS_PATH = canonical_state_path()
 
 
 def cargar_hormonas() -> dict[str, Any]:
-    """Carga hormonas.json. Si no existe, usa los defaults de affective.py."""
+    """Carga hormonas.json. Si no existe, usa los defaults de affective.py.
+
+    La ruta se resuelve en cada llamada para respetar overrides runtime de
+    CATEDRALX_STATE_PATH (fixtures de tests, aislamiento de estado).
+    """
+    path = canonical_state_path()
     try:
-        with _HORMONAS_PATH.open("r", encoding="utf-8") as f:
+        with path.open("r", encoding="utf-8") as f:
             data = json.load(f)
         # Adaptador: canonico usa concentracion_actual, legacy usa hormonas
         if isinstance(data, dict) and "hormonas" not in data and "concentracion_actual" in data:

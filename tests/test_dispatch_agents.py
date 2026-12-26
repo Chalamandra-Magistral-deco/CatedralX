@@ -310,3 +310,68 @@ def test_load_proposal_rejects_subject_mismatch_and_missing_permission(tmp_path,
     })
     with pytest.raises(PermissionError, match="no verificada"):
         dispatch_agents.load_authorized_proposal(ledger, "cycle-bad-identity")
+
+
+# ─── K1-DISP-IDEM: validación del formato de Idempotency-Key ───
+# G^T: antes de este test no había ningún negativo. Cierra el hueco
+# detectado en E2.20 (código crítico sin invariante ni protección de test).
+
+@pytest.mark.parametrize("bad_key,reason", [
+    ("short",               "< 8 chars"),
+    ("a" * 129,             "> 128 chars"),
+    ("valid-key\rwith-cr",  "contiene CR"),
+    ("valid-key\nwith-lf",  "contiene LF"),
+    ("     ",               "solo espacios (strip vacío)"),
+])
+def test_idempotency_key_rejects_invalid_format(bad_key, reason):
+    """K1-DISP-IDEM: 5 casos de rechazo por formato (dispatch_agents.py:168-175)."""
+    from elite.bin import dispatch_agents
+    with pytest.raises(ValueError, match="entre 8 y 128"):
+        dispatch_agents.dispatch_task(
+            objective="test",
+            payload={},
+            api_url="http://127.0.0.1:1",   # puerto muerto: nunca llega al HTTP
+            secret="test-secret-" + "x" * 20,
+            idempotency_key=bad_key,
+        )
+
+
+@pytest.mark.parametrize("good_key", [
+    "12345678",            # 8 exacto
+    "a" * 128,             # 128 exacto
+    "catedralx-economic-cycle:test-001",
+])
+def test_idempotency_key_accepts_valid_format(good_key):
+    """K1-DISP-IDEM: límites 8 y 128 inclusive, y clave con formato de fallback."""
+    from elite.bin import dispatch_agents
+    try:
+        dispatch_agents.dispatch_task(
+            objective="test",
+            payload={},
+            api_url="http://127.0.0.1:1",
+            secret="test-secret-" + "x" * 20,
+            idempotency_key=good_key,
+        )
+    except ValueError as e:
+        # Si ValueError aparece, NO debe ser por formato (sería bug del validador)
+        assert "entre 8 y 128" not in str(e), f"{good_key!r} debería pasar validación: {e}"
+    except Exception:
+        pass  # fallo de red/timeout esperado tras la validación
+
+
+def test_idempotency_key_fallback_when_none():
+    """K1-DISP-IDEM: dispatch_authorized_cycles usa fallback determinista."""
+    import inspect
+    from elite.bin import dispatch_authorized_cycles
+    src = inspect.getsource(dispatch_authorized_cycles)
+    assert "catedralx-economic-cycle:" in src, \
+        "El fallback determinista de idempotency_key desapareció"
+
+
+def test_idempotency_key_propagated_as_header():
+    """K1-DISP-IDEM: la clave se envía como header HTTP Idempotency-Key."""
+    import inspect
+    from elite.bin import dispatch_agents
+    src = inspect.getsource(dispatch_agents)
+    assert '"Idempotency-Key"' in src or "'Idempotency-Key'" in src, \
+        "El header HTTP Idempotency-Key ya no se propaga"

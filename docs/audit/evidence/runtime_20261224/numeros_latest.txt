@@ -1,0 +1,427 @@
+{
+  "status": "ANALYSIS_COMPLETE",
+  "cycle_id": "27a27e57-c818-44b8-acf4-58b70ff0f8e8",
+  "decision": "hold",
+  "signal_strength": 0.0,
+  "signal_strength_is_probability": false,
+  "regime": "NEURAL_INHIBITION_HOLD",
+  "combined_signal": "lateral",
+  "hurst": 0.5525,
+  "free_energy": 0.147,
+  "financial_analysis": {
+    "signal": "hold",
+    "proposed_signal_before_risk_gate": "hold",
+    "combined_signal": "lateral",
+    "regime": "NEURAL_INHIBITION_HOLD",
+    "signal_strength": 0.0,
+    "signal_strength_is_probability": false,
+    "decision_reason": "La capa cognitiva detectó disonancia/contraevidencia sobre el umbral; el ciclo queda en HOLD para revisión.",
+    "risk_flags": [
+      "neural_flow_inhibited",
+      "cognitive_contradiction_review"
+    ],
+    "observations": 59,
+    "latest_price": 47595.27,
+    "cumulative_return_pct": 0.802092,
+    "latest_return_pct": 0.065932,
+    "realized_volatility_per_observation": 0.0006607,
+    "recent_volatility_per_observation": 0.0005307105,
+    "baseline_volatility_per_observation": 0.0006749656,
+    "volatility_expansion": false,
+    "max_drawdown_pct": -0.459901,
+    "moving_averages": {
+      "short_5": 47563.812,
+      "medium_20": 47516.7845,
+      "long_up_to_60": 47359.4974576271
+    },
+    "momentum_scores": {
+      "short_5": 0.401912,
+      "medium_20": 0.52779,
+      "combined": 0.477439
+    },
+    "analysis_only": true,
+    "trading_enabled": false,
+    "orders_created": false,
+    "orders_executed": false
+  },
+  "reference_price": 47595.27,
+  "observed_at": "2026-12-24T05:50:59.999000+00:00",
+  "market_source": "binance_spot_public:BTCUSDT:1m",
+  "legacy_diagnostic_signal": "buy",
+  "legacy_diagnostic_role": "diagnostico_no_autoritativo",
+  "legacy_diagnostic_is_stochastic": false,
+  "trading_enabled": false,
+  "orders_created": false,
+  "orders_executed": false,
+  "trace_id": "e6304d3f48204a38bcbccbb3b7a33c4a",
+  "decision_result": {
+    "result_id": "1f1d3f4e-a72e-4437-b638-9cc2ea255ba7",
+    "cycle_id": "27a27e57-c818-44b8-acf4-58b70ff0f8e8",
+    "trace_id": "e6304d3f48204a38bcbccbb3b7a33c4a",
+    "decision": "hold",
+    "status": "BLOCKED_MISSING_INPUT",
+    "engine": "CatedralX",
+    "evaluation_hash": "64a22e7b7205fadac4a13610217d6a0ad0e434822dccca36882d6542506e1900",
+    "evaluation_gate": "BLOCKED_UNCERTAINTY",
+    "missing_inputs": [
+      "distribution",
+      "evidence",
+      "human_value",
+      "reinvestment",
+      "resilience",
+      "viability"
+    ],
+    "blocking_reasons": [
+      "METRICAS_NO_CALIBRADAS"
+    ],
+    "evaluation_reason": "GOBERNANZA_NO_VERIFICADA",
+    "evaluation": {
+      "status": "BLOCKED_UNCERTAINTY",
+      "score": 0,
+      "reason": "GOBERNANZA_NO_VERIFICADA",
+      "next_action": "RECOLECTAR_METRICAS_VERIFICABLES",
+      "blocking_reasons": [
+        "METRICAS_NO_CALIBRADAS"
+      ],
+      "invalid_inputs": [
+        "distribution",
+        "evidence",
+        "human_value",
+        "reinvestment",
+        "resilience",
+        "viability"
+      ],
+      "dimensions": {
+        "viability": null,
+        "human_value": null,
+        "distribution": null,
+        "resilience": null,
+        "evidence": null,
+        "reinvestment": null
+      },
+      "evaluation_hash": "64a22e7b7205fadac4a13610217d6a0ad0e434822dccca36882d6542506e1900"
+    },
+    "evidence": [
+      {
+        "evidence_id": "DSX:DSX:1798091521:fe23fc3b8b28efe9",
+        "kind": "calculation",
+        "source": "DSX",
+        "vector": "DSX",
+        "version": "1",
+        "observed_at": "2026-12-24T05:52:01+00:00",
+        "digest": "fe23fc3b8b28efe959ed823b8efebeba704ebff261fe4e11cf0e5734c0a76ffe",
+        "notes": "authorized"
+      },
+      {
+        "evidence_id": "RSX:PERCEIVE:1798091521:1c4c1700e5efe1ac",
+        "kind": "calculation",
+        "source": "PERCEIVE",
+        "vector": "RSX",
+        "version": "1",
+        "observed_at": "2026-12-24T05:52:01+00:00",
+        "digest": "1c4c1700e5efe1ac54c6918f036cb763d44af8916de76c6f3741f33fdb577162",
+        "notes": "observed"
+      },
+      {
+        "evidence_id": "SCX:REASON:1798091521:c7c85c4885f03bf6",
+        "kind": "calculation",
+        "source": "REASON",
+        "vector": "SCX",
+        "version": "1",
+        "observed_at": "2026-12-24T05:52:01+00:00",
+        "digest": "c7c85c4885f03bf6fdb46288cc868d935512ec2ba4cf2bb75deb4b6cd52092e6",
+        "notes": "computed"
+      },
+      {
+        "evidence_id": "DSX:DSX:1798091521:f78aa3424f171522",
+        "kind": "calculation",
+        "source": "DSX",
+        "vector": "DSX",
+        "version": "1",
+        "observed_at": "2026-12-24T05:52:01+00:00",
+        "digest": "f78aa3424f1715229993eea93e961b1511ceb05c4f3e4af2d80578eeabc01c26",
+        "notes": "regulated"
+      },
+      {
+        "evidence_id": "MSX:REASON.razon:1798091521:95d4839ca95bf99d",
+        "kind": "calculation",
+        "source": "REASON.razon",
+        "vector": "MSX",
+        "version": "1.0",
+        "observed_at": "2026-12-24T05:52:01+00:00",
+        "digest": "95d4839ca95bf99dd4bdfa81ee4817e0322b85de74ac599a4430fcaf2ef34ffb",
+        "notes": "computed"
+      }
+    ],
+    "assumptions": [],
+    "risks": [
+      "neural_flow_inhibited",
+      "cognitive_contradiction_review"
+    ],
+    "tests": [],
+    "provenance": [
+      "DSX:DSX:1798091521:fe23fc3b8b28efe9",
+      "RSX:PERCEIVE:1798091521:1c4c1700e5efe1ac",
+      "SCX:REASON:1798091521:c7c85c4885f03bf6",
+      "DSX:DSX:1798091521:f78aa3424f171522",
+      "MSX:REASON.razon:1798091521:95d4839ca95bf99d"
+    ],
+    "analysis_only": true,
+    "orders_created": false,
+    "orders_executed": false,
+    "next_action": "Manual review required",
+    "contract_hash": "7fd9802ff37438738fe48f651b16b5fe22ffaf17d093d26984407147c2a7b92b"
+  },
+  "prediction_id": "46bbe266-76e4-4e78-bc06-b1b429332eb9",
+  "feedback_status": "RECORDED",
+  "economic_feedback": null,
+  "evaluation_hash": "64a22e7b7205fadac4a13610217d6a0ad0e434822dccca36882d6542506e1900",
+  "evaluation_gate": "BLOCKED_UNCERTAINTY"
+}
+salida: 0
+
+[AEX/DECISION/operador]
+  ejecucion_autorizada = False
+  filtros_aplicados.size_dsx = 1.0
+  filtros_aplicados.size_expo = 0.1
+  filtros_aplicados.size_fe = 0.5
+  filtros_aplicados.size_kelly = 0.0
+  filtros_aplicados.size_kelly_adapted = 0.0
+  filtros_aplicados.size_mcx = 0.0
+  orders_created = False
+  orders_executed = False
+  requiere_autorizacion_explicita = False
+  review_required = False
+  size_final = 0.0
+  trading_enabled = False
+
+[DSX/DEFENSE/guards]
+  allowed = False
+  blocked = True
+  cognitive_gate.allowed = False
+  cognitive_gate.blocked = True
+  cognitive_gate.counterevidence_threshold = 0.35
+  cognitive_gate.dissonance_threshold = 0.4
+  counterevidence_threshold = 0.35
+  dissonance_threshold = 0.4
+  financial_execution_authorized = False
+  governance_metrics_complete = False
+  sustainability_gate.allowed = False
+  sustainability_gate.blocked = True
+  sustainability_gate.financial_execution_authorized = False
+  sustainability_gate.governance_metrics_complete = False
+
+[ENERGY/resource_governor]
+  amount = 1.0
+  balance_after = 9956.0
+  timestamp = 1798091521.3541307
+
+[ENERGY/virtual_vanadium_battery]
+  ledger_entries = 44
+  max_discharge_per_cycle = 1.0
+  state_of_charge = 0.9963333333333333
+  total_capacity = 12000.0
+  total_charge = 11956.0
+
+[FEX/FEEDBACK/feedback_loop]
+  ciclos_observados = 1
+  conteos.hold = 1
+  entropia_decisiones_nats = -0.0
+
+[MCX/OPTIMIZE/homeostasis]
+  agresividad = 0.2238
+  agresividad_base = 0.2238
+  anolito.V2 = 0.6840999999999999
+  anolito.V3 = 0.3159
+  beta_precision = 0.7911
+  catolito.VO2 = 0.7084
+  catolito.VO2_plus = 0.29159999999999997
+  ejecucion = True
+  energia_ok = True
+  ghk_membrana_mV = -66.38
+  operaciones_permitidas = True
+  orders_allowed = False
+  perdida_autodescarga = 0.248201
+  potencial_celda = 1.2621
+  sensibilidad = 0.5583
+  umbral_minimo = 0.5166
+
+[MCX/multicriteria]
+  evidence_min_bp = 8500
+  reinvestment_min_bp = 0
+  score = 0
+  score_min_bp = 7000
+  weights_bp.distribution = 2000
+  weights_bp.human_value = 2000
+  weights_bp.resilience = 2500
+  weights_bp.viability = 3500
+
+[MSX/energy_ledger]
+  amount = 1.0
+  balance_after = 9956.0
+  sequence = 44
+  timestamp = 1798091521.3541307
+
+[MSX/provenance]
+  confidence = 0.2672738800535439
+  output.accepted_for_reasoning = True
+  output.adaptive_balance = 2000.0
+  output.authorized = True
+  output.execution_handoff.orders_created = False
+  output.execution_handoff.orders_executed = False
+  output.execution_handoff.trading_enabled = False
+  output.free_energy = 0.147
+  output.hamiltonian = 0.18290034551833204
+  output.hard_block = True
+  output.operational_balance = 9956.0
+  output.signal_strength = 0.0
+  output.state_of_charge = 0.9963333333333333
+  record_count = 4
+  timestamp = 1798091521
+
+[PERCEIVE/api_pulse]
+  age_seconds = 61.317927837371826
+  has_prices = True
+  healthy = True
+  max_age_seconds = 120.0
+  poiseuille_caudal = 3926990816.9872
+
+[PERCEIVE/sensors]
+  gap = 0.0
+  inercia = 0.0006593234239993251
+  precio = 47595.27
+  radar_alerta.change_fraction = 0.0006593234239993251
+  radar_alerta.detected = False
+  radar_alerta.threshold = 0.015
+  sensores_biologicos.bdnf_plasticidad = 0.9987
+  sensores_biologicos.plasticidad_bloqueada = False
+  sensores_biologicos.trpv1_respuesta_hill = 0.0009
+
+[REASON/cognitive_state]
+  dissonance_threshold_exceeded = False
+  futuro_prediccion.motivacion = 0.2695
+  needs_review = False
+  pasado_memoria.plasticidad = 0.2084
+  presente_atencion.foco = 0.2861
+  senales_validas = 1
+  umbral_abortar = 0.35
+
+[REASON/dynamic_constraints]
+  automatic_modularization = False
+  automatic_recalibration = False
+  entropy_constraint_ok = False
+  feedback_constraint_ok = False
+  growth_allowed = False
+  scale_constraint_ok = False
+
+[REASON/financial_engine]
+  analysis_only = True
+  baseline_volatility_per_observation = 0.0006749656
+  cumulative_return_pct = 0.802092
+  latest_price = 47595.27
+  latest_return_pct = 0.065932
+  max_drawdown_pct = -0.459901
+  momentum_scores.combined = 0.477439
+  momentum_scores.medium_20 = 0.52779
+  momentum_scores.short_5 = 0.401912
+  moving_averages.long_up_to_60 = 47359.4974576271
+  moving_averages.medium_20 = 47516.7845
+  moving_averages.short_5 = 47563.812
+  observations = 59
+  orders_created = False
+  orders_executed = False
+  realized_volatility_per_observation = 0.0006607
+  recent_volatility_per_observation = 0.0005307105
+  signal_strength = 0.0
+  signal_strength_is_probability = False
+  trading_enabled = False
+  volatility_expansion = False
+
+[REASON/geometry]
+  confianza = 0.0
+  cr_valor = -0.35991211648332033
+  dist_equilibrio_pct = 0.06400878835166797
+  punto_equilibrio = 46045.38991886558
+  score_eliptico = 0.0010746773011786888
+
+[REASON/gyroscope]
+  confianza = 0.2672738800535439
+  entropia = 0.6424719222511475
+  estabilidad = 0.35752807774885254
+  hurst_corto = 0.6787640388744263
+  hurst_largo = 0.5525443049397
+  omega = 0.2524394678694526
+  precesion = 0.09025419769530861
+
+[REASON/neurotransmisores]
+  ejecucion_permitida = False
+  estabilidad = 0.0381
+  excitacion = 0.2843
+  flujo_neto = -0.1943
+  inhibicion = 0.5166
+
+[REASON/procesador]
+  adrenalina_A = 0.75464
+  concentracion_actual.adrenalina_A = 0.7546
+  concentracion_actual.cortisol_C = 0.3987
+  concentracion_actual.dopamina_D = 0.1525
+  concentracion_actual.melatonina_M = 0.2
+  concentracion_actual.oxitocina_O = 0.3773
+  concentracion_actual.serotonina_S = 0.2101
+  contexto.carga_mental = 0.1829
+  contexto.confianza_subsistema_original = 0.1051
+  contexto.decision_subsistema_original_es_estocastico = False
+  contexto.dynamic_constraints.automatic_modularization = False
+  contexto.dynamic_constraints.automatic_recalibration = False
+  contexto.dynamic_constraints.entropy_constraint_ok = False
+  contexto.dynamic_constraints.feedback_constraint_ok = False
+  contexto.dynamic_constraints.growth_allowed = False
+  contexto.dynamic_constraints.scale_constraint_ok = False
+  contexto.growth_allowed = False
+  contexto.hamiltoniano = 0.18290034551833204
+  contexto.orders_created = False
+  contexto.orders_executed = False
+  contexto.signal_strength = 0.0
+  contexto.signal_strength_is_probability = False
+  contexto.trading_enabled = False
+  cortisol_C = 0.39870000000000005
+  dopamina_D = 0.15251199999999998
+  economic_feedback.money_moved = False
+  economic_feedback.payments_executed = False
+  estres_critico = False
+  melatonina_M = 0.2
+  oxitocina_O = 0.377335
+  serotonina_S = 0.21007589999999998
+
+[REASON/report_composition]
+  coherencia.dissonance_threshold_exceeded = False
+  coherencia.senales_validas = 1
+  contraevidencia.umbral_abortar = 0.35
+  memoria.ciclos_observados = 1
+  memoria.conteos.hold = 1
+  memoria.entropia_decisiones_nats = -0.0
+  metacognicion.needs_review = False
+  operational_policy.orders_created = False
+  operational_policy.orders_executed = False
+  operational_policy.trading_enabled = False
+  provenance.cognitive_report.timestamp = 1798091521
+  provenance.cycle_trace.record_count = 3
+  provenance.sources.financial_engine.confidence = 0.0
+  provenance.sources.financial_engine.timestamp = 1798091521
+  provenance.sources.gyroscope.confidence = 0.2672738800535439
+  provenance.sources.gyroscope.timestamp = 1798091521
+
+[contracts/builder]
+  analysis_only = True
+  evaluation.score = 0
+  orders_created = False
+  orders_executed = False
+
+[contracts/result_store]
+  file_size = 18442
+  legacy_unverified = False
+  record_count = 7
+  sequence = 7
+  valid = True
+
+Total: 202

@@ -14,6 +14,8 @@ from typing import Sequence
 from .mental import estado_mental
 from .poder_real import ratio_btc_oro
 from .sentiment_engine import analizar_sentimiento
+from .entropia import entropia
+from .resico import resistencia
 from .system_entropy import limite_degradacion, orden_sostenido, tasa_entropia
 
 
@@ -223,9 +225,11 @@ def financiar_analisis_adaptativo(
 
 
 def contexto_homeostatico_mcx() -> dict[str, object]:
-    """Unified MCX/OPTIMIZE entry point connecting mental, poder_real, sentiment_engine and system_entropy."""
+    """Unified MCX/OPTIMIZE entry point connecting mental, resico, entropia, poder_real, sentiment_engine and system_entropy."""
     return {
         "estado_mental": estado_mental,
+        "resistencia": resistencia,
+        "entropia": entropia,
         "ratio_btc_oro": ratio_btc_oro,
         "analizar_sentimiento": analizar_sentimiento,
         "tasa_entropia": tasa_entropia,
