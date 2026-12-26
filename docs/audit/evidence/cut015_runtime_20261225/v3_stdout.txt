@@ -1,0 +1,29 @@
+Nodos: 111
+Aristas dirigidas: 129
+Articuladores certificados: 19
+Bridges certificados: 39
+=== FASE 3 V3 ===
+HEAD: d1f3aa7c819807e642ef13814ec4b3698639f03b
+TREE: c1e704ddb34b0f119d98d06c09b9f0ad984dae66
+Articuladores: 19
+ - elite/AEX/DECISION/operador
+ - elite/AEX/DECISION/ordenes
+ - elite/DSX/DEFENSE/guards
+ - elite/ENERGY/resource_governor
+ - elite/FEX/FEEDBACK/feedback_loop
+ - elite/FEX/GOVERNANCE/economic_cycle
+ - elite/MCX/OPTIMIZE/ganancias
+ - elite/MCX/multicriteria
+ - elite/MSX/provenance
+ - elite/PERCEIVE/bunker
+ - elite/PERCEIVE/http_transport
+ - elite/PERCEIVE/stream_altar
+ - elite/REASON/flujo_neural
+ - elite/REASON/multicriteria
+ - elite/REASON/orchestrator
+ - elite/bin/dispatch_agents
+ - elite/bin/nexus
+ - elite/contracts/actions
+ - elite/contracts/result_store
+Archivo: fase3_cortes_head_v3.json
+SHA256: 7062e20a021be0a72aee929d3db02dd6dc72d6f26d5efb5e5e31c472925d9de7

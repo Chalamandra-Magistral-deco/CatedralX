@@ -1,0 +1,124 @@
+{
+  "cut_id": "CUT-015",
+  "tipo_comparacion": "reproducibilidad_v3_sobre_grafo_historico_con_contraste_grep_en_head_actual",
+  "topologia_actual_recalculada": false,
+  "grafo_historico_reutilizado": true,
+  "historico": {
+    "head": "eeb029ebd4d7cbaf4e6f82b1f65a521e3c65e6b3",
+    "tree": "82d3b91ec8bbaeb6b16df587df71ded8205b5a00",
+    "grafo_usado": "../../docs/audit/evidence/graph_certification_93e8508/graph_input.json",
+    "nodos_count": 111,
+    "aristas_count": 129,
+    "componentes_base": 27,
+    "pares_alcanzables_base": 319,
+    "total_articuladores": 19,
+    "bridges_count": 39,
+    "cortes_count": 19,
+    "cut015": {
+      "cut_id": "CUT-015",
+      "nodo": "elite/REASON/orchestrator",
+      "componentes_despues": 37,
+      "delta_componentes": 10,
+      "pares_despues": 160,
+      "pares_perdidos": 159,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "CRITICO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    }
+  },
+  "rerun": {
+    "head": "d1f3aa7c819807e642ef13814ec4b3698639f03b",
+    "tree": "c1e704ddb34b0f119d98d06c09b9f0ad984dae66",
+    "grafo_usado": "docs/audit/evidence/graph_certification_93e8508/graph_input.json",
+    "nodos_count": 111,
+    "aristas_count": 129,
+    "componentes_base": 27,
+    "pares_alcanzables_base": 319,
+    "total_articuladores": 19,
+    "bridges_count": 39,
+    "cortes_count": 19,
+    "cut015": {
+      "cut_id": "CUT-015",
+      "nodo": "elite/REASON/orchestrator",
+      "componentes_despues": 37,
+      "delta_componentes": 10,
+      "pares_despues": 160,
+      "pares_perdidos": 159,
+      "huerfanos_count": 66,
+      "huerfanos_muestra": [
+        "elite/AEX/DECISION/__init__",
+        "elite/AEX/DECISION/black_scholes",
+        "elite/AEX/DECISION/delta_neutral",
+        "elite/AEX/DECISION/limites",
+        "elite/AEX/DECISION/ordenes",
+        "elite/AEX/DECISION/posicion",
+        "elite/AEX/__init__",
+        "elite/DSX/DEFENSE/__init__",
+        "elite/DSX/DEFENSE/defense",
+        "elite/DSX/DEFENSE/f_codec",
+        "elite/DSX/DEFENSE/fragmenter",
+        "elite/DSX/DEFENSE/guardian_ram",
+        "elite/DSX/DEFENSE/lateral_core",
+        "elite/DSX/DEFENSE/sandbox_deceptor",
+        "elite/DSX/__init__",
+        "elite/ENERGY/__init__",
+        "elite/ENERGY/virtual_vanadium_battery",
+        "elite/FEX/FEEDBACK/__init__",
+        "elite/FEX/FEEDBACK/trainer",
+        "elite/FEX/FEEDBACK/user_feedback"
+      ],
+      "severidad_topologica": "CRITICO",
+      "severidad_operativa": "NO_CONFIRMADA",
+      "contraste_safe_reconciliar": {
+        "contraste_codigo": [],
+        "estado_operativo": "NO_CONFIRMADO",
+        "regla": "Articulador topologico != modo SAFE automatico"
+      }
+    },
+    "grafo_usado_raw": "ruta absoluta Termux conservada en fase3_cortes_head_v3_rerun.json"
+  },
+  "igualdad": {
+    "articuladores": true,
+    "bridges": true,
+    "metricas_todos_los_cortes": true
+  },
+  "veredicto": {
+    "severidad_topologica_cut015": "CRITICO",
+    "severidad_operativa": "NO_CONFIRMADA",
+    "contraste_safe_reconciliar_cut015_lineas": 0,
+    "no_afirma": [
+      "topologia actual recalculada",
+      "fallback real",
+      "SAFE confirmado",
+      "SAFE ausente",
+      "fallo runtime confirmado"
+    ]
+  }
+}
