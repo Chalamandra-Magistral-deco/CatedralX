@@ -44,7 +44,7 @@ Esta topología refleja el árbol Git inspeccionado en la rama `fix/perceive-con
 |---|---|---|
 | RSX — Percepción | `elite/PERCEIVE/` | Capturar, transportar y validar observaciones y datos de entrada |
 | SCX — Razonamiento | `elite/REASON/` | Orquestar el análisis, mantener contexto cognitivo y producir razonamiento estructurado |
-| MCX — Optimización | `elite/MCX/OPTIMIZE/` | Proveer métricas y mecanismos complementarios de optimización |
+| MCX — Optimización | `elite/OPTIMIZE/` | Proveer métricas y mecanismos complementarios de optimización |
 | DSX — Defensa | `elite/DSX/DEFENSE/` | Aplicar guardas, límites y controles defensivos |
 | AEX — Acción/decisión | `elite/AEX/` | Modelar decisiones, riesgo, límites y operaciones potenciales |
 | FEX — Feedback/gobernanza | `elite/FEX/` | Gobernanza económica, retroalimentación y evaluación supervisada/offline |

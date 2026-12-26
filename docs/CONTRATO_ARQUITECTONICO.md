@@ -48,7 +48,7 @@ Los siete subsistemas se clasifican por responsabilidad, no por analogía bioló
 |---|---|---|---|---|
 | RSX / PERCEIVE | Subsistema de percepción e ingesta | elite/PERCEIVE/ | Capturar, transportar, validar y describir observaciones; controlar frescura y procedencia | Inferir decisiones financieras o ejecutar acciones |
 | SCX / REASON | Subsistema de razonamiento/orquestación cognitiva | elite/REASON/ | Coordinar análisis, construir contexto y producir razonamiento/resultados intermedios | Convertir hipótesis en órdenes o saltarse guardas |
-| MCX / OPTIMIZE | Subsistema de optimización y métricas | elite/MCX/ | Calcular métricas, diagnósticos y optimización; evaluar resultados observados con contrato válido | Fabricar resultados realizados desde predicciones o autorizar acciones |
+| OPTIMIZE | Subsistema de optimización y métricas | elite/OPTIMIZE/ | Calcular métricas, diagnósticos y optimización; evaluar resultados observados con contrato válido | Fabricar resultados realizados desde predicciones o autorizar acciones |
 | DSX / DEFENSE | Subsistema de defensa y restricciones | elite/DSX/DEFENSE/ | Aplicar guardas, límites, integridad y bloqueos | Alterar silenciosamente el origen o actuar como motor de decisión económica |
 | AEX / DECISION | Subsistema de decisión, riesgo e intención de acción | elite/AEX/ | Modelar decisiones potenciales, riesgo, límites y acciones sujetas a autorización | Suponer que buy/sell/hold equivale a orden autorizada o ejecutada |
 | FEX / GOVERNANCE + FEEDBACK | Subsistema de gobernanza y evaluación posterior | elite/FEX/GOVERNANCE/ y elite/FEX/FEEDBACK/ | Gestionar gobernanza económica, feedback y evaluación supervisada/offline | Tratar predicciones no verificadas como outcomes observados |
@@ -116,7 +116,7 @@ RSX / PERCEIVE -- datos validados y procedencia de origen
     |
     v
 SCX / REASON ---- contexto, análisis y resultado intermedio
-    |---- MCX / OPTIMIZE (métricas y diagnósticos)
+    |---- OPTIMIZE (métricas y diagnósticos)
     |---- DSX / DEFENSE (guardas y bloqueos)
     v
 AEX / DECISION -- decisión potencial, riesgo y límites
