@@ -169,11 +169,12 @@ Ninguna transición implica ejecución de una orden. `analysis_only=true`, `orde
 | ID | Hallazgo | Tratamiento |
 |---|---|---|
 | C-01 | `evaluation_hash` es obligatorio y no nullable en el schema actual | Mantenerlo así hasta una migración explícita |
-| C-02 | DecisionResult permite patrón de trace ID de 32 hex, pero no prohíbe cero | Añadir prueba y decidir si endurecer schema en cambio separado |
+| C-02 | `trace_id` exige 32 hex minúsculas y valor distinto de cero en builder, schema y ResultStore | Cerrado; conservar prueba espejo |
 | C-03 | Acceptance firma diez campos con serialización propia; no RFC 8785 | Documentar implementación actual; no sustituirla sin migración |
 | C-04 | El payload Acceptance no incluye `result_id` | Formalizar enlace Candidate↔DecisionResult fuera del payload firmado o versionar el payload |
-| C-05 | DecisionResult schema no prohíbe propiedades adicionales | Decidir política de extensibilidad antes de cerrar el schema |
+| C-05 | Schema y ResultStore rechazan propiedades no declaradas | Cerrado; mantener lista permitida sincronizada |
 | C-06 | Schema y validadores de Acceptance aplican reglas distintas y en capas | Crear pruebas de contrato compartidas; no asumir que un schema reemplaza las validaciones semánticas |
+| C-07 | ResultStore trataba `evaluation` como opcional aunque el schema la exige | Corregido en esta rama: campo obligatorio y `evaluation_hash` interno debe coincidir con el superior; pruebas añadidas |
 
 ## 8. Pruebas de contrato requeridas antes de cambiar código
 
@@ -221,4 +222,4 @@ Ninguna transición implica ejecución de una orden. `analysis_only=true`, `orde
 
 ---
 
-**Límite de esta entrega:** se añadió documentación de contrato en una rama de trabajo de CatedralX. No se modificó el JSON Schema ejecutable, el código de Agents, las claves, los flujos de distribución ni la configuración de despliegue. No se ha afirmado ni ejecutado una prueba E2E.
+**Estado de alineación:** builder y JSON Schema ya requieren `evaluation`; ResultStore ahora aplica el mismo requisito y comprueba que `evaluation.evaluation_hash` sea SHA-256 y coincida con el `evaluation_hash` superior. Se añadieron pruebas de regresión para ausencia, formato/consistencia y aceptación del caso válido. Esta rama aún requiere CI verde antes de integrarse. No cambia las claves, los flujos de distribución ni los límites de no ejecución.
