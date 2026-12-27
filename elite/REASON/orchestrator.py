@@ -478,22 +478,29 @@ class Orchestrator:
         # Review-only handoff is always HOLD with zero size; preserve the analytical
         # signal separately so it cannot be mistaken for an actionable order.
         # ─── INTEGRACIÓN DEL OPERADOR BIOLÓGICO (AEX) ───
-        from AEX.DECISION.operador import ensamblar_operacion
+        from AEX.DECISION.operador import ensamblar_operacion, score_con_signo
         from OPTIMIZE.kelly_vince import kelly_clasico
 
         cortisol_ok = float(estado_hormonal.get("cortisol_C", 0.3)) <= 0.5
-        agresividad = max(0.0, min(1.0, float(neuro_flujo.get("flujo_neto", 0.0))))
+        from math import isfinite as _finito_num
+
+        def _unidad(x, si_invalido):
+            x = float(x)
+            return max(0.0, min(1.0, x)) if _finito_num(x) else si_invalido
+
+        agresividad = _unidad(neuro_flujo.get("flujo_neto", 0.0), 0.0)
 
         confianza = float(signal_strength)
         size_kelly = 0.0 if decision == "hold" or financial["risk_flags"] else kelly_clasico(max(0.1, confianza), 2.0, 1.0)
-        size_kelly_adapted = size_kelly * (1.0 - min(1.0, max(0.0, cognitive_load)))
+        size_kelly_adapted = size_kelly * (1.0 - _unidad(cognitive_load, 1.0))
         size_mcx = agresividad
         size_dsx = 1.0 if cortisol_ok else 0.0
-        size_fe = max(0.0, min(1.0, 1.0 - fe))
+        size_fe = _unidad(1.0 - fe, 0.0)
         size_expo = 0.1
 
+        aex_score = score_con_signo(decision, signal_strength)
         aex_intent = ensamblar_operacion(
-            score_direccional=float(signal_strength),
+            score_direccional=float(aex_score),
             confianza=confianza,
             fase=str(financial.get("regime", "LATERAL")),
             size_kelly=size_kelly,

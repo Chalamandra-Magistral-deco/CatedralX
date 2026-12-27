@@ -35,6 +35,11 @@ def _safe_size(value: Any) -> float:
     return max(0.0, numeric_value)
 
 
+def score_con_signo(decision: str, fuerza: float) -> float:
+    """buy es positivo, sell negativo y cualquier otra cosa 0."""
+    return {"buy": 1.0, "sell": -1.0}.get(decision, 0.0) * fuerza
+
+
 def ensamblar_operacion(
     score_direccional: float,
     confianza: float,

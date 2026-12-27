@@ -5,6 +5,8 @@ Regula la exposición al riesgo (Insulina) y la conservación de recursos
 (Glucagón), determinando cuánta energía (capital) se debe invertir.
 """
 
+import math
+
 import numpy as np
 
 
@@ -14,6 +16,9 @@ def kelly_clasico(
     perdida_porcentaje: float,
 ) -> float:
     """Return the capped Kelly fraction for a single payoff distribution."""
+    valores = (prob_ganancia, ganancia_porcentaje, perdida_porcentaje)
+    if not all(math.isfinite(v) for v in valores):
+        return 0.0
     if perdida_porcentaje <= 0.0 or ganancia_porcentaje <= 0.0:
         return 0.0
 
