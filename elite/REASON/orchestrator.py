@@ -26,6 +26,7 @@ from .economic_feedback import evaluate_economic_cycle
 from .financial_engine import analyze_financial_market
 from .hamiltonian import HamiltonianEngine
 from OPTIMIZE.homeostasis import BateriaVanadioReal
+from OPTIMIZE.vrfb_tank_hal import MockVRFBTankHAL
 from .active_inference import ActiveInferenceEngine
 from OPTIMIZE.procesador import TransductorEndocrino
 from .report_composition import build_cognitive_report
@@ -98,7 +99,7 @@ def _build_economic_feedback(fex_report: dict | None) -> dict[str, Any]:
         }
 
 class Orchestrator:
-    def __init__(self, fex_report_provider: Any = None) -> None:
+    def __init__(self, fex_report_provider: Any = None, tank_hal: Any = None) -> None:
         # FEX evidence must come from an explicit provider; never fabricate governance metrics.
         self.fex_report_provider = fex_report_provider
         state_path = canonical_state_path()
@@ -109,7 +110,9 @@ class Orchestrator:
         self._regime_history: list[str] = []
         self._decision_history: list[str] = []
         self.hamiltonian_engine = HamiltonianEngine()
-        self.bateria_vrfb = BateriaVanadioReal()
+        self.bateria_vrfb = BateriaVanadioReal(
+            tank_hal=MockVRFBTankHAL() if tank_hal is None else tank_hal
+        )
         self.active_inference_engine = ActiveInferenceEngine()
 
     def _leer_snapshot_percibido(self) -> dict[str, Any]:

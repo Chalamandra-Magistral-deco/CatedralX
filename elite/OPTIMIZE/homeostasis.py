@@ -205,7 +205,7 @@ class BateriaVanadioReal:
     # Esta clase modela la celda; no es propietaria de ambos depositos.
     FARADAY_C_MOL = 96485.0
 
-    def __init__(self, tank_hal=None, *, volumen_anolito_L=1.0,
+    def __init__(self, tank_hal=None, *, reloj=None, volumen_anolito_L=1.0,
                  volumen_catolito_L=1.0, concentracion_vanadio_M=1.0,
                  soc_inicial=0.5, concentracion_protones_M=2.0,
                  concentracion_protones_min_M=0.1,
@@ -263,12 +263,22 @@ class BateriaVanadioReal:
         self.transacciones = {}
         self.perdida = 0.0
         self.tank_hal = tank_hal
+        if reloj is not None and not callable(reloj):
+            raise ValueError("reloj debe ser callable")
+        if reloj is None:
+            import time
+            reloj = time.monotonic
+        self._reloj = reloj
+        self._reloj_inicio = None
+        self._timestamp_hal_inicio = None
         self.tanques = None
         self.anolito = {}
         self.catolito = {}
         self._sincronizar_fracciones()
         self.potencial_celda = self._ocv()
         self.voltaje_terminal = self.potencial_celda
+        if self.tank_hal is not None:
+            self.comandar_tanques()
 
     def _totales_mol(self):
         return (self.inventarios_mol["V2"] + self.inventarios_mol["V3"],
@@ -300,6 +310,51 @@ class BateriaVanadioReal:
         c = self._concentraciones_M()
         return calcular_ocv_vrfb(c["V2"], c["V3"], c["VO2"], c["VO2_plus"],
                                  c["H_catolito"], self.temperatura_c)
+
+    def _timestamp_para_comando(self):
+        ahora = _finito(self._reloj(), "reloj")
+        if self._reloj_inicio is None:
+            base = _finito(self.tank_hal.read().timestamp, "tank_hal.timestamp")
+            if base < 0.0:
+                raise ValueError("tank_hal.timestamp no puede ser negativo")
+            self._reloj_inicio = ahora
+            self._timestamp_hal_inicio = base
+            return base
+        transcurrido = ahora - self._reloj_inicio
+        if transcurrido < 0.0:
+            raise ValueError("reloj no monotónico")
+        return self._timestamp_hal_inicio + transcurrido
+
+    def comandar_tanques(self, pwm_anolito=0.0, pwm_catolito=0.0, *,
+                         ruta=None, contactor="OFF", emergency_isolate=False):
+        """Única puerta productiva hacia TankCommand/apply."""
+        if self.tank_hal is None:
+            raise RuntimeError("tank_hal no inyectado")
+        if ruta not in (None, "PERCEIVE", "OUTPUT"):
+            raise ValueError("ruta debe ser None, PERCEIVE u OUTPUT")
+        if not isinstance(emergency_isolate, bool):
+            raise ValueError("emergency_isolate debe ser bool")
+        if emergency_isolate:
+            pwm_anolito = pwm_catolito = 0.0
+            ruta = None
+            contactor = "OFF"
+        from OPTIMIZE.vrfb_tank_hal import TankCommand
+        campos = {
+            "pump_pwm_anolito": pwm_anolito,
+            "pump_pwm_catolito": pwm_catolito,
+            "perceive_open": ruta == "PERCEIVE",
+            "output_open": ruta == "OUTPUT",
+            "contactor": contactor,
+            "emergency_isolate": emergency_isolate,
+        }
+        TankCommand(timestamp=0.0, **campos).validate()
+        cmd = TankCommand(timestamp=self._timestamp_para_comando(), **campos)
+        self.tank_hal.apply(cmd)
+        self.tanques = self.tank_hal.read().to_dict()
+        return dict(self.tanques)
+
+    def detener_tanques(self):
+        return self.comandar_tanques(emergency_isolate=True)
 
     def paso_electroquimico(self, corriente_A, dt_s, *,
                             flujo_anolito_mL_min=None, flujo_catolito_mL_min=None,
@@ -468,6 +523,8 @@ class BateriaVanadioReal:
         return None
 
     def estado_bateria(self, reserva_externa=None):
+        if self.tank_hal is not None:
+            self.tanques = self.tank_hal.read().to_dict()
         modo = estado_homeostatico(
             {"dopamina_D": self.dopamina, "cortisol_C": self.cortisol,
              "serotonina_S": self.serotonina, **self.iones_mM},
