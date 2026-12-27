@@ -1,10 +1,11 @@
-"""Fusible Biológico y Homeostasis de Infraestructura.
+"""Monitor de recursos y recomendador puro de reequilibrio.
 
-Monitorea el consumo de RAM y CPU. Si el sistema se está asfixiando,
-activa el Algoritmo de Reequilibrio Inverso: migra la carga a otros nodos,
-aplica throttling local o apaga los nodos ineficientes para evitar un
-colapso en cascada.
+Lee RAM y CPU con psutil y recomienda una acción según el estrés combinado
+de los nodos recibidos. No migra carga, no limita CPU y no apaga nodos:
+la actuación local, cuando existe, la hace el llamador.
 """
+
+import math
 
 import psutil
 
@@ -37,16 +38,25 @@ def memoria_disponible_mb() -> float:
 # ALGORITMO DE REEQUILIBRIO INVERSO (Física de Infraestructura)
 # ---------------------------------------------------------------------
 
+def _fraccion(nombre: str, valor: float) -> float:
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        raise ValueError(f"{nombre} debe ser una fracción en [0, 1]")
+    numero = float(valor)
+    if not math.isfinite(numero) or not 0.0 <= numero <= 1.0:
+        raise ValueError(f"{nombre} debe ser una fracción en [0, 1]")
+    return numero
+
 class NodoInfraestructura:
-    def __init__(self, nodo_id: str, uso_ram: float, uso_cpu: float):
+    """Nodo con uso de RAM y CPU expresado como fracción en [0, 1]."""
+
+    def __init__(self, nodo_id: str, uso_ram_fraccion: float, uso_cpu_fraccion: float):
         self.nodo_id = nodo_id
-        self.uso_ram = uso_ram
-        self.uso_cpu = uso_cpu
+        self.uso_ram_fraccion = _fraccion("uso_ram_fraccion", uso_ram_fraccion)
+        self.uso_cpu_fraccion = _fraccion("uso_cpu_fraccion", uso_cpu_fraccion)
 
 def calcular_estres_nodo(nodo: NodoInfraestructura) -> float:
-    """Función de estrés S(n) del nodo n."""
-    # Promedio ponderado de RAM y CPU
-    return (nodo.uso_ram * 0.6) + (nodo.uso_cpu * 0.4)
+    """Estrés combinado S(n): promedio ponderado de fracciones RAM y CPU."""
+    return (nodo.uso_ram_fraccion * 0.6) + (nodo.uso_cpu_fraccion * 0.4)
 
 def calcular_reequilibrio(nodos: list[NodoInfraestructura], umbral_estres: float = 0.85) -> dict:
     """

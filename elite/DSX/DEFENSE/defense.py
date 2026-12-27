@@ -1,8 +1,8 @@
-"""Adrenalina y Cortisol (Respuesta de Huida).
+"""Defensa por riesgo compuesto y marcador panic.
 
-Monitorea el riesgo compuesto (RAM + código). Si el peligro es extremo,
-activa el archivo `.panic` (Circuit Breaker) para abortar todas las órdenes.
-También limita la tasa de peticiones para evitar ataques de agotamiento.
+Calcula riesgo compuesto (RAM + código) y expone funciones para crear o
+retirar el archivo `.panic`. El marcador es manual o externo: este módulo
+no lo activa automáticamente a partir del riesgo calculado.
 """
 
 import math

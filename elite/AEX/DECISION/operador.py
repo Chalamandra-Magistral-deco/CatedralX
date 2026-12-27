@@ -154,11 +154,8 @@ if __name__ == "__main__":
     print(json.dumps(operator_output, indent=2))
 
 
-def evaluar_decision_cuantitativa(
-    *args: Any,
-    **kwargs: Any,
-) -> dict[str, Any]:
-    """Unified AEX/DECISION entry point connecting operador, posicion, black_scholes, delta_neutral and limites."""
+def catalogo_decision_cuantitativa() -> dict[str, Any]:
+    """Catálogo AEX/DECISION de funciones disponibles. No evalúa ninguna decisión."""
     return {
         "posicion_histeresis": decision_con_histeresis,
         "delta_neutral": DeltaNeutral,

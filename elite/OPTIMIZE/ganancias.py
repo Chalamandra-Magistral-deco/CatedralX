@@ -224,8 +224,8 @@ def financiar_analisis_adaptativo(
     }
 
 
-def contexto_homeostatico_mcx() -> dict[str, object]:
-    """Unified OPTIMIZE entry point connecting mental, resico, entropia, poder_real, sentiment_engine and system_entropy."""
+def catalogo_homeostatico_mcx() -> dict[str, object]:
+    """Catálogo OPTIMIZE de funciones disponibles. No calcula contexto ni ejecuta ninguna."""
     return {
         "estado_mental": estado_mental,
         "resistencia": resistencia,
