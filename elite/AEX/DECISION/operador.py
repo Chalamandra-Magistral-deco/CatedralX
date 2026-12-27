@@ -36,8 +36,18 @@ def _safe_size(value: Any) -> float:
 
 
 def score_con_signo(decision: str, fuerza: float) -> float:
-    """buy es positivo, sell negativo y cualquier otra cosa 0."""
-    return {"buy": 1.0, "sell": -1.0}.get(decision, 0.0) * fuerza
+    """buy es positivo, sell negativo y cualquier otra cosa 0.
+
+    La fuerza es una magnitud en [0, 1]. Una fuerza negativa invertiría
+    el signo de la decisión, así que se rechaza en vez de propagarse.
+    """
+    if isinstance(fuerza, bool) or not isinstance(fuerza, (int, float)):
+        raise ValueError("fuerza debe ser un número real en [0, 1]")
+    magnitud = float(fuerza)
+    if not math.isfinite(magnitud) or not 0.0 <= magnitud <= 1.0:
+        raise ValueError("fuerza debe ser finita y estar en [0, 1]")
+    score = {"buy": 1.0, "sell": -1.0}.get(decision, 0.0) * magnitud
+    return 0.0 if score == 0.0 else score
 
 
 def ensamblar_operacion(

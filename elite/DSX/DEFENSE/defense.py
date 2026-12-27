@@ -5,6 +5,7 @@ activa el archivo `.panic` (Circuit Breaker) para abortar todas las órdenes.
 También limita la tasa de peticiones para evitar ataques de agotamiento.
 """
 
+import math
 import os
 import time
 from pathlib import Path
@@ -61,9 +62,28 @@ def desactivar_panic() -> None:
 
 
 def estado_defensivo(estado_sistema: dict[str, Any]) -> dict[str, Any]:
-    """Return normalized risk details and current blocking state."""
+    """Return normalized risk details and current blocking state.
+
+    La entropía debe venir normalizada en [0, 1]. Si falta o es inválida,
+    el estado defensivo bloquea: desconocido no equivale a riesgo medio.
+    """
     riesgo_ram = riesgo_ram_monitor()
-    riesgo_codigo = estado_sistema.get("entropia", 0.5)
+    entropia = estado_sistema.get("entropia") if isinstance(estado_sistema, dict) else None
+    if (
+        isinstance(entropia, bool)
+        or not isinstance(entropia, (int, float))
+        or not math.isfinite(float(entropia))
+        or not 0.0 <= float(entropia) <= 1.0
+    ):
+        return {
+            "riesgo_total": 1.0,
+            "riesgo_ram": round(riesgo_ram, 4),
+            "riesgo_codigo": None,
+            "bloqueo_activo": True,
+            "panic_activo": _panic_path().exists(),
+            "razon": "entropia_invalida",
+        }
+    riesgo_codigo = float(entropia)
     total = riesgo_compuesto(riesgo_ram, riesgo_codigo)
     return {
         "riesgo_total": round(total, 4),
@@ -71,4 +91,5 @@ def estado_defensivo(estado_sistema: dict[str, Any]) -> dict[str, Any]:
         "riesgo_codigo": round(riesgo_codigo, 4),
         "bloqueo_activo": total > 0.85,
         "panic_activo": _panic_path().exists(),
+        "razon": None,
     }
