@@ -24,7 +24,7 @@ def build_semantic_state(
     ghk_mv = estado_bateria.get("ghk_membrana_mV")
 
     symptoms: list[str] = []
-    if not energia_ok:
+    if not estado_bateria.get("reserva_ok", False):
         symptoms.append("agotamiento_reserva")
     if modo == "DEFENSIVO":
         symptoms.append("reposo_defensivo")

@@ -467,13 +467,15 @@ class BateriaVanadioReal:
                 transaction_id=transaction_id)
         return None
 
-    def estado_bateria(self):
+    def estado_bateria(self, reserva_externa=None):
         modo = estado_homeostatico(
             {"dopamina_D": self.dopamina, "cortisol_C": self.cortisol,
              "serotonina_S": self.serotonina, **self.iones_mM},
             {"volatilidad": self.volatilidad, "gap": self.gap})
         soc_neg, soc_pos = self._soc()
         reserva_ok = soc_neg > self.soc_min and soc_pos > self.soc_min
+        if reserva_externa is not None:
+            reserva_ok = reserva_ok and reserva_externa is True
         energia_ok = bool(modo["operaciones_permitidas"] and reserva_ok)
         return {
             "arquitectura": {

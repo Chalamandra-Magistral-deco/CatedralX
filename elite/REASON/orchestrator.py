@@ -8,7 +8,7 @@ import uuid
 from typing import Any
 
 import numpy as np
-from ENERGY.resource_governor import consume_cycle_budget
+from ENERGY.resource_governor import consume_cycle_budget, operational_reserve_ok
 from DSX.DEFENSE import defense
 from DSX.DEFENSE.guards import (
     cognitive_execution_guard,
@@ -298,7 +298,7 @@ class Orchestrator:
             potasio_in=estado_hormonal.get('potasio_in'),
             sodio_in=estado_hormonal.get('sodio_in'),
         )
-        estado_bateria = self.bateria_vrfb.estado_bateria()
+        estado_bateria = self.bateria_vrfb.estado_bateria(reserva_externa=operational_reserve_ok())
         
         # SI EL CORAZÓN DICE QUE NO HAY ENERGÍA, FORZAMOS HOLD
         if not estado_bateria.get("energia_ok", False):
