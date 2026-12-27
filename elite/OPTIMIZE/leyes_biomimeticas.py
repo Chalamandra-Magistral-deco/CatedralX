@@ -84,7 +84,10 @@ import math as _math
 def _numero_finito(nombre, valor):
     if isinstance(valor, bool):
         raise ValueError(f"{nombre} debe ser finito")
-    numero = float(valor)
+    try:
+        numero = float(valor)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{nombre} debe ser finito") from exc
     if not _math.isfinite(numero):
         raise ValueError(f"{nombre} debe ser finito")
     return numero

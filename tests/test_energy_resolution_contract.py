@@ -100,3 +100,21 @@ def test_battery_architecture_owners_and_roles():
     assert state["arquitectura"]["celda"] == "REASON"
     assert state["corazon"]["catolito_rol"].startswith("Agents:")
     assert state["corazon"]["anolito_rol"].startswith("OPTIMIZE:")
+
+
+def test_leyes_caudal_y_poiseuille_son_inversas():
+    from OPTIMIZE.leyes_biomimeticas import (
+        caudal_maximo_poiseuille_mL_min,
+        caudal_requerido_mL_min,
+        corriente_maxima_por_caudal_A,
+        delta_p_poiseuille_Pa,
+    )
+
+    caudal = caudal_requerido_mL_min(9.6485, 1.0, 0.5)
+    assert caudal == pytest.approx(12.0)
+    assert corriente_maxima_por_caudal_A(caudal, 1.0, 0.5) == pytest.approx(9.6485)
+
+    caudal_poiseuille = caudal_maximo_poiseuille_mL_min(1000.0, 0.001, 0.001, 1.0)
+    assert delta_p_poiseuille_Pa(
+        caudal_poiseuille, 0.001, 0.001, 1.0
+    ) == pytest.approx(1000.0)
