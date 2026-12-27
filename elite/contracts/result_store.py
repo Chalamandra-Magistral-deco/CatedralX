@@ -45,7 +45,7 @@ def _validate_decision_result(record: dict[str, Any]) -> None:
     required = {
         "result_id", "status", "engine", "decision", "evaluation_hash", "evaluation_gate", "cycle_id",
         "evidence", "assumptions", "risks", "provenance", "trace_id", "analysis_only",
-        "orders_created", "orders_executed", "contract_hash",
+        "orders_created", "orders_executed", "contract_hash", "evaluation",
     }
     optional = {"tests", "next_action", "missing_inputs", "blocking_reasons", "evaluation_reason"}
     allowed = required | optional
