@@ -172,7 +172,7 @@ Ninguna transición implica ejecución de una orden. `analysis_only=true`, `orde
 | C-02 | `trace_id` exige 32 hex minúsculas y valor distinto de cero en builder, schema y ResultStore | Cerrado; conservar prueba espejo |
 | C-03 | Acceptance firma diez campos con serialización propia; no RFC 8785 | Documentar implementación actual; no sustituirla sin migración |
 | C-04 | El payload Acceptance no incluye `result_id` | Formalizar enlace Candidate↔DecisionResult fuera del payload firmado o versionar el payload |
-| C-05 | Schema y ResultStore rechazan propiedades no declaradas | Cerrado; mantener lista permitida sincronizada |
+| C-05 | JSON Schema no declara `additionalProperties: false`, mientras ResultStore aplica una allowlist estricta | Abierto: decidir y alinear política de extensibilidad en schema y validador; no endurecer silenciosamente consumidores |
 | C-06 | Schema y validadores de Acceptance aplican reglas distintas y en capas | Crear pruebas de contrato compartidas; no asumir que un schema reemplaza las validaciones semánticas |
 | C-07 | ResultStore trataba `evaluation` como opcional aunque el schema la exige | Corregido en esta rama: campo obligatorio y `evaluation_hash` interno debe coincidir con el superior; pruebas añadidas |
 
