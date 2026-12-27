@@ -43,3 +43,37 @@ def test_semantic_malformado_frena_sin_explotar():
     assert s["brake_engaged"] is True
     assert "telemetria_invalida" in s["symptoms"]
     assert s["flow_effective_mL_min"] is None
+
+
+def test_semantic_fuga_corto_y_sin_flujo_frenan():
+    s = build_semantic_state({
+        "energia_ok": True,
+        "reserva_ok": True,
+        "modo": "ACTIVO",
+        "tanques": {
+            "leak": True,
+            "perceive_open": True,
+            "output_open": True,
+            "contactor": "DISCHARGE",
+            "flow_effective_mL_min": 0.0,
+            "water_balance_drift_mL": 0.0,
+        },
+    })
+    assert {
+        "fuga_tanques",
+        "cortocircuito_hidraulico",
+        "sin_flujo",
+    } <= set(s["symptoms"])
+    assert s["brake_engaged"] is True
+    assert s["contactor"] == "DISCHARGE"
+
+
+def test_semantic_solo_iones_malformados_frena():
+    s = build_semantic_state({
+        "energia_ok": True,
+        "reserva_ok": True,
+        "modo": "ACTIVO",
+        "iones_mM": [],
+    })
+    assert "telemetria_invalida" in s["symptoms"]
+    assert s["brake_engaged"] is True

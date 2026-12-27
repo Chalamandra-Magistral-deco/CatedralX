@@ -64,6 +64,19 @@ def build_semantic_state(
 
     drift = _numero_opcional(tanques.get("water_balance_drift_mL"), symptoms)
     flow_eff = _numero_opcional(tanques.get("flow_effective_mL_min"), symptoms)
+    delta_p_kpa = _numero_opcional(tanques.get("delta_p_kPa"), symptoms)
+    q_max_bomba = _numero_opcional(tanques.get("q_max_bomba_mL_min"), symptoms)
+    temp_anolito = _numero_opcional(tanques.get("temp_anolito_C"), symptoms)
+    temp_catolito = _numero_opcional(tanques.get("temp_catolito_C"), symptoms)
+    fuga = tanques.get("leak")
+    perceive_open = tanques.get("perceive_open")
+    output_open = tanques.get("output_open")
+    contactor = tanques.get("contactor")
+    for valor in (fuga, perceive_open, output_open):
+        if valor is not None and not isinstance(valor, bool):
+            _invalida(symptoms)
+    if contactor is not None and contactor not in ("OFF", "CHARGE", "DISCHARGE"):
+        _invalida(symptoms)
     energia_ok = estado.get("energia_ok") is True
     modo_crudo = estado.get("modo") or estado.get("modo_operativo")
     modo = modo_crudo if isinstance(modo_crudo, str) and modo_crudo else "unknown"
@@ -79,6 +92,23 @@ def build_semantic_state(
         symptoms.append("despolarizacion_umbral")
     if estado.get("modo_base") == "DEFENSIVO":
         symptoms.append("base_defensiva")
+    if fuga is True:
+        symptoms.append("fuga_tanques")
+    if perceive_open is True and output_open is True:
+        symptoms.append("cortocircuito_hidraulico")
+    if contactor in ("CHARGE", "DISCHARGE") and (
+        flow_eff is None or flow_eff <= 0.0
+    ):
+        symptoms.append("sin_flujo")
+
+    iones = _dict_seguro(estado.get("iones_mM"), symptoms)
+    soc_anolito = _numero_opcional(estado.get("soc_anolito"), symptoms)
+    soc_catolito = _numero_opcional(estado.get("soc_catolito"), symptoms)
+    inventarios = _dict_seguro(estado.get("inventarios_mol"), symptoms)
+    protones = _dict_seguro(estado.get("protones_mol"), symptoms)
+    carga_neta = _numero_opcional(estado.get("carga_neta_C"), symptoms)
+    energia_neta = _numero_opcional(estado.get("energia_neta_J"), symptoms)
+    hormonas_echo = _dict_seguro(hormonas, symptoms)
 
     ultimo_crudo = estado.get("ultimo_paso")
     if ultimo_crudo is None or isinstance(ultimo_crudo, dict):
@@ -90,7 +120,16 @@ def build_semantic_state(
     brake = (
         not energia_ok
         or modo == "DEFENSIVO"
-        or "telemetria_invalida" in symptoms
+        or any(
+            sintoma in symptoms
+            for sintoma in (
+                "telemetria_invalida",
+                "despolarizacion_umbral",
+                "fuga_tanques",
+                "cortocircuito_hidraulico",
+                "sin_flujo",
+            )
+        )
     )
 
     return {
@@ -109,17 +148,25 @@ def build_semantic_state(
         "energy_ok": energia_ok,
         "mode": modo,
         "ghk_membrana_mV": ghk_mv,
-        "iones_mM": _dict_seguro(estado.get("iones_mM"), symptoms),
-        "soc_anolito": _numero_opcional(estado.get("soc_anolito"), symptoms),
-        "soc_catolito": _numero_opcional(estado.get("soc_catolito"), symptoms),
-        "inventarios_mol": _dict_seguro(estado.get("inventarios_mol"), symptoms),
-        "protones_mol": _dict_seguro(estado.get("protones_mol"), symptoms),
-        "carga_neta_C": _numero_opcional(estado.get("carga_neta_C"), symptoms),
-        "energia_neta_J": _numero_opcional(estado.get("energia_neta_J"), symptoms),
+        "iones_mM": iones,
+        "soc_anolito": soc_anolito,
+        "soc_catolito": soc_catolito,
+        "inventarios_mol": inventarios,
+        "protones_mol": protones,
+        "carga_neta_C": carga_neta,
+        "energia_neta_J": energia_neta,
         "ultimo_paso": ultimo_paso,
         "flow_effective_mL_min": flow_eff,
+        "delta_p_kPa": delta_p_kpa,
+        "q_max_bomba_mL_min": q_max_bomba,
+        "temp_anolito_C": temp_anolito,
+        "temp_catolito_C": temp_catolito,
+        "fuga_tanques": fuga if isinstance(fuga, bool) else None,
+        "perceive_open": perceive_open if isinstance(perceive_open, bool) else None,
+        "output_open": output_open if isinstance(output_open, bool) else None,
+        "contactor": contactor if contactor in ("OFF", "CHARGE", "DISCHARGE") else None,
         "water_balance_drift_mL": drift,
         "brake_engaged": brake,
         "symptoms": symptoms,
-        "hormonas_echo": _dict_seguro(hormonas, symptoms),
+        "hormonas_echo": hormonas_echo,
     }
