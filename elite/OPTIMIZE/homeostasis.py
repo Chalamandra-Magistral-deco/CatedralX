@@ -186,62 +186,321 @@ def desvio(actual: dict[str, float], objetivo: dict[str, float] | None = None) -
     t = objetivo or setpoint()
     return {k: round(actual.get(k, 0.0) - t[k], 6) for k in t}
 
-class BateriaVanadioReal:
-    """Corazón Biomimético Dual (VRFB) de OPTIMIZE.
+def _concentracion_ionica_mM(valor, nombre, actual):
+    """Valida una concentración iónica en mM; None conserva el estado."""
+    if valor is None:
+        return actual
+    if isinstance(valor, bool):
+        raise ValueError(f"{nombre} debe ser una concentración positiva y finita en mM")
+    concentracion = float(valor)
+    if concentracion != concentracion or abs(concentracion) == float("inf") or concentracion <= 0:
+        raise ValueError(f"{nombre} debe ser una concentración positiva y finita en mM")
+    return concentracion
 
-    Anolito (V2+/V3+): polo de Potencia y Acción (dopamina).
-    Catolito (V4+/V5+): polo de Reserva y Reposo (cortisol/GABA).
-    Corazón dual: circulación sincronizada; rama menor limita flujo.
-    """
-    def __init__(self, tank_hal=None):
+class BateriaVanadioReal:
+    # VRFB con inventarios molares. Corriente positiva carga, negativa descarga.
+    # Las hormonas son observaciones de control; no escriben especies.
+    # Propiedad arquitectonica: Catolito (+) vive en Agents/task_contracts.py,
+    # la celda de transformacion vive en REASON y Anolito (-) vive en OPTIMIZE.
+    # Esta clase modela la celda; no es propietaria de ambos depositos.
+    FARADAY_C_MOL = 96485.0
+
+    def __init__(self, tank_hal=None, *, volumen_anolito_L=1.0,
+                 volumen_catolito_L=1.0, concentracion_vanadio_M=1.0,
+                 soc_inicial=0.5, concentracion_protones_M=2.0,
+                 concentracion_protones_min_M=0.1,
+                 concentracion_protones_max_M=6.0, temperatura_c=25.0,
+                 resistencia_interna_ohm=0.01, corriente_max_A=10.0,
+                 soc_min=0.05, soc_max=0.95):
+        self.volumen_anolito_L = _finito(volumen_anolito_L, "volumen_anolito_L")
+        self.volumen_catolito_L = _finito(volumen_catolito_L, "volumen_catolito_L")
+        self.concentracion_vanadio_M = _finito(concentracion_vanadio_M, "concentracion_vanadio_M")
+        self.soc_min = _finito(soc_min, "soc_min")
+        self.soc_max = _finito(soc_max, "soc_max")
+        soc = _finito(soc_inicial, "soc_inicial")
+        protones_M = _finito(concentracion_protones_M, "concentracion_protones_M")
+        self.protones_min_M = _finito(concentracion_protones_min_M, "concentracion_protones_min_M")
+        self.protones_max_M = _finito(concentracion_protones_max_M, "concentracion_protones_max_M")
+        self.temperatura_c = _finito(temperatura_c, "temperatura_c")
+        self.resistencia_interna_ohm = _finito(resistencia_interna_ohm, "resistencia_interna_ohm")
+        self.corriente_max_A = _finito(corriente_max_A, "corriente_max_A")
+        if min(self.volumen_anolito_L, self.volumen_catolito_L,
+               self.concentracion_vanadio_M) <= 0.0:
+            raise ValueError("volúmenes y concentración de vanadio deben ser positivos")
+        if not 0.0 <= self.soc_min < self.soc_max <= 1.0:
+            raise ValueError("soc_min/soc_max inválidos")
+        if not self.soc_min <= soc <= self.soc_max:
+            raise ValueError("soc_inicial fuera de [soc_min, soc_max]")
+        if not 0.0 < self.protones_min_M <= protones_M <= self.protones_max_M:
+            raise ValueError("concentración de protones fuera de rango")
+        if (self.temperatura_c <= -273.15 or self.resistencia_interna_ohm < 0.0
+                or self.corriente_max_A <= 0.0):
+            raise ValueError("temperatura, resistencia o corriente máxima inválidas")
+        total_neg = self.volumen_anolito_L * self.concentracion_vanadio_M
+        total_pos = self.volumen_catolito_L * self.concentracion_vanadio_M
+        self.inventarios_mol = {
+            "V2": soc * total_neg,
+            "V3": (1.0 - soc) * total_neg,
+            "VO2": (1.0 - soc) * total_pos,
+            "VO2_plus": soc * total_pos,
+        }
+        self.protones_mol = {
+            "anolito": protones_M * self.volumen_anolito_L,
+            "catolito": protones_M * self.volumen_catolito_L,
+        }
         self.ciclos = 0
-        self.anolito = {"V2": 0.5, "V3": 0.5}       # V2 reducido, V3 oxidado
-        self.catolito = {"VO2": 0.5, "VO2_plus": 0.5}  # VO2=V4+ reducido, VO2_plus=V5+ oxidado
+        self.dopamina = 0.5
+        self.cortisol = 0.3
         self.serotonina = 0.5
         self.volatilidad = 0.0
         self.gap = 0.0
-        self.potencial_celda = calcular_nernst(self.anolito["V3"], self.catolito["VO2_plus"])
-        self.perdida = 0.25
+        self.iones_mM = {"potasio_out": 5.0, "sodio_out": 140.0,
+                         "potasio_in": 140.0, "sodio_in": 10.0}
+        self.carga_neta_C = 0.0
+        self.energia_neta_J = 0.0
+        self.tiempo_operacion_s = 0.0
+        self.ultimo_paso = None
+        self.transacciones = {}
+        self.perdida = 0.0
         self.tank_hal = tank_hal
         self.tanques = None
+        self.anolito = {}
+        self.catolito = {}
+        self._sincronizar_fracciones()
+        self.potencial_celda = self._ocv()
+        self.voltaje_terminal = self.potencial_celda
 
-    def inyectar_electrolitos(self, dopamina, cortisol, serotonina, volatilidad, gap):
-        self.ciclos += 1
+    def _totales_mol(self):
+        return (self.inventarios_mol["V2"] + self.inventarios_mol["V3"],
+                self.inventarios_mol["VO2"] + self.inventarios_mol["VO2_plus"])
+
+    def _soc(self):
+        total_neg, total_pos = self._totales_mol()
+        return (self.inventarios_mol["V2"] / total_neg,
+                self.inventarios_mol["VO2_plus"] / total_pos)
+
+    def _sincronizar_fracciones(self):
+        total_neg, total_pos = self._totales_mol()
+        self.anolito = {"V2": self.inventarios_mol["V2"] / total_neg,
+                        "V3": self.inventarios_mol["V3"] / total_neg}
+        self.catolito = {"VO2": self.inventarios_mol["VO2"] / total_pos,
+                         "VO2_plus": self.inventarios_mol["VO2_plus"] / total_pos}
+
+    def _concentraciones_M(self):
+        return {
+            "V2": self.inventarios_mol["V2"] / self.volumen_anolito_L,
+            "V3": self.inventarios_mol["V3"] / self.volumen_anolito_L,
+            "VO2": self.inventarios_mol["VO2"] / self.volumen_catolito_L,
+            "VO2_plus": self.inventarios_mol["VO2_plus"] / self.volumen_catolito_L,
+            "H_anolito": self.protones_mol["anolito"] / self.volumen_anolito_L,
+            "H_catolito": self.protones_mol["catolito"] / self.volumen_catolito_L,
+        }
+
+    def _ocv(self):
+        c = self._concentraciones_M()
+        return calcular_ocv_vrfb(c["V2"], c["V3"], c["VO2"], c["VO2_plus"],
+                                 c["H_catolito"], self.temperatura_c)
+
+    def paso_electroquimico(self, corriente_A, dt_s, *,
+                            flujo_anolito_mL_min=None, flujo_catolito_mL_min=None,
+                            utilizacion_max_flujo=1.0, transaction_id=None):
+        corriente_solicitada = _finito(corriente_A, "corriente_A")
+        dt = _finito(dt_s, "dt_s")
+        utilizacion = _finito(utilizacion_max_flujo, "utilizacion_max_flujo")
+        if dt < 0.0:
+            raise ValueError("dt_s no puede ser negativo")
+        if not 0.0 < utilizacion <= 1.0:
+            raise ValueError("utilizacion_max_flujo debe estar en (0, 1]")
+        if (flujo_anolito_mL_min is None) != (flujo_catolito_mL_min is None):
+            raise ValueError("deben suministrarse ambos flujos o ninguno")
+        flujo_neg = flujo_pos = None
+        if flujo_anolito_mL_min is not None:
+            flujo_neg = _finito(flujo_anolito_mL_min, "flujo_anolito_mL_min")
+            flujo_pos = _finito(flujo_catolito_mL_min, "flujo_catolito_mL_min")
+            if flujo_neg < 0.0 or flujo_pos < 0.0:
+                raise ValueError("los flujos no pueden ser negativos")
+        huella = (corriente_solicitada, dt, flujo_neg, flujo_pos, utilizacion)
+        if transaction_id is not None and transaction_id in self.transacciones:
+            huella_previa, recibo_previo = self.transacciones[transaction_id]
+            if huella_previa != huella:
+                raise ValueError("transaction_id duplicado con parámetros distintos")
+            recibo = dict(recibo_previo)
+            recibo["duplicada"] = True
+            return recibo
+        limitada_por = []
+        corriente_limitada = max(-self.corriente_max_A,
+                                 min(self.corriente_max_A, corriente_solicitada))
+        if corriente_limitada != corriente_solicitada:
+            limitada_por.append("corriente_max")
+        xi_solicitado = corriente_limitada * dt / self.FARADAY_C_MOL
+        total_neg, total_pos = self._totales_mol()
+        n = self.inventarios_mol
+        limites_sup = {
+            "reactivos": min(n["V3"], n["VO2"]),
+            "soc_max": min(self.soc_max * total_neg - n["V2"],
+                           self.soc_max * total_pos - n["VO2_plus"]),
+            "protones_max": min(
+                self.protones_max_M * self.volumen_catolito_L - self.protones_mol["catolito"],
+                self.protones_max_M * self.volumen_anolito_L - self.protones_mol["anolito"]),
+        }
+        limites_inf = {
+            "reactivos": -min(n["V2"], n["VO2_plus"]),
+            "soc_min": -min(n["V2"] - self.soc_min * total_neg,
+                            n["VO2_plus"] - self.soc_min * total_pos),
+            "protones_min": -min(
+                self.protones_mol["catolito"] - self.protones_min_M * self.volumen_catolito_L,
+                self.protones_mol["anolito"] - self.protones_min_M * self.volumen_anolito_L),
+        }
+        if flujo_neg is not None and xi_solicitado != 0.0:
+            c = self._concentraciones_M()
+            if xi_solicitado > 0.0:
+                tasa = min(flujo_neg / 60000.0 * c["V3"],
+                           flujo_pos / 60000.0 * c["VO2"]) * utilizacion
+                limites_sup["flujo"] = tasa * dt
+            else:
+                tasa = min(flujo_neg / 60000.0 * c["V2"],
+                           flujo_pos / 60000.0 * c["VO2_plus"]) * utilizacion
+                limites_inf["flujo"] = -tasa * dt
+        xi_max = max(0.0, min(limites_sup.values()))
+        xi_min = min(0.0, max(limites_inf.values()))
+        if xi_solicitado > xi_max:
+            limitada_por.append(min(limites_sup, key=limites_sup.get))
+        if xi_solicitado < xi_min:
+            limitada_por.append(max(limites_inf, key=limites_inf.get))
+        xi = min(max(xi_solicitado, xi_min), xi_max)
+        ocv_antes = self._ocv()
+        n["V2"] += xi
+        n["V3"] -= xi
+        n["VO2"] -= xi
+        n["VO2_plus"] += xi
+        self.protones_mol["catolito"] += xi
+        self.protones_mol["anolito"] += xi
+        self._sincronizar_fracciones()
+        ocv_despues = self._ocv()
+        corriente_aplicada = xi * self.FARADAY_C_MOL / dt if dt > 0.0 else 0.0
+        voltaje_terminal = ((ocv_antes + ocv_despues) / 2.0
+                            + corriente_aplicada * self.resistencia_interna_ohm)
+        carga_C = xi * self.FARADAY_C_MOL
+        energia_J = voltaje_terminal * carga_C
+        self.carga_neta_C += carga_C
+        self.energia_neta_J += energia_J
+        self.tiempo_operacion_s += dt
+        self.potencial_celda = ocv_despues
+        self.voltaje_terminal = voltaje_terminal
+        soc_neg, soc_pos = self._soc()
+        total_neg_despues, total_pos_despues = self._totales_mol()
+        self.ultimo_paso = {
+            "transaction_id": transaction_id,
+            "duplicada": False,
+            "corriente_solicitada_A": corriente_solicitada,
+            "corriente_aplicada_A": corriente_aplicada,
+            "dt_s": dt,
+            "carga_C": carga_C,
+            "moles_electrones": xi,
+            "limitada_por": limitada_por,
+            "voltaje_ocv_antes_V": ocv_antes,
+            "voltaje_ocv_despues_V": ocv_despues,
+            "voltaje_terminal_V": voltaje_terminal,
+            "potencia_absorbida_W": voltaje_terminal * corriente_aplicada,
+            "energia_absorbida_J": energia_J,
+            "protones_reaccion_catolito_mol": 2.0 * xi,
+            "protones_membrana_catolito_a_anolito_mol": xi,
+            "soc_anolito": soc_neg,
+            "soc_catolito": soc_pos,
+            "flujo_anolito_mL_min": flujo_neg,
+            "flujo_catolito_mL_min": flujo_pos,
+            "utilizacion_max_flujo": utilizacion,
+            "residuo_conservacion_anolito_mol": total_neg_despues - total_neg,
+            "residuo_conservacion_catolito_mol": total_pos_despues - total_pos,
+        }
+        if transaction_id is not None:
+            self.transacciones[transaction_id] = (huella, dict(self.ultimo_paso))
+        return dict(self.ultimo_paso)
+
+    def inyectar_electrolitos(self, dopamina, cortisol, serotonina,
+                              volatilidad, gap, *, potasio_out=None,
+                              sodio_out=None, potasio_in=None, sodio_in=None,
+                              corriente_A=None, dt_s=0.0,
+                              flujo_anolito_mL_min=None,
+                              flujo_catolito_mL_min=None,
+                              utilizacion_max_flujo=1.0, transaction_id=None):
         dop = _bounded(dopamina, "dopamina", 0.5)
         cort = _bounded(cortisol, "cortisol", 0.3)
-        # Anolito: dopamina -> oxidación (acción/potencia)
-        self.anolito["V3"] = dop
-        self.anolito["V2"] = 1.0 - dop
-        # Catolito: cortisol -> reducción (reserva/reposo)
-        self.catolito["VO2"] = cort
-        self.catolito["VO2_plus"] = 1.0 - cort
-        
-        self.serotonina = _bounded(serotonina, "serotonina", 0.5)
-        self.volatilidad = float(volatilidad)
-        self.gap = float(gap)
-        if self.volatilidad != self.volatilidad or abs(self.volatilidad) == float("inf"):
-            raise ValueError("volatilidad no finita")
-        if self.gap != self.gap or abs(self.gap) == float("inf"):
-            raise ValueError("gap no finito")
-        self.potencial_celda = calcular_nernst(self.anolito["V3"], self.catolito["VO2_plus"])
-        self.perdida = round(0.25 * (0.5 ** (self.ciclos / 96)), 6)
-        if self.tank_hal is not None:
-            self.tanques = self.tank_hal.read().to_dict()
+        sero = _bounded(serotonina, "serotonina", 0.5)
+        vol = _finito(volatilidad, "volatilidad")
+        gap_valor = _finito(gap, "gap")
+        dt = _finito(dt_s, "dt_s")
+        if dt < 0.0:
+            raise ValueError("dt_s no puede ser negativo")
+        if corriente_A is not None:
+            _finito(corriente_A, "corriente_A")
+        _finito(utilizacion_max_flujo, "utilizacion_max_flujo")
+        iones_actualizados = {
+            "potasio_out": _concentracion_ionica_mM(
+                potasio_out, "potasio_out", self.iones_mM["potasio_out"]),
+            "sodio_out": _concentracion_ionica_mM(
+                sodio_out, "sodio_out", self.iones_mM["sodio_out"]),
+            "potasio_in": _concentracion_ionica_mM(
+                potasio_in, "potasio_in", self.iones_mM["potasio_in"]),
+            "sodio_in": _concentracion_ionica_mM(
+                sodio_in, "sodio_in", self.iones_mM["sodio_in"]),
+        }
+        tanques = (self.tank_hal.read().to_dict()
+                   if self.tank_hal is not None else self.tanques)
+        if corriente_A is not None and flujo_anolito_mL_min is None and tanques:
+            flujo_anolito_mL_min = tanques.get("flow_anolito_mL_min")
+            flujo_catolito_mL_min = tanques.get("flow_catolito_mL_min")
+        self.dopamina = dop
+        self.cortisol = cort
+        self.serotonina = sero
+        self.volatilidad = vol
+        self.gap = gap_valor
+        self.iones_mM = iones_actualizados
+        self.tanques = tanques
+        self.ciclos += 1
+        if corriente_A is not None or dt > 0.0:
+            return self.paso_electroquimico(
+                0.0 if corriente_A is None else corriente_A, dt,
+                flujo_anolito_mL_min=flujo_anolito_mL_min,
+                flujo_catolito_mL_min=flujo_catolito_mL_min,
+                utilizacion_max_flujo=utilizacion_max_flujo,
+                transaction_id=transaction_id)
+        return None
 
     def estado_bateria(self):
         modo = estado_homeostatico(
-            {
-                "dopamina_D": self.anolito["V3"],
-                "cortisol_C": self.catolito["VO2"],   # reducido = cortisol real (V4+)
-                "serotonina_S": self.serotonina,
-            },
-            {"volatilidad": self.volatilidad, "gap": self.gap}
-        )
+            {"dopamina_D": self.dopamina, "cortisol_C": self.cortisol,
+             "serotonina_S": self.serotonina, **self.iones_mM},
+            {"volatilidad": self.volatilidad, "gap": self.gap})
+        soc_neg, soc_pos = self._soc()
+        reserva_ok = soc_neg > self.soc_min and soc_pos > self.soc_min
+        energia_ok = bool(modo["operaciones_permitidas"] and reserva_ok)
         return {
-            "anolito": self.anolito,
-            "catolito": self.catolito,
-            "potencial_celda": round(self.potencial_celda, 4),
+            "arquitectura": {
+                "tanque_catolito_propietario": "Agents",
+                "tanque_catolito_origen": "Agents/task_contracts.py",
+                "celda": "REASON",
+                "tanque_anolito_propietario": "OPTIMIZE",
+                "flujo": "Agents/Catolito -> PERCEIVE -> REASON -> OPTIMIZE/Anolito -> Agents",
+            },
+            "anolito": dict(self.anolito),
+            "catolito": dict(self.catolito),
+            "inventarios_mol": dict(self.inventarios_mol),
+            "concentraciones_M": self._concentraciones_M(),
+            "protones_mol": dict(self.protones_mol),
+            "soc_anolito": soc_neg,
+            "soc_catolito": soc_pos,
+            "soc": min(soc_neg, soc_pos),
+            "reserva_ok": reserva_ok,
+            "potencial_celda": round(self.potencial_celda, 6),
+            "voltaje_ocv_V": self.potencial_celda,
+            "voltaje_terminal_V": self.voltaje_terminal,
+            "carga_neta_C": self.carga_neta_C,
+            "energia_neta_J": self.energia_neta_J,
+            "tiempo_operacion_s": self.tiempo_operacion_s,
+            "ultimo_paso": dict(self.ultimo_paso) if self.ultimo_paso else None,
             "perdida_autodescarga": self.perdida,
+            "autodescarga_aplicada_mol": 0.0,
             "modo": modo["modo_operativo"],
             "modo_base": modo["modo_base"],
             "beta_precision": modo["beta_precision"],
@@ -249,12 +508,12 @@ class BateriaVanadioReal:
             "ghk_membrana_mV": modo["ghk_membrana_mV"],
             "agresividad_base": modo["agresividad_base"],
             "umbral_minimo": modo["umbral_minimo"],
-            "energia_ok": modo["operaciones_permitidas"],
-            "ejecucion": modo["operaciones_permitidas"],
+            "energia_ok": energia_ok,
+            "ejecucion": energia_ok,
             "orders_allowed": modo["orders_allowed"],
             "corazon": {
-                "anolito_rol": "Potencia/Accion",
-                "catolito_rol": "Reserva/Reposo",
+                "anolito_rol": "OPTIMIZE: respuesta procesada y retorno",
+                "catolito_rol": "Agents: cambio externo validado e inyeccion",
                 "V2_reducido": self.anolito["V2"],
                 "V3_oxidado": self.anolito["V3"],
                 "V4_reducido_VO2": self.catolito["VO2"],
@@ -262,5 +521,31 @@ class BateriaVanadioReal:
                 "flujo_efectivo_mL_min": (self.tanques or {}).get("flow_effective_mL_min"),
                 "equilibrio_agua_drift_mL": (self.tanques or {}).get("water_balance_drift_mL"),
             },
-            "tanques": self.tanques,
+            "iones_mM": dict(self.iones_mM),
+            "tanques": dict(self.tanques) if self.tanques else None,
         }
+
+def _finito(valor, nombre):
+    if isinstance(valor, bool):
+        raise ValueError(f"{nombre} debe ser finito")
+    try:
+        numero = float(valor)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{nombre} debe ser finito") from exc
+    if not math.isfinite(numero):
+        raise ValueError(f"{nombre} debe ser finito")
+    return numero
+
+def calcular_ocv_vrfb(v2_M, v3_M, v4_M, v5_M, h_pos_M, temperatura_c=25.0):
+    # E = E0' + RT/F ln([V2][V5][H+]^2 / ([V3][V4]))
+    valores = [_finito(v, n) for v, n in [
+        (v2_M, "v2_M"), (v3_M, "v3_M"), (v4_M, "v4_M"),
+        (v5_M, "v5_M"), (h_pos_M, "h_pos_M")]]
+    if any(v <= 0.0 for v in valores):
+        raise ValueError("concentraciones VRFB deben ser positivas")
+    temp = _finito(temperatura_c, "temperatura_c")
+    if temp <= -273.15:
+        raise ValueError("temperatura_c debe ser mayor que -273.15")
+    v2, v3, v4, v5, h = valores
+    razon = v2 * v5 * h * h / (v3 * v4)
+    return float(1.26 + (8.314 * (temp + 273.15) / 96485.0) * math.log(razon))

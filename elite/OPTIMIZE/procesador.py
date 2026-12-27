@@ -416,6 +416,16 @@ class ProcesadorEndocrino:
     def leer_estado_actual(self) -> dict[str, Any]:
         return deepcopy(self._estado)
 
+    def recargar_desde_disco(self) -> dict[str, Any]:
+        """Reload verified external concentration changes into this live instance."""
+        if not self.output_path.exists():
+            return deepcopy(self._estado)
+        fresh = ProcesadorEndocrino(output_path=self.output_path)
+        self.conc = deepcopy(fresh.conc)
+        self._estado = deepcopy(fresh._estado)
+        self._conc_antes = self.conc.copy()
+        return deepcopy(self._estado)
+
 
 def procesar_estado_integrado(inputs_entorno: dict[str, Any]) -> dict[str, Any]:
     """Compatibility API delegated to the canonical orchestrator transducer."""

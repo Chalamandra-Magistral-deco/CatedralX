@@ -270,6 +270,9 @@ class Orchestrator:
 
         # --- TRÍADA TEMPORAL Y FLUJO NEURAL ---
         # Extraemos las hormonas actuales del torrente sanguíneo (procesador)
+        recargar = getattr(self.transductor, "recargar_desde_disco", None)
+        if callable(recargar):
+            recargar()
         estado_hormonal = self.transductor.leer_estado_actual().get("concentracion_actual", {})
         
         # La Conciencia Fractal (Hurst) inyecta dopamina o cortisol
@@ -289,7 +292,11 @@ class Orchestrator:
             cortisol=estado_hormonal.get('cortisol_C', 0.3),
             serotonina=estado_hormonal.get('serotonina_S', 0.5),
             volatilidad=volatility,
-            gap=gap
+            gap=gap,
+            potasio_out=estado_hormonal.get('potasio_out'),
+            sodio_out=estado_hormonal.get('sodio_out'),
+            potasio_in=estado_hormonal.get('potasio_in'),
+            sodio_in=estado_hormonal.get('sodio_in'),
         )
         estado_bateria = self.bateria_vrfb.estado_bateria()
         
@@ -409,6 +416,7 @@ class Orchestrator:
         # A measured contradiction is a hold/review gate, never an order.
         if dsx_gate["blocked"]:
             decision = "hold"
+            signal_strength = 0.0
             financial["signal"] = "hold"
             financial["combined_signal"] = "lateral"
             financial["risk_flags"] = list(financial.get("risk_flags", []))
@@ -425,6 +433,7 @@ class Orchestrator:
         # --- BDNF plasticidad bloqueada (veto, spec v3.0) ---
         if getattr(entrada, "plasticidad_bloqueada", False):
             decision = "hold"
+            signal_strength = 0.0
             financial["signal"] = "hold"
             financial["combined_signal"] = "lateral"
             financial["regime"] = "BDNF_PLASTICIDAD_HOLD"
@@ -476,7 +485,7 @@ class Orchestrator:
         agresividad = max(0.0, min(1.0, float(neuro_flujo.get("flujo_neto", 0.0))))
 
         confianza = float(signal_strength)
-        size_kelly = kelly_clasico(max(0.1, confianza), 2.0, 1.0)
+        size_kelly = 0.0 if decision == "hold" or financial["risk_flags"] else kelly_clasico(max(0.1, confianza), 2.0, 1.0)
         size_kelly_adapted = size_kelly * (1.0 - min(1.0, max(0.0, cognitive_load)))
         size_mcx = agresividad
         size_dsx = 1.0 if cortisol_ok else 0.0
@@ -518,6 +527,14 @@ class Orchestrator:
             aex_intent["review_required"] = False
             aex_intent["requiere_autorizacion_explicita"] = False
         # ─── FIN DEL PARCHE ───
+        if decision == "hold" or financial["risk_flags"]:
+            aex_intent["decision"] = "HOLD"
+            aex_intent["decision_canonical"] = "hold"
+            aex_intent["size_final"] = 0.0
+            aex_intent["review_required"] = False
+            aex_intent["requiere_autorizacion_explicita"] = False
+            if "analytical_hold_or_risk_flags" not in aex_intent["block_reasons"]:
+                aex_intent["block_reasons"].append("analytical_hold_or_risk_flags")
         aex_intent["requested_signal"] = decision
         # AEX only receives a review intent. This path never calls generar_orden/execute_order.
         cognitive["operational_policy"]["fex_report_status"] = (
@@ -646,8 +663,8 @@ class Orchestrator:
                     "guards": _dictamen.get("guards", {}),
                 },
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            cognitive["operational_policy"]["snapshot_error"] = type(exc).__name__
         state = CathedralState(
             int(time.time()),
             decision,

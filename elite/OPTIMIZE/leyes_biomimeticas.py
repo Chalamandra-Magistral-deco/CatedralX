@@ -78,3 +78,42 @@ def bomba_corazon(demanda: float, saturacion: float, *,
         "throttled": bool(sat > 0.7),
         "throttle_factor": 1.0 - 0.6 * sat,
     }
+
+import math as _math
+
+def _numero_finito(nombre, valor):
+    if isinstance(valor, bool):
+        raise ValueError(f"{nombre} debe ser finito")
+    numero = float(valor)
+    if not _math.isfinite(numero):
+        raise ValueError(f"{nombre} debe ser finito")
+    return numero
+
+def caudal_requerido_mL_min(corriente_A, concentracion_reactivo_M, utilizacion):
+    corriente = abs(_numero_finito("corriente_A", corriente_A))
+    concentracion = _numero_finito("concentracion_reactivo_M", concentracion_reactivo_M)
+    uso = _numero_finito("utilizacion", utilizacion)
+    if concentracion <= 0.0 or not 0.0 < uso <= 1.0:
+        raise ValueError("concentración positiva y utilización en (0, 1]")
+    return float(corriente / (96485.0 * concentracion * uso) * 60000.0)
+
+def corriente_maxima_por_caudal_A(caudal_mL_min, concentracion_reactivo_M, utilizacion):
+    caudal = _numero_finito("caudal_mL_min", caudal_mL_min)
+    concentracion = _numero_finito("concentracion_reactivo_M", concentracion_reactivo_M)
+    uso = _numero_finito("utilizacion", utilizacion)
+    if caudal < 0.0 or concentracion <= 0.0 or not 0.0 < uso <= 1.0:
+        raise ValueError("caudal >= 0, concentración positiva y utilización en (0, 1]")
+    return float(caudal / 60000.0 * 96485.0 * concentracion * uso)
+
+def caudal_maximo_poiseuille_mL_min(dp_max_Pa, radio_m, viscosidad_Pa_s, longitud_m):
+    return float(caudal_poiseuille(dp_max_Pa, radio_m, viscosidad_Pa_s, longitud_m) * 60000000.0)
+
+def delta_p_poiseuille_Pa(caudal_mL_min, radio_m, viscosidad_Pa_s, longitud_m):
+    caudal = _numero_finito("caudal_mL_min", caudal_mL_min)
+    radio = _numero_finito("radio_m", radio_m)
+    viscosidad = _numero_finito("viscosidad_Pa_s", viscosidad_Pa_s)
+    longitud = _numero_finito("longitud_m", longitud_m)
+    if caudal < 0.0 or radio <= 0.0 or viscosidad <= 0.0 or longitud <= 0.0:
+        raise ValueError("parámetros Poiseuille inválidos")
+    return float(8.0 * viscosidad * longitud * (caudal / 60000000.0)
+                 / (_math.pi * radio**4))
