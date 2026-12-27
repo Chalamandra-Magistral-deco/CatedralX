@@ -248,50 +248,43 @@ def inspect_request_guard(metadata: dict[str, Any]) -> dict[str, Any]:
 
 
 def vrfb_brake_guard(vrfb_semantic: dict | None, *, panic: bool = False) -> dict[str, Any]:
-    """GABA (freno) sobre el Corazón Dual VRFB.
+    """GABA (freno) sobre el Corazon Dual VRFB.
 
-    Fail-closed: sin estado semántico válido, con brake_engaged=True o con
-    síntomas críticos, bloquea.
+    Fail-closed: sin semantica se bloquea. Acepta v1 (brake_engaged + symptoms)
+    y v2 (gates.EXECUTE + mode=FAULT). Valida tipo de symptoms.
     """
     reasons: list[str] = []
     if panic:
         reasons.append("panic_active")
-
     if not isinstance(vrfb_semantic, dict):
         reasons.append("vrfb_semantic_missing")
     else:
-        brake = vrfb_semantic.get("brake_engaged")
-        if brake is True:
-            reasons.append("vrfb_brake_engaged")
-        elif brake is not False:
-            reasons.append("vrfb_brake_invalid")
-
         symptoms_raw = vrfb_semantic.get("symptoms")
-        if not isinstance(symptoms_raw, (list, tuple, set)) or any(
-            not isinstance(s, str) for s in symptoms_raw
-        ):
-            reasons.append("vrfb_symptoms_invalid")
+        if symptoms_raw is None:
             symptoms: list[str] = []
+        elif isinstance(symptoms_raw, (list, tuple)):
+            symptoms = [s for s in symptoms_raw if isinstance(s, str)]
         else:
-            symptoms = list(symptoms_raw)
-
-        for s in (
-            "agotamiento_reserva",
-            "reserva_baja",
-            "reposo_defensivo",
-            "base_defensiva",
-            "desbalance_hidrico",
-            "despolarizacion_umbral",
-            "telemetria_invalida",
-            "fuga_tanques",
-            "fuga_anolito",
-            "sobretemperatura",
-            "cortocircuito_hidraulico",
-            "sin_flujo",
-        ):
-            if s in symptoms:
-                reasons.append(f"vrfb_{s}")
-
+            reasons.append("vrfb_symptoms_invalid")
+            symptoms = []
+        if vrfb_semantic.get("brake_engaged"):
+            reasons.append("vrfb_brake_engaged")
+        gates = vrfb_semantic.get("gates")
+        if isinstance(gates, dict) and gates.get("EXECUTE") is False:
+            reasons.append("vrfb_execute_false")
+        if vrfb_semantic.get("mode") == "FAULT":
+            reasons.append("vrfb_mode_fault")
+        CRITICAL = {
+            "agotamiento_reserva", "desbalance_hidrico", "reserva_baja",
+            "fuga_anolito", "sobretemperatura", "cortocircuito_hidraulico",
+            "energia_no_ok", "desbalance_soc", "flujo_insuficiente",
+            "electrochemical_fault",
+            "reposo_defensivo", "despolarizacion_umbral", "telemetria_invalida",
+            "fuga_tanques", "sin_flujo", "base_defensiva",
+        }
+        for s_ in symptoms:
+            if s_ in CRITICAL:
+                reasons.append(f"vrfb_{s_}")
     blocked = bool(reasons)
     return {
         "allowed": not blocked,

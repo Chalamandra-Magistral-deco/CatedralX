@@ -110,6 +110,7 @@ class Orchestrator:
         self._regime_history: list[str] = []
         self._decision_history: list[str] = []
         self.hamiltonian_engine = HamiltonianEngine()
+        self._ultimo_ciclo_ts: float | None = None
         self.bateria_vrfb = BateriaVanadioReal(
             tank_hal=MockVRFBTankHAL() if tank_hal is None else tank_hal
         )
@@ -291,6 +292,20 @@ class Orchestrator:
         
         # --- CORAZÓN VRFB (Batería de Vanadio) ---
         # La batería se recarga/descarga con la química del ciclo
+        # H63_CORRIENTE_DERIVADA
+        import time as _t63
+        _ahora = _t63.monotonic()
+        _dt_s = 0.0 if self._ultimo_ciclo_ts is None else max(
+            0.0, min(_ahora - self._ultimo_ciclo_ts, 3600.0))
+        self._ultimo_ciclo_ts = _ahora
+        _sig = str((financial or {}).get('signal', 'hold')).lower()
+        _str = float((financial or {}).get(
+            'signal_strength', (financial or {}).get('confianza', 0.0)) or 0.0)
+        _str = max(0.0, min(1.0, _str))
+        if _sig in ('buy', 'sell') and _dt_s > 0.0:
+            _corriente_A = -abs(self.bateria_vrfb.corriente_max_A) * 0.1 * _str
+        else:
+            _corriente_A = 0.0
         self.bateria_vrfb.inyectar_electrolitos(
             dopamina=estado_hormonal.get('dopamina_D', 0.5),
             cortisol=estado_hormonal.get('cortisol_C', 0.3),
@@ -301,13 +316,28 @@ class Orchestrator:
             sodio_out=estado_hormonal.get('sodio_out'),
             potasio_in=estado_hormonal.get('potasio_in'),
             sodio_in=estado_hormonal.get('sodio_in'),
+            corriente_A=_corriente_A,
+            dt_s=_dt_s,
         )
         estado_bateria = self.bateria_vrfb.estado_bateria(reserva_externa=operational_reserve_ok())
+        # FASE 6: exponer variables de tiempo para time_triad
         try:
-            from OPTIMIZE.vrfb_semantic import build_semantic_state as _build_vrfb_sem
-            vrfb_semantic = _build_vrfb_sem(estado_bateria)
+            estado_bateria["market_phase"] = (financial or {}).get("regime", "INDEFINIDO")
+            _score_an = float((financial or {}).get("anarmonico_score", 0.0) or 0.0)
+            estado_bateria["geometry"] = "ELIPTICO" if _score_an > 0.6 else "HIPERBOLICO"
+            estado_bateria["senal_lateral"] = (financial or {}).get("combined_signal", "hold")
+            estado_bateria["free_energy"] = float(fe or 0.0)
         except Exception:
-            vrfb_semantic = None
+            pass
+        try:
+            from OPTIMIZE.vrfb_semantic import build_semantic_state_v2 as _build_vrfb_sem_v2
+            vrfb_semantic = _build_vrfb_sem_v2(estado_bateria, hormonas=estado_hormonal)
+        except Exception:
+            try:
+                from OPTIMIZE.vrfb_semantic import build_semantic_state as _build_vrfb_sem
+                vrfb_semantic = _build_vrfb_sem(estado_bateria)
+            except Exception:
+                vrfb_semantic = None
         vrfb_guard = vrfb_brake_guard(vrfb_semantic)
         if vrfb_guard["blocked"]:
             financial["risk_flags"] = list(financial.get("risk_flags", []))

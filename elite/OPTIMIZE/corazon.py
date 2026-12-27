@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from OPTIMIZE.homeostasis import BateriaVanadioReal
-from OPTIMIZE.vrfb_semantic import build_semantic_state
+from OPTIMIZE.vrfb_semantic import build_semantic_state_v2
 from OPTIMIZE.leyes_biomimeticas import bomba_corazon
 
 
@@ -34,7 +34,7 @@ class CorazonBiomimetico:
 
     def latido(self, saturacion: float = 0.0) -> dict[str, Any]:
         estado = self.bateria.estado_bateria()
-        semantic = build_semantic_state(estado, hormonas=None)
+        semantic = build_semantic_state_v2(estado, hormonas=None)
         poiseuille = bomba_corazon(
             demanda=1.0 - saturacion,
             saturacion=saturacion,

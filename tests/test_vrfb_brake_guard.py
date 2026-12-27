@@ -45,3 +45,40 @@ def test_brake_guard_sintomas_semanticos_bloquean_sin_flag():
         g = vrfb_brake_guard({"brake_engaged": False, "symptoms": [symptom]})
         assert g["blocked"] is True
         assert f"vrfb_{symptom}" in g["reasons"]
+
+
+# --- v2: gates.EXECUTE ---
+def test_v2_execute_false_blocks():
+    g = vrfb_brake_guard({
+        "schema": "vrfb_semantic_v2",
+        "mode": "DISCHARGE",
+        "brake_engaged": False,
+        "gates": {"EXECUTE": False, "energia_ok": True},
+        "symptoms": [],
+    })
+    assert g["blocked"] is True
+    assert "vrfb_execute_false" in g["reasons"]
+
+
+def test_v2_mode_fault_blocks():
+    g = vrfb_brake_guard({
+        "schema": "vrfb_semantic_v2",
+        "mode": "FAULT",
+        "brake_engaged": False,
+        "gates": {"EXECUTE": True},
+        "symptoms": [],
+    })
+    assert g["blocked"] is True
+    assert "vrfb_mode_fault" in g["reasons"]
+
+
+def test_v2_execute_true_allows():
+    g = vrfb_brake_guard({
+        "schema": "vrfb_semantic_v2",
+        "mode": "DISCHARGE",
+        "brake_engaged": False,
+        "gates": {"EXECUTE": True},
+        "symptoms": [],
+    })
+    assert g["blocked"] is False
+    assert g["allowed"] is True

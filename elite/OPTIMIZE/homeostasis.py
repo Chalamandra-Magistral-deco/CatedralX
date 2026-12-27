@@ -261,6 +261,9 @@ class BateriaVanadioReal:
         self.tiempo_operacion_s = 0.0
         self.ultimo_paso = None
         self.transacciones = {}
+        self._fault_flag = False
+        # H60: replay transacciones desde JSONL para idempotencia cross-restart
+        self._replay_transacciones_from_jsonl()
         self.perdida = 0.0
         self.tank_hal = tank_hal
         if reloj is not None and not callable(reloj):
@@ -356,9 +359,115 @@ class BateriaVanadioReal:
     def detener_tanques(self):
         return self.comandar_tanques(emergency_isolate=True)
 
+    def _replay_transacciones_from_jsonl(self):
+        """H60: reconstruye self.transacciones desde el JSONL persistido."""
+        import json as _json
+        try:
+            path = self._event_path()
+            if not path.exists():
+                return
+            with path.open("r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        ev = _json.loads(line)
+                    except Exception:
+                        continue
+                    txid = ev.get("transaction_id")
+                    if not txid:
+                        continue
+                    if txid in self.transacciones:
+                        continue
+                    huella = (
+                        "replay",
+                        float(ev.get("current_A", 0.0)),
+                        float(ev.get("dt_s", 0.0)),
+                    )
+                    self.transacciones[txid] = (huella, ev)
+        except Exception:
+            pass
+
+    def _recibo_si_duplicada(self, transaction_id, huella):
+        if transaction_id is None or transaction_id not in self.transacciones:
+            return None
+        huella_previa, recibo_previo = self.transacciones[transaction_id]
+        replay_compatible = (
+            isinstance(huella_previa, tuple)
+            and len(huella_previa) == 3
+            and huella_previa[0] == "replay"
+            and isinstance(huella, tuple)
+            and len(huella) >= 3
+            and huella[1] == huella_previa[1]
+            and huella[2] == huella_previa[2]
+        )
+        if huella_previa != huella and not replay_compatible:
+            raise ValueError("transaction_id duplicado con parámetros distintos")
+        recibo = dict(recibo_previo)
+        recibo["duplicada"] = True
+        return recibo
+
+    @staticmethod
+    def _event_path():
+        import os
+        from pathlib import Path as _P
+        configured = os.getenv('CATEDRALX_VRFB_EVENT_PATH')
+        if configured:
+            return _P(configured).expanduser().resolve()
+        try:
+            from OPTIMIZE.state_paths import canonical_state_path
+            return canonical_state_path().with_suffix('.vrfb_events.jsonl')
+        except Exception:
+            return _P.home() / '.local' / 'state' / 'chalamandra' / 'catedralx' / 'vrfb_events.jsonl'
+
+    def _persist_vrfb_event(self, paso_dict, old_h, new_h):
+        import os, json, uuid, time, fcntl
+        try:
+            path = self._event_path()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            lock = path.with_name(path.name + '.lock')
+            delta = {}
+            if 'moles_electrones' in paso_dict:
+                xi = float(paso_dict['moles_electrones'])
+                delta = {'V2': +xi, 'V3': -xi, 'V4': -xi, 'V5': +xi}
+            event = {
+                'event_id': uuid.uuid4().hex,
+                'timestamp': time.time(),
+                'source': 'CALCULATED',
+                'current_A': float(paso_dict.get('corriente_aplicada_A', 0.0)),
+                'dt_s': float(paso_dict.get('dt_s', 0.0)),
+                'delta_moles': delta,
+                'energy_delta_J': float(paso_dict.get('energia_absorbida_J', 0.0)),
+                'previous_state_hash': old_h,
+                'new_state_hash': new_h,
+                'validation_status': 'ok' if not paso_dict.get('limitada_por') else 'clamped',
+                'limitada_por': list(paso_dict.get('limitada_por', [])),
+                'transaction_id': paso_dict.get('transaction_id'),
+            }
+            line = json.dumps(event, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+            fd = os.open(str(lock), os.O_CREAT | os.O_RDWR, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX)
+                with path.open('a', encoding='utf-8') as f:
+                    f.write(line + '\n'); f.flush(); os.fsync(f.fileno())
+            finally:
+                try: fcntl.flock(fd, fcntl.LOCK_UN)
+                finally: os.close(fd)
+            return True
+        except Exception:
+            return False
+
+    @staticmethod
+    def _state_hash(moles_dict):
+        import json, hashlib
+        payload = json.dumps(moles_dict, sort_keys=True, separators=(',', ':'), allow_nan=False)
+        return hashlib.sha256(payload.encode('utf-8')).hexdigest()
+
     def paso_electroquimico(self, corriente_A, dt_s, *,
                             flujo_anolito_mL_min=None, flujo_catolito_mL_min=None,
-                            utilizacion_max_flujo=1.0, transaction_id=None):
+                            utilizacion_max_flujo=1.0, transaction_id=None,
+                            huella_transaccion=None):
         corriente_solicitada = _finito(corriente_A, "corriente_A")
         dt = _finito(dt_s, "dt_s")
         utilizacion = _finito(utilizacion_max_flujo, "utilizacion_max_flujo")
@@ -374,14 +483,14 @@ class BateriaVanadioReal:
             flujo_pos = _finito(flujo_catolito_mL_min, "flujo_catolito_mL_min")
             if flujo_neg < 0.0 or flujo_pos < 0.0:
                 raise ValueError("los flujos no pueden ser negativos")
-        huella = (corriente_solicitada, dt, flujo_neg, flujo_pos, utilizacion)
-        if transaction_id is not None and transaction_id in self.transacciones:
-            huella_previa, recibo_previo = self.transacciones[transaction_id]
-            if huella_previa != huella:
-                raise ValueError("transaction_id duplicado con parámetros distintos")
-            recibo = dict(recibo_previo)
-            recibo["duplicada"] = True
-            return recibo
+        huella = (
+            huella_transaccion
+            if huella_transaccion is not None
+            else ("paso", corriente_solicitada, dt, flujo_neg, flujo_pos, utilizacion)
+        )
+        recibo_duplicado = self._recibo_si_duplicada(transaction_id, huella)
+        if recibo_duplicado is not None:
+            return recibo_duplicado
         limitada_por = []
         corriente_limitada = max(-self.corriente_max_A,
                                  min(self.corriente_max_A, corriente_solicitada))
@@ -470,9 +579,116 @@ class BateriaVanadioReal:
         }
         if transaction_id is not None:
             self.transacciones[transaction_id] = (huella, dict(self.ultimo_paso))
+        residuo_v = max(
+            abs(self.ultimo_paso['residuo_conservacion_anolito_mol']),
+            abs(self.ultimo_paso['residuo_conservacion_catolito_mol']),
+        )
+        self._fault_flag = residuo_v > 1e-9
+        _old_h = self._state_hash({'V2': n['V2'] - xi, 'V3': n['V3'] + xi, 'V4': n['VO2'] + xi, 'V5': n['VO2_plus'] - xi})
+        _new_h = self._state_hash({'V2': n['V2'], 'V3': n['V3'], 'V4': n['VO2'], 'V5': n['VO2_plus']})
+        self.ultimo_paso['previous_state_hash'] = _old_h
+        self.ultimo_paso['new_state_hash'] = _new_h
+        self._persist_vrfb_event(self.ultimo_paso, _old_h, _new_h)
         return dict(self.ultimo_paso)
 
+    def _comandar_para_corriente(self, corriente_A, dt_s,
+                                 flujo_anolito_mL_min,
+                                 flujo_catolito_mL_min,
+                                 utilizacion_max_flujo):
+        corriente = _finito(corriente_A, "corriente_A")
+        dt = _finito(dt_s, "dt_s")
+        utilizacion = _finito(utilizacion_max_flujo, "utilizacion_max_flujo")
+        if dt < 0.0:
+            raise ValueError("dt_s no puede ser negativo")
+        if not 0.0 < utilizacion <= 1.0:
+            raise ValueError("utilizacion_max_flujo debe estar en (0, 1]")
+        if (flujo_anolito_mL_min is None) != (flujo_catolito_mL_min is None):
+            raise ValueError("deben suministrarse ambos flujos o ninguno")
+
+        q_anolito = q_catolito = None
+        if flujo_anolito_mL_min is not None:
+            q_anolito = _finito(flujo_anolito_mL_min, "flujo_anolito_mL_min")
+            q_catolito = _finito(flujo_catolito_mL_min, "flujo_catolito_mL_min")
+            if q_anolito < 0.0 or q_catolito < 0.0:
+                raise ValueError("los flujos no pueden ser negativos")
+
+        if corriente == 0.0 or dt == 0.0:
+            self.comandar_tanques()
+            return 0.0, 0.0
+
+        contactor = "CHARGE" if corriente > 0.0 else "DISCHARGE"
+        ruta = "PERCEIVE" if corriente > 0.0 else "OUTPUT"
+
+        if q_anolito is None:
+            concentraciones = self._concentraciones_M()
+            if corriente > 0.0:
+                c_anolito = concentraciones["V3"]
+                c_catolito = concentraciones["VO2"]
+            else:
+                c_anolito = concentraciones["V2"]
+                c_catolito = concentraciones["VO2_plus"]
+            if min(c_anolito, c_catolito) <= 0.0:
+                self.comandar_tanques()
+                return 0.0, 0.0
+            q_anolito = (
+                60000.0 * abs(corriente)
+                / (self.FARADAY_C_MOL * c_anolito * utilizacion)
+            )
+            q_catolito = (
+                60000.0 * abs(corriente)
+                / (self.FARADAY_C_MOL * c_catolito * utilizacion)
+            )
+
+        try:
+            q_max = _finito(
+                self.tank_hal.read().to_dict().get("q_max_bomba_mL_min"),
+                "q_max_bomba_mL_min",
+            )
+        except (TypeError, ValueError, OverflowError):
+            self.comandar_tanques()
+            return 0.0, 0.0
+        if q_max <= 0.0:
+            self.comandar_tanques()
+            return 0.0, 0.0
+
+        telemetria = self.comandar_tanques(
+            min(100.0, 100.0 * q_anolito / q_max),
+            min(100.0, 100.0 * q_catolito / q_max),
+            ruta=ruta,
+            contactor=contactor,
+        )
+        return (
+            float(telemetria["flow_anolito_mL_min"]),
+            float(telemetria["flow_catolito_mL_min"]),
+        )
+
     def inyectar_electrolitos(self, dopamina, cortisol, serotonina,
+                              volatilidad, gap, *, potasio_out=None,
+                              sodio_out=None, potasio_in=None, sodio_in=None,
+                              corriente_A=None, dt_s=0.0,
+                              flujo_anolito_mL_min=None,
+                              flujo_catolito_mL_min=None,
+                              utilizacion_max_flujo=1.0, transaction_id=None):
+        try:
+            return self._inyectar_electrolitos_impl(
+                dopamina, cortisol, serotonina, volatilidad, gap,
+                potasio_out=potasio_out, sodio_out=sodio_out,
+                potasio_in=potasio_in, sodio_in=sodio_in,
+                corriente_A=corriente_A, dt_s=dt_s,
+                flujo_anolito_mL_min=flujo_anolito_mL_min,
+                flujo_catolito_mL_min=flujo_catolito_mL_min,
+                utilizacion_max_flujo=utilizacion_max_flujo,
+                transaction_id=transaction_id,
+            )
+        except BaseException:
+            if self.tank_hal is not None:
+                try:
+                    self.detener_tanques()
+                except Exception:
+                    pass
+            raise
+
+    def _inyectar_electrolitos_impl(self, dopamina, cortisol, serotonina,
                               volatilidad, gap, *, potasio_out=None,
                               sodio_out=None, potasio_in=None, sodio_in=None,
                               corriente_A=None, dt_s=0.0,
@@ -500,9 +716,36 @@ class BateriaVanadioReal:
             "sodio_in": _concentracion_ionica_mM(
                 sodio_in, "sodio_in", self.iones_mM["sodio_in"]),
         }
+        huella_solicitud = None
+        if transaction_id is not None and (corriente_A is not None or dt > 0.0):
+            huella_solicitud = (
+                "inyectar",
+                0.0 if corriente_A is None else _finito(corriente_A, "corriente_A"),
+                dt,
+                None if flujo_anolito_mL_min is None else _finito(
+                    flujo_anolito_mL_min, "flujo_anolito_mL_min"),
+                None if flujo_catolito_mL_min is None else _finito(
+                    flujo_catolito_mL_min, "flujo_catolito_mL_min"),
+                _finito(utilizacion_max_flujo, "utilizacion_max_flujo"),
+            )
+            recibo_duplicado = self._recibo_si_duplicada(
+                transaction_id, huella_solicitud)
+            if recibo_duplicado is not None:
+                return recibo_duplicado
         tanques = (self.tank_hal.read().to_dict()
                    if self.tank_hal is not None else self.tanques)
-        if corriente_A is not None and flujo_anolito_mL_min is None and tanques:
+        if self.tank_hal is not None and (corriente_A is not None or dt > 0.0):
+            flujo_anolito_mL_min, flujo_catolito_mL_min = (
+                self._comandar_para_corriente(
+                    0.0 if corriente_A is None else corriente_A,
+                    dt,
+                    flujo_anolito_mL_min,
+                    flujo_catolito_mL_min,
+                    utilizacion_max_flujo,
+                )
+            )
+            tanques = self.tanques
+        elif corriente_A is not None and flujo_anolito_mL_min is None and tanques:
             flujo_anolito_mL_min = tanques.get("flow_anolito_mL_min")
             flujo_catolito_mL_min = tanques.get("flow_catolito_mL_min")
         self.dopamina = dop
@@ -519,7 +762,8 @@ class BateriaVanadioReal:
                 flujo_anolito_mL_min=flujo_anolito_mL_min,
                 flujo_catolito_mL_min=flujo_catolito_mL_min,
                 utilizacion_max_flujo=utilizacion_max_flujo,
-                transaction_id=transaction_id)
+                transaction_id=transaction_id,
+                  huella_transaccion=huella_solicitud)
         return None
 
     def estado_bateria(self, reserva_externa=None):
@@ -530,17 +774,53 @@ class BateriaVanadioReal:
              "serotonina_S": self.serotonina, **self.iones_mM},
             {"volatilidad": self.volatilidad, "gap": self.gap})
         soc_neg, soc_pos = self._soc()
+        delta_soc = soc_neg - soc_pos
+        if self._fault_flag:
+            _modo_electroq = 'FAULT'
+        else:
+            _ult = self.ultimo_paso or {}
+            _I_ap = float(_ult.get('corriente_aplicada_A', 0.0) or 0.0)
+            if not _ult:
+                _modo_electroq = 'IDLE'
+            elif _I_ap > 0.0:
+                _modo_electroq = 'CHARGE'
+            elif _I_ap < 0.0:
+                _modo_electroq = 'DISCHARGE'
+            else:
+                _modo_electroq = 'IDLE'
+        _V_t = float(self.voltaje_terminal)
+        _I_last = float((self.ultimo_paso or {}).get('corriente_aplicada_A', 0.0) or 0.0)
+        _P_celda = _V_t * _I_last
+        # H58: P_bomba desde Q y ΔP del HAL (η_bomba configurable)
+        _tq = self.tanques or {}
+        _q_neg_L_s = float(_tq.get("flow_anolito_mL_min", 0.0) or 0.0) / 60000.0
+        _q_pos_L_s = float(_tq.get("flow_catolito_mL_min", 0.0) or 0.0) / 60000.0
+        _dp_Pa = float(_tq.get("delta_p_kPa", 0.0) or 0.0) * 1000.0
+        import os as _os_h58
+        _eta_b = float(_os_h58.getenv("CATEDRALX_VRFB_PUMP_EFFICIENCY", "0.65"))
+        _P_bomba_calc = (_q_neg_L_s + _q_pos_L_s) * _dp_Pa / max(_eta_b, 1e-6)
+        _P_bomba = _P_bomba_calc
+        _P_neta = _P_celda - _P_bomba
+        _rebalanceo_req = abs(delta_soc) > 0.10
         reserva_ok = soc_neg > self.soc_min and soc_pos > self.soc_min
         if reserva_externa is not None:
             reserva_ok = reserva_ok and reserva_externa is True
-        energia_ok = bool(modo["operaciones_permitidas"] and reserva_ok)
+        energia_ok = bool(
+            modo["operaciones_permitidas"]
+            and reserva_ok
+            and not self._fault_flag
+            and abs(delta_soc) <= 0.10
+        )
         return {
             "arquitectura": {
-                "tanque_catolito_propietario": "Agents",
-                "tanque_catolito_origen": "Agents/task_contracts.py",
+                "celda_unica": "REASON",
                 "celda": "REASON",
-                "tanque_anolito_propietario": "OPTIMIZE",
-                "flujo": "Agents/Catolito -> PERCEIVE -> REASON -> OPTIMIZE/Anolito -> Agents",
+                "tanques": {
+                    "anolito": "OPTIMIZE/homeostasis (BateriaVanadioReal)",
+                    "catolito": "OPTIMIZE/homeostasis (BateriaVanadioReal)",
+                },
+                "flujo": "modo (DISCHARGE|CHARGE|IDLE|FAULT) sobre celda unica",
+                "nota_canon": "modo != tanque; tanques son variables electroquimicas",
             },
             "anolito": dict(self.anolito),
             "catolito": dict(self.catolito),
@@ -550,6 +830,12 @@ class BateriaVanadioReal:
             "soc_anolito": soc_neg,
             "soc_catolito": soc_pos,
             "soc": min(soc_neg, soc_pos),
+            "delta_SOC": round(delta_soc, 6),
+            "modo_electroquimico": _modo_electroq,
+            "P_celda_W": round(_P_celda, 6),
+            "P_bomba_W": round(_P_bomba, 6),
+            "P_neta_W": round(_P_neta, 6),
+            "rebalanceo": {"requested": _rebalanceo_req, "reason": "delta_SOC_gt_0.10" if _rebalanceo_req else None},
             "reserva_ok": reserva_ok,
             "potencial_celda": round(self.potencial_celda, 6),
             "voltaje_ocv_V": self.potencial_celda,
@@ -571,8 +857,8 @@ class BateriaVanadioReal:
             "ejecucion": energia_ok,
             "orders_allowed": modo["orders_allowed"],
             "corazon": {
-                "anolito_rol": "OPTIMIZE: respuesta procesada y retorno",
-                "catolito_rol": "Agents: cambio externo validado e inyeccion",
+                "modo_electroquimico": _modo_electroq,
+                "nota_canon": "modo != tanque; rol por modo, no por repo",
                 "V2_reducido": self.anolito["V2"],
                 "V3_oxidado": self.anolito["V3"],
                 "V4_reducido_VO2": self.catolito["VO2"],

@@ -170,3 +170,112 @@ def build_semantic_state(
         "symptoms": symptoms,
         "hormonas_echo": hormonas_echo,
     }
+
+
+def build_semantic_state_v2(estado_bateria: dict, hormonas: dict | None = None) -> dict:
+    """Canon: modo != tanque. Modes: DISCHARGE / CHARGE / IDLE / FAULT."""
+    soc_neg = float(estado_bateria.get("soc_anolito", 0.0) or 0.0)
+    soc_pos = float(estado_bateria.get("soc_catolito", 0.0) or 0.0)
+    delta_soc = float(estado_bateria.get("delta_SOC", soc_neg - soc_pos) or 0.0)
+    ultimo = estado_bateria.get("ultimo_paso") or {}
+    I_A = float(ultimo.get("corriente_aplicada_A", 0.0) or 0.0)
+
+    mode = estado_bateria.get("modo_electroquimico", "IDLE")
+    if mode not in ("DISCHARGE", "CHARGE", "IDLE", "FAULT"):
+        mode = "IDLE"
+
+    tanques = estado_bateria.get("tanques") or {}
+    Q_neg = float(tanques.get("flow_anolito_mL_min", 0.0) or 0.0)
+    Q_pos = float(tanques.get("flow_catolito_mL_min", 0.0) or 0.0)
+    dP_kPa = float(tanques.get("delta_p_kPa", 0.0) or 0.0)
+
+    energia_ok = bool(estado_bateria.get("energia_ok", False))
+    balance_ok = abs(delta_soc) < 0.10
+    flow_ok = True if (Q_neg == 0.0 and Q_pos == 0.0 and I_A == 0.0) else min(Q_neg, Q_pos) > 0.0
+    integrity_ok = mode != "FAULT"
+    authorization_ok = (
+        estado_bateria.get("authorization_ok") is True
+        or estado_bateria.get("ejecucion") is True
+    )
+
+    EXECUTE = (energia_ok and balance_ok and flow_ok and integrity_ok and authorization_ok and mode != "FAULT")
+
+    symptoms = []
+    if not energia_ok: symptoms.append("energia_no_ok")
+    if not balance_ok: symptoms.append("desbalance_soc")
+    if not flow_ok: symptoms.append("flujo_insuficiente")
+    if mode == "FAULT": symptoms.append("electrochemical_fault")
+
+    brake_engaged = (
+        (not energia_ok)
+        or (mode == "FAULT")
+        or not balance_ok
+        or not flow_ok
+    )
+
+    return {
+        "schema": "vrfb_semantic_v2",
+        "mode": mode,
+        "electrochem": {
+            "SOC_neg": round(soc_neg, 4), "SOC_pos": round(soc_pos, 4),
+            "delta_SOC": round(delta_soc, 4),
+            "OCV_V": round(float(estado_bateria.get("voltaje_ocv_V", 0.0) or 0.0), 4),
+            "V_terminal_V": round(float(estado_bateria.get("voltaje_terminal_V", 0.0) or 0.0), 4),
+            "I_A": round(I_A, 4),
+            "Q_neg_mL_min": round(Q_neg, 3), "Q_pos_mL_min": round(Q_pos, 3),
+            "delta_P_kPa": round(dP_kPa, 3),
+            "T_C": round(float(estado_bateria.get("temperatura_c", 25.0) or 25.0), 2),
+        },
+        "power": {
+            "P_celda_W": round(float(estado_bateria.get("P_celda_W", 0.0) or 0.0), 4),
+            "P_bomba_W": round(float(estado_bateria.get("P_bomba_W", 0.0) or 0.0), 4),
+            "P_neta_W": round(float(estado_bateria.get("P_neta_W", 0.0) or 0.0), 4),
+        },
+        "gates": {
+            "energia_ok": energia_ok, "balance_ok": balance_ok, "flow_ok": flow_ok,
+            "integrity_ok": integrity_ok, "authorization_ok": authorization_ok,
+            "EXECUTE": EXECUTE,
+        },
+        "rebalanceo": dict(estado_bateria.get("rebalanceo", {"requested": False, "reason": None})),
+        "symptoms": symptoms,
+        "brake_engaged": brake_engaged,
+        "hormonas_echo": dict(hormonas or {}),
+        "time_triad": {
+            "pasado": {
+                "module": "MSX/cycle_manifest + state_paths.snapshot_hormonas",
+                "hormones": ("glutamato_E", "cortisol_C"),
+                "organ": "Sagrario",
+                "role": "consolidacion_memoria",
+                "glutamato_E": float((hormonas or {}).get("glutamato_E", 0.5)),
+                "cortisol_C": float((hormonas or {}).get("cortisol_C", 0.3)),
+            },
+            "presente": {
+                "module": "REASON/orchestrator + DSX/DEFENSE/guards",
+                "hormones": ("noradrenalina_N", "serotonina_S"),
+                "organ": "Corteza + Muro",
+                "role": "decision_presente",
+                "noradrenalina_N": float((hormonas or {}).get("noradrenalina_N", 0.3)),
+                "serotonina_S": float((hormonas or {}).get("serotonina_S", 0.5)),
+                "market_phase": (estado_bateria.get("market_phase") or "INDEFINIDO"),
+                "geometry": (estado_bateria.get("geometry") or "HIPERBOLICO"),
+                "senal_lateral": (estado_bateria.get("senal_lateral") or "hold"),
+            },
+            "futuro": {
+                "module": "REASON/free_energy.py",
+                "hormones": ("dopamina_D", "error_prediccion"),
+                "organ": "Nave",
+                "role": "proyeccion_prediccion",
+                "dopamina_D": float((hormonas or {}).get("dopamina_D", 0.5)),
+                "error_prediccion": float(estado_bateria.get("free_energy", 0.0) or 0.0),
+            },
+            "cycle": "PASADO -> PRESENTE -> FUTURO -> PASADO",
+        },
+        "metabolic_ring": {
+            "gaba_G":        {"organ": "DSX",     "role": "inhibicion_calma",      "value": float((hormonas or {}).get("gaba_G", 0.4))},
+            "glutamato_E":   {"organ": "EXTRA",   "role": "excitacion_plasticidad", "value": float((hormonas or {}).get("glutamato_E", 0.5))},
+            "serotonina_S":  {"organ": "MCX",     "role": "animo_homeostasis",      "value": float((hormonas or {}).get("serotonina_S", 0.5))},
+            "dopamina_D":    {"organ": "AEX",     "role": "motivacion_foco",        "value": float((hormonas or {}).get("dopamina_D", 0.5))},
+            "noradrenalina_N": {"organ": "RSX",   "role": "alerta_activacion",      "value": float((hormonas or {}).get("noradrenalina_N", 0.3))},
+            "cortisol_C":    {"organ": "SISTEMA", "role": "estres_adaptacion",      "value": float((hormonas or {}).get("cortisol_C", 0.3))},
+        },
+    }

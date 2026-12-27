@@ -95,11 +95,11 @@ def test_live_processor_reloads_verified_external_change(tmp_path):
 
 def test_battery_architecture_owners_and_roles():
     state = BateriaVanadioReal().estado_bateria()
-    assert state["arquitectura"]["tanque_catolito_propietario"] == "Agents"
-    assert state["arquitectura"]["tanque_anolito_propietario"] == "OPTIMIZE"
+    assert state["arquitectura"]["celda_unica"] == "REASON"
+    assert "tanques" in state["arquitectura"]
     assert state["arquitectura"]["celda"] == "REASON"
-    assert state["corazon"]["catolito_rol"].startswith("Agents:")
-    assert state["corazon"]["anolito_rol"].startswith("OPTIMIZE:")
+    assert "modo_electroquimico" in state["corazon"]
+    assert state["corazon"].get("nota_canon", "").startswith("modo != tanque")
 
 
 def test_leyes_caudal_y_poiseuille_son_inversas():
