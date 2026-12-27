@@ -14,6 +14,7 @@ from DSX.DEFENSE.guards import (
     cognitive_execution_guard,
     final_execution_guard,
     verificar_autorizacion_ejecucion,
+    vrfb_brake_guard,
 )
 from FEX.FEEDBACK.feedback_loop import resumir_memoria_decisiones
 from PERCEIVE.api_pulse import validate_snapshot_payload
@@ -299,6 +300,24 @@ class Orchestrator:
             sodio_in=estado_hormonal.get('sodio_in'),
         )
         estado_bateria = self.bateria_vrfb.estado_bateria(reserva_externa=operational_reserve_ok())
+        try:
+            from OPTIMIZE.vrfb_semantic import build_semantic_state as _build_vrfb_sem
+            vrfb_semantic = _build_vrfb_sem(estado_bateria)
+        except Exception:
+            vrfb_semantic = None
+        vrfb_guard = vrfb_brake_guard(vrfb_semantic)
+        if vrfb_guard["blocked"]:
+            financial["risk_flags"] = list(financial.get("risk_flags", []))
+            for _flag in ["vrfb_brake_guard_blocked", *vrfb_guard["reasons"]]:
+                if _flag not in financial["risk_flags"]:
+                    financial["risk_flags"].append(_flag)
+            financial["signal"] = "hold"
+            financial["combined_signal"] = "lateral"
+            financial["regime"] = "VRFB_BRAKE_HOLD"
+            financial["signal_strength"] = 0.0
+            financial["decision_reason"] = (
+                "Bloqueo por freno VRFB: " + ", ".join(vrfb_guard["reasons"]) + "."
+            )
         
         # SI EL CORAZÓN DICE QUE NO HAY ENERGÍA, FORZAMOS HOLD
         if not estado_bateria.get("energia_ok", False):
@@ -470,11 +489,6 @@ class Orchestrator:
         dsx_signature_valid = verificar_autorizacion_ejecucion(
             dsx_final, intent_context, current,
         )
-        aex_risk_flags = list(financial.get("risk_flags", []))
-        if dsx_final["blocked"]:
-            aex_risk_flags.append("dsx_final_gate_blocked")
-        if not dsx_signature_valid:
-            aex_risk_flags.append("dsx_authorization_invalid_or_expired")
         # Review-only handoff is always HOLD with zero size; preserve the analytical
         # signal separately so it cannot be mistaken for an actionable order.
         # ─── INTEGRACIÓN DEL OPERADOR BIOLÓGICO (AEX) ───
@@ -570,14 +584,20 @@ class Orchestrator:
             "memoria_status": "process_local_not_persistent",
         }
 
+        decisiones_permitidas = (
+            not panic_active
+            and not dsx_final["blocked"]
+            and bool(dsx_signature_valid)
+            and not vrfb_guard["blocked"]
+        )
         decisions: list[dict[str, Any]] = []
-        if decision == "buy" and not financial["risk_flags"]:
+        if decision == "buy" and not financial["risk_flags"] and decisiones_permitidas:
             decisions = [{
                 "accion": "COMPRAR",
                 "confianza": signal_strength,
                 "modo": "ANALISIS_FINANCIERO",
             }]
-        elif decision == "sell" and not financial["risk_flags"]:
+        elif decision == "sell" and not financial["risk_flags"] and decisiones_permitidas:
             decisions = [{
                 "accion": "VENDER",
                 "confianza": signal_strength,
@@ -588,11 +608,11 @@ class Orchestrator:
         cognitive["flujo_neural"] = neuro_flujo
         
         cognitive["estado_bateria_vrfb"] = estado_bateria
-        try:
-            from OPTIMIZE.vrfb_semantic import build_semantic_state as _build_vrfb_sem
-            cognitive["vrfb_semantic"] = _build_vrfb_sem(estado_bateria)
-        except Exception:
-            cognitive["vrfb_semantic"] = None
+        cognitive["vrfb_semantic"] = vrfb_semantic
+        cognitive["operational_policy"]["vrfb_brake_guard"] = vrfb_guard
+        cognitive["operational_policy"]["vrfb_tank_telemetry_present"] = bool(
+            estado_bateria.get("tanques")
+        )
         cognitive["sensores_biologicos"] = {
             "trpv1_dolor": float(entrada.trpv1_dolor),
             "bdnf_plasticidad": float(entrada.bdnf_plasticidad),

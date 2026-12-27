@@ -238,10 +238,17 @@ def test_reasoning_decision_risk_and_feedback_share_one_signal_contract(
     assert financial["orders_created"] is False
     assert financial["orders_executed"] is False
 
-    if canonical in {"buy", "sell"} and not financial["risk_flags"]:
+    policy = state.cognicion["operational_policy"]
+    accion_permitida = (
+        not policy["dsx_final_gate"]["blocked"]
+        and policy["dsx_signature_valid"]
+        and not policy["vrfb_brake_guard"]["blocked"]
+    )
+    if canonical in {"buy", "sell"} and not financial["risk_flags"] and accion_permitida:
         assert state.decisiones
         action_label = state.decisiones[0]["accion"]
     else:
+        assert state.decisiones == []
         action_label = "ESPERAR"
 
     intent = preparar_intencion(
@@ -249,7 +256,7 @@ def test_reasoning_decision_risk_and_feedback_share_one_signal_contract(
         state.confianza,
         risk_flags=financial["risk_flags"],
     )
-    assert intent["decision"] == canonical
+    assert intent["decision"] == (canonical if action_label != "ESPERAR" else "hold")
     assert _safe_signal({"decision": action_label}) == canonical
     assert intent["trading_enabled"] is False
     assert intent["orders_created"] is False
