@@ -40,9 +40,28 @@ def test_vrfb_energy_gate_separates_orders_authorization():
     bateria = BateriaVanadioReal()
     bateria.inyectar_electrolitos(0.2159, 0.3916, 0.5, 0.01, 0.0)
     normal = bateria.estado_bateria()
+    assert normal["seguridad_operativa_ok"] is True
+    assert normal["energia_modelada"] is False
+    assert normal["energia_disponible"] is None
     assert normal["energia_ok"] is True
+    assert normal["ejecucion"] is False
+    assert normal["authorization_ok"] is False
     assert normal["orders_allowed"] is False
+
+    sin_reserva = bateria.estado_bateria(reserva_externa=False)
+    assert sin_reserva["seguridad_operativa_ok"] is True
+    assert sin_reserva["reserva_ok"] is False
+    assert sin_reserva["energia_ok"] is False
+    assert sin_reserva["ejecucion"] is False
+    assert sin_reserva["authorization_ok"] is False
+    assert sin_reserva["orders_allowed"] is False
+
     bateria.inyectar_electrolitos(0.2159, 0.8, 0.5, 0.01, 0.0)
     defensivo = bateria.estado_bateria()
+    assert defensivo["seguridad_operativa_ok"] is False
+    assert defensivo["energia_modelada"] is False
+    assert defensivo["energia_disponible"] is None
     assert defensivo["energia_ok"] is False
+    assert defensivo["ejecucion"] is False
+    assert defensivo["authorization_ok"] is False
     assert defensivo["orders_allowed"] is False

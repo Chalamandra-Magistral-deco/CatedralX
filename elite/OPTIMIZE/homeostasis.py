@@ -1,8 +1,8 @@
-"""Homeostasis Metabólica (Batería Redox VRFB).
+"""Homeostasis Metabólica (modelo biomimético VRFB).
 
-Implementa las fórmulas de Nernst (Anolito/Catolito) y Goldman-Hodgkin-Katz
-(Potencial de Membrana). Regula el equilibrio biofísico del organismo,
-calculando la energía disponible y los umbrales de seguridad.
+Implementa cálculos de potencial y umbrales de seguridad. El estado actual
+no calcula energía almacenada ni capacidad electroquímica disponible: esa
+medición requiere parámetros y balances que todavía no están modelados.
 """
 from __future__ import annotations
 import math
@@ -853,8 +853,16 @@ class BateriaVanadioReal:
             "ghk_membrana_mV": modo["ghk_membrana_mV"],
             "agresividad_base": modo["agresividad_base"],
             "umbral_minimo": modo["umbral_minimo"],
+            # Seguridad operativa y gate energetico son compuertas distintas.
+            "seguridad_operativa_ok": modo["operaciones_permitidas"],
+            # energia_neta_J si esta modelada; la energia disponible almacenada no.
+            "energia_modelada": False,
+            "energia_disponible": None,
+            # Alias heredado estricto: seguridad + reserva + sin FAULT + balance SOC.
             "energia_ok": energia_ok,
-            "ejecucion": energia_ok,
+            # estado_bateria describe estado; no autoriza ejecucion.
+            "ejecucion": False,
+            "authorization_ok": False,
             "orders_allowed": modo["orders_allowed"],
             "corazon": {
                 "modo_electroquimico": _modo_electroq,
