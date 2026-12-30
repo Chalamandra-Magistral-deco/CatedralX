@@ -10,12 +10,22 @@ from typing import Any
 import numpy as np
 
 def _bounded(value: Any, name: str, default: float) -> float:
+    if isinstance(default, bool):
+        raise ValueError(f"{name} default debe ser finito")
+    try:
+        fallback = float(default)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} default debe ser finito") from exc
+    if not np.isfinite(fallback):
+        raise ValueError(f"{name} default debe ser finito")
+    if isinstance(value, bool):
+        return float(np.clip(fallback, 0.0, 1.0))
     try:
         number = float(value)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError(f"{name} debe ser numérico") from exc
+    except (TypeError, ValueError, OverflowError):
+        return float(np.clip(fallback, 0.0, 1.0))
     if not np.isfinite(number):
-        raise ValueError(f"{name} debe ser finito")
+        return float(np.clip(fallback, 0.0, 1.0))
     return float(np.clip(number, 0.0, 1.0))
 
 # ---------------------------------------------------------------------
