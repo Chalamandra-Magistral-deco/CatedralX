@@ -82,3 +82,33 @@ def test_v2_execute_true_allows():
     })
     assert g["blocked"] is False
     assert g["allowed"] is True
+
+def test_vrfb_brake_guard_rechaza_payloads_malformados():
+    malformados = [
+        {},
+        {"schema": "vrfb_semantic_v2", "gates": {}},
+        {"schema": "vrfb_semantic_v2", "brake_engaged": False, "symptoms": []},
+        {"gates": {"EXECUTE_battery": 0}},
+        {"gates": {"EXECUTE_battery": "false"}},
+        {"gates": {"EXECUTE": 0}},
+        {"brake_engaged": 0, "symptoms": []},
+        {"symptoms": [123]},
+        {"mode": "fault"},
+        {"gates": "invalid"},
+    ]
+    for payload in malformados:
+        g = vrfb_brake_guard(payload)
+        assert g["blocked"] is True, payload
+        assert g["allowed"] is False, payload
+
+    assert vrfb_brake_guard(
+        {"brake_engaged": False, "symptoms": []}
+    )["allowed"] is True
+    assert vrfb_brake_guard({
+        "schema": "vrfb_semantic_v2",
+        "brake_engaged": False,
+        "gates": {"EXECUTE_battery": True},
+        "mode": "NORMAL",
+        "symptoms": [],
+    })["allowed"] is True
+
