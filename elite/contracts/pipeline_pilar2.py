@@ -23,6 +23,23 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _dumps_canonical(doc: Mapping[str, Any]) -> bytes:
+    return json.dumps(
+        doc, sort_keys=True, ensure_ascii=False, allow_nan=False
+    ).encode("utf-8")
+
+
+def _write_once(path: Path, data: bytes) -> None:
+    try:
+        with path.open("xb") as fh:
+            fh.write(data)
+    except FileExistsError:
+        if path.read_bytes() != data:
+            raise FileExistsError(
+                f"Artefacto Pilar 2 write-once ya existe con contenido distinto: {path}"
+            ) from None
+
+
 def _validate_external_root(root: Path) -> Path:
     resolved = root.expanduser().resolve()
     try:
@@ -59,10 +76,10 @@ def run_pilar2_pipeline(
 
     # 1. 01-TARGETS (entrada inmutable)
     target_doc = {"target_id": target_id, "payload": dict(payload)}
-    target_bytes = json.dumps(target_doc, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    target_bytes = _dumps_canonical(target_doc)
     target_hash = _sha256_bytes(target_bytes)
     target_path = dirs[STAGE_TARGETS] / f"{target_id}.json"
-    target_path.write_bytes(target_bytes)
+    _write_once(target_path, target_bytes)
 
     # 2. 02-WORKSPACE (evaluación aislada)
     work_result = processor(target_doc) if processor is not None else {"status": "PASSTHROUGH", "data": dict(payload)}
@@ -71,10 +88,10 @@ def run_pilar2_pipeline(
         "target_sha256": target_hash,
         "workspace_result": work_result,
     }
-    workspace_bytes = json.dumps(workspace_doc, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    workspace_bytes = _dumps_canonical(workspace_doc)
     workspace_hash = _sha256_bytes(workspace_bytes)
     workspace_path = dirs[STAGE_WORKSPACE] / f"{target_id}.json"
-    workspace_path.write_bytes(workspace_bytes)
+    _write_once(workspace_path, workspace_bytes)
 
     # 3. 03-OUTPUT (salida fail-closed)
     output_doc = {
@@ -88,10 +105,10 @@ def run_pilar2_pipeline(
         "authorization": "NOT_GRANTED",
         "independent_acceptance_required": True,
     }
-    output_bytes = json.dumps(output_doc, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    output_bytes = _dumps_canonical(output_doc)
     output_hash = _sha256_bytes(output_bytes)
     output_path = dirs[STAGE_OUTPUT] / f"{target_id}.json"
-    output_path.write_bytes(output_bytes)
+    _write_once(output_path, output_bytes)
 
     return {
         "target_id": target_id,
