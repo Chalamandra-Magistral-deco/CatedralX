@@ -31,6 +31,10 @@ def calcular_hurst(serie: SerieNumerica) -> float:
     # Tamaños de ventana (desde 8 hasta la mitad de los datos)
     max_window = retornos.size // 2
     window_sizes = [int(2**i) for i in range(3, int(np.log2(max_window)) + 1)]
+    if len(window_sizes) < 2 and max_window >= 8:
+        # Serie corta válida (20-32 precios): dos escalas mínimas para
+        # estimar H sin colapsar a 0.5. Con 33+ se conservan 8, 16, ...
+        window_sizes = [4, 8]
     
     for n in window_sizes:
         num_chunks = retornos.size // n

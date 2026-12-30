@@ -113,3 +113,27 @@ def test_invalid_hurst_estimate_is_rejected(monkeypatch, hurst_value):
     )
     with pytest.raises(ValueError):
         gyroscope.gyro_state(np.linspace(100.0, 110.0, 60).tolist())
+
+
+@pytest.mark.parametrize("n", [30, 31, 32])
+def test_gyro_short_hurst_30_32(monkeypatch, n):
+    calls = []
+
+    def fake_hurst(values, max_lag=10):
+        calls.append((len(values), max_lag))
+        return 0.8
+
+    monkeypatch.setattr(gyroscope.hurst, "hurst_exponent", fake_hurst)
+    result = gyroscope.gyro_state(np.linspace(100.0, 105.0, n).tolist())
+    assert calls == [(n, 10)]
+    assert result["hurst_corto"] == 0.8
+    assert result["hurst_largo"] == 0.5
+    assert result["fase"] == "CAOS"
+    assert result["bloqueo_tactico"] is True
+
+
+@pytest.mark.parametrize("n", [30, 31, 32])
+def test_gyro_short_hurst_measured(n):
+    result = gyroscope.gyro_state(np.linspace(100.0, 105.0, n).tolist())
+    assert result["hurst_corto"] > 0.5
+    assert result["hurst_largo"] == 0.5
