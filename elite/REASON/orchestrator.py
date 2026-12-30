@@ -326,7 +326,11 @@ class Orchestrator:
             _score_an = float((financial or {}).get("anarmonico_score", 0.0) or 0.0)
             estado_bateria["geometry"] = "ELIPTICO" if _score_an > 0.6 else "HIPERBOLICO"
             estado_bateria["senal_lateral"] = (financial or {}).get("combined_signal", "hold")
-            estado_bateria["free_energy"] = float(fe or 0.0)
+            _fe_now = float(fe or 0.0)
+            _fe_prev = float(getattr(entrada, "free_energy_prev", 0.0) or 0.0)
+            estado_bateria["free_energy"] = _fe_now
+            estado_bateria["free_energy_prev"] = _fe_prev
+            estado_bateria["error_prediccion"] = round(_fe_now - _fe_prev, 6)
         except Exception:
             pass
         try:
@@ -714,6 +718,7 @@ class Orchestrator:
             from REASON.flujo_neural import evaluar_flujo as _ef
             from OPTIMIZE.state_paths import snapshot_hormonas as _snap
             _dictamen = _ef()
+            _fe_prev_snap = float(getattr(entrada, "free_energy_prev", 0.0) or 0.0)
             _snap(
                 self.transductor.leer_estado_actual().get("concentracion_actual", {}),
                 tag=str(cycle_id)[:12],
@@ -721,6 +726,8 @@ class Orchestrator:
                     "ejecucion_permitida": _dictamen.get("ejecucion_permitida", False),
                     "razon_bloqueo": _dictamen.get("razon_bloqueo"),
                     "guards": _dictamen.get("guards", {}),
+                    "free_energy": float(fe or 0.0),
+                    "error_prediccion": round(float(fe or 0.0) - _fe_prev_snap, 6),
                 },
             )
         except Exception as exc:

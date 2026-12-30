@@ -130,3 +130,49 @@ def test_h63_idle_no_mueve_moles():
                                 corriente_A=0.0, dt_s=1.0)
     assert r is not None
     assert b.inventarios_mol["V2"] == v2_0
+
+
+def test_time_triad_lee_pasado_del_snapshot(tmp_path, monkeypatch):
+    """PASADO debe leer del snapshot inyectado, no del ciclo actual.
+
+    monkeypatch de _leer_ultimo_snapshot para aislar del directorio compartido
+    (otros tests contaminan elite/MSX/snapshots via orchestrator.ejecutar_ciclo).
+    """
+    import time
+    from OPTIMIZE import vrfb_semantic as _vs
+    from OPTIMIZE.vrfb_semantic import build_semantic_state_v2
+    ts = time.time() - 5.0
+    snap = {
+        "ts": ts,
+        "tag": "test",
+        "hormonas": {"glutamato_E": 0.77, "cortisol_C": 0.22},
+        "extra": {"free_energy": 3.14, "error_prediccion": -1.5},
+    }
+    monkeypatch.setattr(_vs, "_leer_ultimo_snapshot", lambda: snap)
+    if True:
+        b = BateriaVanadioReal()
+        est = b.estado_bateria()
+        est["market_phase"] = "TEST"
+        est["geometry"] = "HIPERBOLICO"
+        est["senal_lateral"] = "hold"
+        est["free_energy"] = 5.0
+        est["error_prediccion"] = 0.5
+        # hormonas actuales diferentes
+        hormonas_actual = {"glutamato_E": 0.1, "cortisol_C": 0.9, "dopamina_D": 0.6,
+                           "noradrenalina_N": 0.4, "serotonina_S": 0.5}
+        s = build_semantic_state_v2(est, hormonas=hormonas_actual)
+        tt = s["time_triad"]
+        # PASADO debe leer del snapshot (0.77/0.22), NO del actual (0.1/0.9)
+        assert tt["pasado"]["from_file"] is True
+        assert tt["pasado"]["glutamato_E"] == pytest.approx(0.77)
+        assert tt["pasado"]["cortisol_C"] == pytest.approx(0.22)
+        assert tt["pasado"]["free_energy_prev"] == pytest.approx(3.14)
+        # PRESENTE lee el actual
+        assert tt["presente"]["noradrenalina_N"] == pytest.approx(0.4)
+        assert tt["presente"]["market_phase"] == "TEST"
+        # FUTURO tiene error_prediccion real
+        assert tt["futuro"]["error_prediccion"] == pytest.approx(0.5)
+        assert tt["futuro"]["free_energy"] == pytest.approx(5.0)
+        # CYCLE es dict con orden verificado
+        assert isinstance(tt["cycle"], dict)
+        assert tt["cycle"]["order_ok"] is True

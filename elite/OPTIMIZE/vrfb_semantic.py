@@ -7,11 +7,13 @@ from typing import Any
 SCHEMA_VERSION = "vrfb_semantic_v2"
 SIDE = "anolito_retorno"
 ARQUITECTURA = {
-    "tanque_catolito_propietario": "Agents",
-    "tanque_catolito_origen": "Agents/task_contracts.py",
-    "celda": "REASON",
-    "tanque_anolito_propietario": "OPTIMIZE",
-    "flujo": "Agents/Catolito -> PERCEIVE -> REASON -> OPTIMIZE/Anolito -> Agents",
+    "celda_unica": "REASON",
+    "tanques": {
+        "anolito": "OPTIMIZE/homeostasis (BateriaVanadioReal)",
+        "catolito": "OPTIMIZE/homeostasis (BateriaVanadioReal)",
+    },
+    "flujo": "modo (DISCHARGE|CHARGE|IDLE|FAULT) sobre celda unica",
+    "nota_canon": "modo != tanque; tanques son variables electroquimicas",
 }
 
 def _invalida(symptoms: list[str]) -> None:
@@ -41,6 +43,75 @@ def _dict_seguro(valor: Any, symptoms: list[str]) -> dict[str, Any]:
         return dict(valor)
     _invalida(symptoms)
     return {}
+
+def _leer_ultimo_snapshot() -> dict | None:
+    """FASE 6 PASADO: lee el ultimo snapshot hormonal de MSX/snapshots/."""
+    import json as _j
+    from pathlib import Path as _P
+    snap_dir = _P(__file__).resolve().parent.parent / "MSX" / "snapshots"
+    if not snap_dir.is_dir():
+        return None
+    files = sorted(snap_dir.glob("snap_*.json"))
+    if not files:
+        return None
+    try:
+        return _j.loads(files[-1].read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _build_time_triad(estado_bateria: dict, hormonas: dict) -> dict:
+    """FASE 6 Mente Tiempo: PASADO (snapshot real) -> PRESENTE -> FUTURO."""
+    import time as _t
+    now = _t.time()
+    snap = _leer_ultimo_snapshot()
+    snap_h = (snap or {}).get("hormonas", {}) if isinstance(snap, dict) else {}
+    snap_e = (snap or {}).get("extra", {}) if isinstance(snap, dict) else {}
+    snap_ts = (snap or {}).get("ts") if isinstance(snap, dict) else None
+    h = hormonas or {}
+
+    return {
+        "pasado": {
+            "module": "MSX/snapshots (state_paths.snapshot_hormonas)",
+            "hormones": ("glutamato_E", "cortisol_C"),
+            "organ": "Sagrario",
+            "role": "consolidacion_memoria",
+            "from_file": bool(snap),
+            "ts": snap_ts,
+            "stale_seconds": round(now - snap_ts, 3) if isinstance(snap_ts, (int, float)) else None,
+            "glutamato_E": float(snap_h.get("glutamato_E", h.get("glutamato_E", 0.5))),
+            "cortisol_C": float(snap_h.get("cortisol_C", h.get("cortisol_C", 0.3))),
+            "free_energy_prev": float(snap_e.get("free_energy", 0.0) or 0.0),
+            "error_prediccion_prev": float(snap_e.get("error_prediccion", 0.0) or 0.0),
+        },
+        "presente": {
+            "module": "REASON/orchestrator + DSX/DEFENSE/guards",
+            "hormones": ("noradrenalina_N", "serotonina_S"),
+            "organ": "Corteza + Muro",
+            "role": "decision_presente",
+            "ts": now,
+            "noradrenalina_N": float(h.get("noradrenalina_N", 0.3)),
+            "serotonina_S": float(h.get("serotonina_S", 0.5)),
+            "market_phase": (estado_bateria.get("market_phase") or "INDEFINIDO"),
+            "geometry": (estado_bateria.get("geometry") or "HIPERBOLICO"),
+            "senal_lateral": (estado_bateria.get("senal_lateral") or "hold"),
+        },
+        "futuro": {
+            "module": "REASON/free_energy.py",
+            "hormones": ("dopamina_D", "error_prediccion"),
+            "organ": "Nave",
+            "role": "proyeccion_prediccion",
+            "dopamina_D": float(h.get("dopamina_D", 0.5)),
+            "error_prediccion": float(estado_bateria.get("error_prediccion", 0.0) or 0.0),
+            "free_energy": float(estado_bateria.get("free_energy", 0.0) or 0.0),
+        },
+        "cycle": {
+            "direction": "PASADO -> PRESENTE -> FUTURO -> PASADO",
+            "order_ok": bool(isinstance(snap_ts, (int, float)) and snap_ts < now),
+            "actualizacion_temporal_pending": True,
+        },
+    }
+
 
 def build_semantic_state(
     estado_bateria: dict[str, Any],
@@ -193,12 +264,17 @@ def build_semantic_state_v2(estado_bateria: dict, hormonas: dict | None = None) 
     balance_ok = abs(delta_soc) < 0.10
     flow_ok = True if (Q_neg == 0.0 and Q_pos == 0.0 and I_A == 0.0) else min(Q_neg, Q_pos) > 0.0
     integrity_ok = mode != "FAULT"
+    # EXECUTE_battery: solo gates fisicos de la bateria (sin autorizacion externa)
+    EXECUTE_battery = (
+        energia_ok and balance_ok and flow_ok and integrity_ok and mode != "FAULT"
+    )
+    # authorization_ok: lo decide orchestrator (financial + DSX + FEX), no la bateria
     authorization_ok = (
         estado_bateria.get("authorization_ok") is True
         or estado_bateria.get("ejecucion") is True
     )
-
-    EXECUTE = (energia_ok and balance_ok and flow_ok and integrity_ok and authorization_ok and mode != "FAULT")
+    # EXECUTE: canonico completo; requiere autorizacion externa -> False en bateria sola
+    EXECUTE = EXECUTE_battery and authorization_ok
 
     symptoms = []
     if not energia_ok: symptoms.append("energia_no_ok")
@@ -234,45 +310,18 @@ def build_semantic_state_v2(estado_bateria: dict, hormonas: dict | None = None) 
         "gates": {
             "energia_ok": energia_ok, "balance_ok": balance_ok, "flow_ok": flow_ok,
             "integrity_ok": integrity_ok, "authorization_ok": authorization_ok,
+            "EXECUTE_battery": EXECUTE_battery,
             "EXECUTE": EXECUTE,
         },
         "rebalanceo": dict(estado_bateria.get("rebalanceo", {"requested": False, "reason": None})),
         "symptoms": symptoms,
         "brake_engaged": brake_engaged,
         "hormonas_echo": dict(hormonas or {}),
-        "time_triad": {
-            "pasado": {
-                "module": "MSX/cycle_manifest + state_paths.snapshot_hormonas",
-                "hormones": ("glutamato_E", "cortisol_C"),
-                "organ": "Sagrario",
-                "role": "consolidacion_memoria",
-                "glutamato_E": float((hormonas or {}).get("glutamato_E", 0.5)),
-                "cortisol_C": float((hormonas or {}).get("cortisol_C", 0.3)),
-            },
-            "presente": {
-                "module": "REASON/orchestrator + DSX/DEFENSE/guards",
-                "hormones": ("noradrenalina_N", "serotonina_S"),
-                "organ": "Corteza + Muro",
-                "role": "decision_presente",
-                "noradrenalina_N": float((hormonas or {}).get("noradrenalina_N", 0.3)),
-                "serotonina_S": float((hormonas or {}).get("serotonina_S", 0.5)),
-                "market_phase": (estado_bateria.get("market_phase") or "INDEFINIDO"),
-                "geometry": (estado_bateria.get("geometry") or "HIPERBOLICO"),
-                "senal_lateral": (estado_bateria.get("senal_lateral") or "hold"),
-            },
-            "futuro": {
-                "module": "REASON/free_energy.py",
-                "hormones": ("dopamina_D", "error_prediccion"),
-                "organ": "Nave",
-                "role": "proyeccion_prediccion",
-                "dopamina_D": float((hormonas or {}).get("dopamina_D", 0.5)),
-                "error_prediccion": float(estado_bateria.get("free_energy", 0.0) or 0.0),
-            },
-            "cycle": "PASADO -> PRESENTE -> FUTURO -> PASADO",
-        },
+        "time_triad": _build_time_triad(estado_bateria, hormonas or {}),
+
         "metabolic_ring": {
             "gaba_G":        {"organ": "DSX",     "role": "inhibicion_calma",      "value": float((hormonas or {}).get("gaba_G", 0.4))},
-            "glutamato_E":   {"organ": "EXTRA",   "role": "excitacion_plasticidad", "value": float((hormonas or {}).get("glutamato_E", 0.5))},
+            "glutamato_E":   {"organ": "REASON/neurotransmisores.py", "role": "excitacion_plasticidad", "value": float((hormonas or {}).get("glutamato_E", 0.5))},
             "serotonina_S":  {"organ": "MCX",     "role": "animo_homeostasis",      "value": float((hormonas or {}).get("serotonina_S", 0.5))},
             "dopamina_D":    {"organ": "AEX",     "role": "motivacion_foco",        "value": float((hormonas or {}).get("dopamina_D", 0.5))},
             "noradrenalina_N": {"organ": "RSX",   "role": "alerta_activacion",      "value": float((hormonas or {}).get("noradrenalina_N", 0.3))},

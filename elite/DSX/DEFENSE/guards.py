@@ -270,8 +270,17 @@ def vrfb_brake_guard(vrfb_semantic: dict | None, *, panic: bool = False) -> dict
         if vrfb_semantic.get("brake_engaged"):
             reasons.append("vrfb_brake_engaged")
         gates = vrfb_semantic.get("gates")
-        if isinstance(gates, dict) and gates.get("EXECUTE") is False:
-            reasons.append("vrfb_execute_false")
+        if isinstance(gates, dict):
+            eb = gates.get("EXECUTE_battery")
+            if eb is not None:
+                if eb is False:
+                    reasons.append("vrfb_execute_battery_false")
+            else:
+                # Fallback: schema antiguo solo con EXECUTE (tests, legacy)
+                if gates.get("EXECUTE") is False:
+                    reasons.append("vrfb_execute_false")
+        elif vrfb_semantic.get("schema") == "vrfb_semantic_v2":
+            reasons.append("vrfb_gates_invalid")
         if vrfb_semantic.get("mode") == "FAULT":
             reasons.append("vrfb_mode_fault")
         CRITICAL = {
