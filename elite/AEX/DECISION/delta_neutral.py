@@ -5,8 +5,32 @@ para neutralizarlo. Es el equivalente biológico a mantener el equilibrio
 físico ante un empujón externo, evitando caídas por movimientos bruscos.
 """
 
+import math
 import time
 from typing import Any
+
+
+def _finite_observed(
+    name: str,
+    value: Any,
+    *,
+    minimum: float | None = None,
+    maximum: float | None = None,
+    exclusive_minimum: bool = False,
+) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} debe ser un número observado finito")
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError(f"{name} debe ser un número observado finito")
+    if minimum is not None:
+        if exclusive_minimum and number <= minimum:
+            raise ValueError(f"{name} está fuera de rango")
+        if not exclusive_minimum and number < minimum:
+            raise ValueError(f"{name} está fuera de rango")
+    if maximum is not None and number > maximum:
+        raise ValueError(f"{name} está fuera de rango")
+    return number
 
 
 class DeltaNeutral:
@@ -21,11 +45,14 @@ class DeltaNeutral:
 
     def calcular_delta(self, precio: float, hurst: float, volatilidad: float) -> float:
         """Return an approximate delta based on the market regime."""
-        if hurst > 0.65:
-            return 0.85 if precio > 75000 else -0.85
-        if hurst < 0.45:
+        precio_obs = _finite_observed("precio", precio, minimum=0.0, exclusive_minimum=True)
+        hurst_obs = _finite_observed("hurst", hurst, minimum=0.0, maximum=1.0)
+        volatilidad_obs = _finite_observed("volatilidad", volatilidad, minimum=0.0)
+        if hurst_obs > 0.65:
+            return 0.85 if precio_obs > 75000 else -0.85
+        if hurst_obs < 0.45:
             return 0.35
-        return 0.15 * (1.0 - abs(volatilidad * 100.0))
+        return 0.15 * (1.0 - abs(volatilidad_obs * 100.0))
 
     def ajustar_hedge(
         self,
@@ -35,8 +62,12 @@ class DeltaNeutral:
         precio: float,
     ) -> dict[str, Any]:
         """Calculate and store the hedge required to offset spot delta."""
-        self.posicion_neta = float(posicion_spot)
-        delta = self.calcular_delta(float(precio), float(hurst), float(volatilidad))
+        posicion_obs = _finite_observed("posicion_spot", posicion_spot)
+        precio_obs = _finite_observed("precio", precio, minimum=0.0, exclusive_minimum=True)
+        hurst_obs = _finite_observed("hurst", hurst, minimum=0.0, maximum=1.0)
+        volatilidad_obs = _finite_observed("volatilidad", volatilidad, minimum=0.0)
+        delta = self.calcular_delta(precio_obs, hurst_obs, volatilidad_obs)
+        self.posicion_neta = posicion_obs
         self.delta_total = delta * self.posicion_neta
         self.hedge_ratio = -self.delta_total
         self.ultimo_ajuste = int(time.time())
@@ -47,7 +78,9 @@ class DeltaNeutral:
             "hedge_recomendado": round(self.hedge_ratio, 6),
             "accion": "REDUCIR" if abs(self.delta_total) > 0.15 else "MANTENER",
             "regimen": (
-                "TENDENCIA" if hurst > 0.65 else "REVERSIVA" if hurst < 0.45 else "LATERAL"
+                "TENDENCIA" if hurst_obs > 0.65
+                else "REVERSIVA" if hurst_obs < 0.45
+                else "LATERAL"
             ),
             "timestamp": self.ultimo_ajuste,
         }

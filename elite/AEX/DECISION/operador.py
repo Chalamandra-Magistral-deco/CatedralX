@@ -35,6 +35,29 @@ def _safe_size(value: Any) -> float:
     return max(0.0, numeric_value)
 
 
+def _observed_number(
+    value: Any,
+    *,
+    minimum: float,
+    maximum: float | None = None,
+    exclusive_minimum: bool = False,
+) -> float | None:
+    """Return an observed finite number in range, or None if unavailable."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    number = float(value)
+    if not math.isfinite(number):
+        return None
+    if exclusive_minimum:
+        if number <= minimum:
+            return None
+    elif number < minimum:
+        return None
+    if maximum is not None and number > maximum:
+        return None
+    return number
+
+
 def score_con_signo(decision: str, fuerza: float) -> float:
     """buy es positivo, sell negativo y cualquier otra cosa 0.
 
@@ -61,9 +84,9 @@ def ensamblar_operacion(
     size_fe: float,
     size_expo: float,
     energia_libre: float = 0.0,
-    hurst: float = 0.5,
-    volatilidad: float = 0.0,
-    precio: float = 0.0,
+    hurst: float | None = None,
+    volatilidad: float | None = None,
+    precio: float | None = None,
 ) -> dict[str, Any]:
     """Collapse risk-size proposals into a normalized, review-only intent."""
     score = _finite_number(score_direccional)
@@ -101,13 +124,24 @@ def ensamblar_operacion(
         direction = "HOLD"
 
     signed_pos = final_size if direction == "BUY" else (-final_size if direction == "SELL" else 0.0)
-    dn = DeltaNeutral()
-    hedge_info = dn.ajustar_hedge(
-        posicion_spot=signed_pos,
-        hurst=_finite_number(hurst, default=0.5),
-        volatilidad=_finite_number(volatilidad, default=0.0),
-        precio=_finite_number(precio, default=0.0),
-    )
+    hurst_obs = _observed_number(hurst, minimum=0.0, maximum=1.0)
+    volatilidad_obs = _observed_number(volatilidad, minimum=0.0)
+    precio_obs = _observed_number(precio, minimum=0.0, exclusive_minimum=True)
+    if hurst_obs is None or volatilidad_obs is None or precio_obs is None:
+        hedge_info = {
+            "disponible": False,
+            "accion": "NO_DISPONIBLE",
+            "razon": "valores_observados_ausentes_o_invalidos",
+            "posicion_actual": round(signed_pos, 6),
+        }
+    else:
+        hedge_info = DeltaNeutral().ajustar_hedge(
+            posicion_spot=signed_pos,
+            hurst=hurst_obs,
+            volatilidad=volatilidad_obs,
+            precio=precio_obs,
+        )
+        hedge_info["disponible"] = True
 
     if direction == "HOLD":
         decision_mode = "DEFENSIVE_HALT" if sizes["size_fe"] < 0.1 else "WATCH"

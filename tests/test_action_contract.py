@@ -271,3 +271,51 @@ def test_reasoning_decision_risk_and_feedback_share_one_signal_contract(
         },
     )
     assert allowed is (canonical == "hold" or state.confianza >= 0.40)
+
+
+def _operator_kwargs(**overrides):
+    kwargs = {
+        "score_direccional": 0.8, "confianza": 0.9, "fase": "TENDENCIA",
+        "size_kelly": 0.15, "size_kelly_adapted": 0.12, "size_mcx": 0.1,
+        "size_dsx": 0.08, "size_fe": 0.2, "size_expo": 0.2,
+    }
+    kwargs.update(overrides)
+    return kwargs
+
+
+@pytest.mark.parametrize("overrides", [
+    {},
+    {"hurst": math.nan, "volatilidad": 0.01, "precio": 80000.0},
+    {"hurst": 1.1, "volatilidad": 0.01, "precio": 80000.0},
+    {"hurst": 0.8, "volatilidad": -0.01, "precio": 80000.0},
+    {"hurst": 0.8, "volatilidad": 0.01, "precio": 0.0},
+    {"hurst": 0.8, "volatilidad": 0.01, "precio": math.inf},
+    {"hurst": "0.8", "volatilidad": 0.01, "precio": 80000.0},
+])
+def test_operator_hedge_requires_observed_values(overrides) -> None:
+    hedge = ensamblar_operacion(**_operator_kwargs(**overrides))["delta_neutral"]
+    assert hedge["disponible"] is False
+    assert hedge["accion"] == "NO_DISPONIBLE"
+    assert "hedge_recomendado" not in hedge
+    assert "delta_neto" not in hedge
+
+
+def test_operator_hedge_uses_observed_values() -> None:
+    hedge = ensamblar_operacion(
+        **_operator_kwargs(hurst=0.8, volatilidad=0.01, precio=80000.0)
+    )["delta_neutral"]
+    assert hedge["disponible"] is True
+    assert hedge["regimen"] == "TENDENCIA"
+    assert hedge["posicion_actual"] > 0.0
+    assert abs(hedge["hedge_recomendado"] + hedge["delta_neto"]) < 0.0001
+
+
+def test_delta_neutral_invalid_input_does_not_mutate() -> None:
+    from AEX.DECISION.delta_neutral import DeltaNeutral
+    dn = DeltaNeutral()
+    dn.ajustar_hedge(posicion_spot=0.1, hurst=0.8, volatilidad=0.01, precio=80000.0)
+    before = (dn.posicion_neta, dn.delta_total, dn.hedge_ratio, dn.ultimo_ajuste)
+    with pytest.raises(ValueError):
+        dn.ajustar_hedge(posicion_spot=0.2, hurst=math.nan, volatilidad=0.01, precio=80000.0)
+    after = (dn.posicion_neta, dn.delta_total, dn.hedge_ratio, dn.ultimo_ajuste)
+    assert after == before

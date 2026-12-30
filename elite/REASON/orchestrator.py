@@ -560,6 +560,9 @@ class Orchestrator:
             size_dsx=size_dsx,
             size_fe=size_fe,
             size_expo=size_expo,
+            hurst=h_val if len(prices) >= 20 else None,
+            volatilidad=volatility if len(prices) > 20 else None,
+            precio=current,
         )
         aex_intent["status"] = "BLOCKED_REVIEW_ONLY"
         original_decision = aex_intent.get("decision", "HOLD")
