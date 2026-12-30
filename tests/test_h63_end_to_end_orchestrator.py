@@ -1,6 +1,5 @@
 """Test end-to-end: orchestrator.ejecutar_ciclo mueve moles vía H63."""
 import time
-import pytest
 
 from REASON.orchestrator import Orchestrator
 from REASON.schemas import SensoryInput

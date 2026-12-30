@@ -11,7 +11,8 @@ def test_snapshot_hormonas_escribe_archivo(tmp_path, monkeypatch):
         tag="test",
         extra={"ejecucion_permitida": True},
     )
-    data = json.loads(open(path).read())
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
     assert data["tag"] == "test"
     assert data["hormonas"]["dopamina_D"] == 0.7
     assert data["extra"]["ejecucion_permitida"] is True

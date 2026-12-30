@@ -203,7 +203,7 @@ def _concentracion_ionica_mM(valor, nombre, actual):
     if isinstance(valor, bool):
         raise ValueError(f"{nombre} debe ser una concentración positiva y finita en mM")
     concentracion = float(valor)
-    if concentracion != concentracion or abs(concentracion) == float("inf") or concentracion <= 0:
+    if not math.isfinite(concentracion) or concentracion <= 0:
         raise ValueError(f"{nombre} debe ser una concentración positiva y finita en mM")
     return concentracion
 

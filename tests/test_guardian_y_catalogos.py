@@ -1,3 +1,4 @@
+import inspect
 import math
 
 import pytest
@@ -38,5 +39,4 @@ def test_catalogos_no_evaluan_solo_exponen_funciones():
 
     catalogo_aex = catalogo_decision_cuantitativa()
     assert callable(catalogo_aex["implied_volatility"])
-    with pytest.raises(TypeError):
-        catalogo_decision_cuantitativa(score=0.5)
+    assert list(inspect.signature(catalogo_decision_cuantitativa).parameters) == []

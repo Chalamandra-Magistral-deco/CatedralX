@@ -1,5 +1,4 @@
 """Integración: plasticidad_bloqueada=True → hold forzado."""
-import pytest
 
 from REASON.orchestrator import Orchestrator
 from REASON.schemas import SensoryInput

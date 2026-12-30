@@ -7,6 +7,8 @@ de energía a largo plazo.
 """
 from __future__ import annotations
 
+__all__ = ["consolidacion", "estimar_reserva", "resistencia"]
+
 
 def resistencia(
     fatiga: float,
