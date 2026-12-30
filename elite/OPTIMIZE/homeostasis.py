@@ -12,7 +12,7 @@ import numpy as np
 def _bounded(value: Any, name: str, default: float) -> float:
     try:
         number = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{name} debe ser numérico") from exc
     if not np.isfinite(number):
         raise ValueError(f"{name} debe ser finito")
