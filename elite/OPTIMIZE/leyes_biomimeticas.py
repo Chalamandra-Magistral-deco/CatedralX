@@ -79,8 +79,6 @@ def bomba_corazon(demanda: float, saturacion: float, *,
         "throttle_factor": 1.0 - 0.6 * sat,
     }
 
-import math as _math
-
 def _numero_finito(nombre, valor):
     if isinstance(valor, bool):
         raise ValueError(f"{nombre} debe ser finito")
@@ -88,7 +86,7 @@ def _numero_finito(nombre, valor):
         numero = float(valor)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{nombre} debe ser finito") from exc
-    if not _math.isfinite(numero):
+    if not math.isfinite(numero):
         raise ValueError(f"{nombre} debe ser finito")
     return numero
 
@@ -119,4 +117,4 @@ def delta_p_poiseuille_Pa(caudal_mL_min, radio_m, viscosidad_Pa_s, longitud_m):
     if caudal < 0.0 or radio <= 0.0 or viscosidad <= 0.0 or longitud <= 0.0:
         raise ValueError("parámetros Poiseuille inválidos")
     return float(8.0 * viscosidad * longitud * (caudal / 60000000.0)
-                 / (_math.pi * radio**4))
+                 / (math.pi * radio**4))
