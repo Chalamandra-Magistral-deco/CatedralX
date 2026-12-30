@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from MCX.OPTIMIZE.reserve_estimator import estimar_reserva
+from OPTIMIZE.reserve_estimator import estimar_reserva
 
 
 def test_estimates_reserve_with_default_rate() -> None:

@@ -160,6 +160,7 @@ def dispatch_task(
     timeout: float = 5.0,
     idempotency_key: str | None = None,
     traceparent: str | None = None,
+    attach_hormones: bool = True,
 ) -> dict:
     if not isinstance(objective, str) or not objective.strip():
         raise ValueError("El objetivo debe ser texto no vacío")
@@ -176,6 +177,21 @@ def dispatch_task(
     base_url = _validate_api_url(api_url)
     parent = _make_traceparent(traceparent)
     token = _make_service_jwt(secret)
+    # --- Flujo arterial: hormonas al payload (REASON → Agents) ---
+    if attach_hormones:
+        try:
+            from REASON.flujo_neural import evaluar_flujo
+            _fh = evaluar_flujo()
+            _hormones = {
+                "concentracion": _fh.get("hormonas_actuales", {}),
+                "ejecucion_permitida": _fh.get("ejecucion_permitida", False),
+                "guards": _fh.get("guards", {}),
+                "razon_bloqueo": _fh.get("razon_bloqueo"),
+            }
+            payload = {**payload, "hormones": _hormones}
+        except Exception:
+            pass  # REASON ausente → payload sin hormonas
+
     body = {
         "objective": objective.strip(),
         "payload": payload,

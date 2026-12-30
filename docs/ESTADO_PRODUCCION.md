@@ -79,7 +79,7 @@ La taxonomía arquitectónica de referencia distingue subsistemas funcionales y 
 |---|---|---|
 | RSX / PERCEIVE | Percepción | Ingesta, normalización y validación de información |
 | SCX / REASON | Razonamiento | Interpretación, análisis y evaluación de alternativas |
-| MCX / OPTIMIZE | Optimización | Evaluación y mejora bajo restricciones |
+| OPTIMIZE | Optimización | Evaluación y mejora bajo restricciones |
 | DSX / DEFENSE | Defensa | Políticas, límites, vetos y controles de seguridad |
 | AEX / DECISION | Decisión | Construcción del resultado decisional estructurado |
 | FEX / FEEDBACK + GOVERNANCE | Retroalimentación y gobierno | Registro de resultados, aprendizaje, reglas y control |
@@ -442,7 +442,7 @@ La arquitectura objetivo debe contrastarse con los repositorios reales sin asumi
 | API | Acceso y comunicación | Rutas, scopes, autenticación, contratos y trazabilidad |
 | RSX / PERCEIVE | Percepción e ingesta | Rutas reales, validadores, contratos y pruebas |
 | SCX / REASON | Razonamiento | Rutas reales, evaluadores y pruebas |
-| MCX / OPTIMIZE | Optimización | Rutas reales, restricciones y pruebas |
+| OPTIMIZE | Optimización | Rutas reales, restricciones y pruebas |
 | DSX / DEFENSE | Protección transversal | Gates, vetos, políticas y auditoría |
 | AEX / DECISION | Resultado decisional | Constructor y contrato de DecisionResult |
 | FEX / FEEDBACK + GOVERNANCE | Retroalimentación y gobierno | Registros, persistencia y controles de gobierno |
@@ -667,7 +667,7 @@ La arquitectura establece responsabilidades diferenciadas:
 - **CatedralX razona, evalúa y decide.**
 - **RSX / PERCEIVE ingiere y valida información.**
 - **SCX / REASON analiza y razona.**
-- **MCX / OPTIMIZE evalúa alternativas bajo restricciones.**
+- **OPTIMIZE evalúa alternativas bajo restricciones.**
 - **DSX / DEFENSE aplica límites y vetos.**
 - **AEX / DECISION estructura el resultado decisional.**
 - **FEX / FEEDBACK + GOVERNANCE registra resultados y controles de gobierno.**

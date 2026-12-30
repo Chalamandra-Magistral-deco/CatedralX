@@ -91,8 +91,8 @@ Estos módulos no deben dibujarse como si todos fueran invocados en cada ciclo o
 - `REASON.cognitive_state`: coherencia, contraevidencia, incertidumbre y metacognición; se consume en la ruta de razonamiento y en el ciclo sintético maestro.
 - `REASON.core_contract`: construcción de ciclo contractual y evaluación de oportunidad económica; dispone de CLI propia.
 - `REASON.master_cycle.run_synthetic_master_cycle`: ciclo sintético separado que utiliza contrato de ciclo, guardas DSX, feedback y procedencia MSX.
-- `MCX.OPTIMIZE.ganancias.financiar_analisis_adaptativo`: ruta adaptativa que exige resultado observado validado y consume presupuesto adaptativo; no equivale a una orden.
-- `MCX.OPTIMIZE.kelly_vince`, `system_entropy` y otros módulos de optimización son bibliotecas de cálculo; no se debe inferir invocación por pertenecer a MCX.
+- `OPTIMIZE.ganancias.financiar_analisis_adaptativo`: ruta adaptativa que exige resultado observado validado y consume presupuesto adaptativo; no equivale a una orden.
+- `OPTIMIZE.kelly_vince`, `system_entropy` y otros módulos de optimización son bibliotecas de cálculo; no se debe inferir invocación por pertenecer a MCX.
 - `FEX.FEEDBACK.trainer` y `FEX.trainer`: entrenamiento/funciones de pérdida; su presencia no prueba entrenamiento automático. La suite explícitamente mantiene desactivado el reentrenamiento automático.
 
 ## 3. Grafo de estado: archivos, propietarios y lectores
@@ -107,7 +107,7 @@ Estos módulos no deben dibujarse como si todos fueran invocados en cada ciclo o
 | Registro de despachos | `--dispatch-log-path` / configuración de CLI en `dispatch_authorized_cycles` | `dispatch_authorized_cycles._append_jsonl` | `_read_jsonl`, comprobación de idempotencia | Log separado del ledger de impacto; registrar despacho no equivale a aceptación o ejecución remota. |
 | Ledger de nonces | `CATEDRALX_STATE_DIR/approver_nonces.jsonl` | `AEX.DECISION.ordenes._reclamar_nonce_atomico` | `_nonce_reclamado_ed25519`, verificación de identidad en economic_cycle | Nonce de aprobación, append-only y bloqueado; previene replay. |
 | DecisionResult | `CATEDRALX_RESULT_STORE_PATH`; predeterminado `~/.local/state/chalamandra/catedralx/results.jsonl` | `contracts.result_store.append_result`, invocado por `REASON.razon` | `contracts.result_store.get_result` | Validación estricta, append-only, lock y fsync; no equivale a ledger económico. |
-| Ledger de resultados MCX | `CATEDRALX_LEDGER_PATH`; predeterminado `~/.local/state/chalamandra/catedralx/ledger.jsonl` | `MCX.OPTIMIZE.ganancias.registrar_resultado` | No se identificó lector de runtime en el recorrido inspeccionado | No confundir con el ledger de energía ni con DecisionResult. |
+| Ledger de resultados MCX | `CATEDRALX_LEDGER_PATH`; predeterminado `~/.local/state/chalamandra/catedralx/ledger.jsonl` | `OPTIMIZE.ganancias.registrar_resultado` | No se identificó lector de runtime en el recorrido inspeccionado | No confundir con el ledger de energía ni con DecisionResult. |
 | Marcador de pánico | `CATEDRALX_PANIC_PATH`; predeterminado `~/.local/state/chalamandra/catedralx/.panic` | `DSX.DEFENSE.defense.activar_panic/desactivar_panic` | `REASON.razon`, `REASON.orchestrator`, `PERCEIVE.bunker` y guardas | Archivo de veto global; el proceso debe bloquear antes de ejecutar el ciclo. |
 | Lock files | Derivados del archivo principal: `.lock` o sufijo de lock | Módulos propietarios de cada ledger/estado | Los mismos procesos lectores/escritores bajo lock | Infraestructura de concurrencia; no son registros de negocio. |
 | Temporales y backups de estado | Derivados de la ruta del estado | `ProcesadorEndocrino.guardar` y migración legacy | Proceso de migración/recuperación | Artefactos transitorios; migración exige preservar backup y firma. |

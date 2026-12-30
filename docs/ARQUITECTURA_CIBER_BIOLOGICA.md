@@ -39,7 +39,7 @@ La lámina menciona LLMs y redes neuronales del lado de Agents. Esa etiqueta deb
 |---|---|---|
 | Percepción sensorial — RSX | `elite/PERCEIVE/` | Captura, transporte y validación de observaciones; frescura y procedencia según el contrato de cada entrada |
 | Córtex / razonamiento — SCX | `elite/REASON/` | Orquestación del análisis, contexto y razonamiento estructurado |
-| Optimización — MCX | `elite/MCX/OPTIMIZE/` | Métricas y mecanismos complementarios de optimización |
+| Optimización — OPTIMIZE | `elite/OPTIMIZE/` | Métricas y mecanismos complementarios de optimización |
 | Regulación y defensa — DSX | `elite/DSX/DEFENSE/` | Guardas, límites, evaluación de riesgo y bloqueo defensivo |
 | Decisión / acción potencial — AEX | `elite/AEX/` | Modela intención, riesgo y límites; el ejecutor es review-only y no crea ni ejecuta órdenes |
 | Gobernanza y feedback — FEX | `elite/FEX/GOVERNANCE/` y `elite/FEX/FEEDBACK/` | Dominios separados: gobernanza económica y evaluación posterior de predicciones frente a outcomes observados |

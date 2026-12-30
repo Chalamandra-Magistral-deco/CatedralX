@@ -11,7 +11,7 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 from PERCEIVE.api_pulse import check_snapshot
 from PERCEIVE.data_feeder import snapshot_path as rsx_path
-from REASON.state_paths import canonical_state_path
+from OPTIMIZE.state_paths import canonical_state_path
 
 
 def state_path() -> Path:

@@ -100,13 +100,36 @@ def test_evaluacion_default_ejecuta():
 def test_evaluacion_alta_excitacion():
     """Con glutamato alto y GABA bajo, debe ejecutar."""
     r = evaluar_flujo({
+        "oxitocina_O": 0.5,
+        "dopamina_D": 0.9,
+        "serotonina_S": 0.5,
+        "cortisol_C": 0.1,
+        "adrenalina_A": 0.4,
+        "melatonina_M": 0.2,
+        "gaba_G": 0.1,
         "glutamato_E": 0.9,
         "noradrenalina_N": 0.9,
-        "dopamina_D": 0.9,
-        "gaba_G": 0.1,
-        "cortisol_C": 0.1,
     })
     assert r["ejecucion_permitida"] is True
+
+def test_evaluacion_adrenalina_alta_bloquea():
+    """Adrenalina >= 0.8 activa circuit breaker aunque el flujo excite."""
+    r = evaluar_flujo({
+        "oxitocina_O": 0.5,
+        "dopamina_D": 0.9,
+        "serotonina_S": 0.5,
+        "cortisol_C": 0.1,
+        "adrenalina_A": 0.9,
+        "melatonina_M": 0.2,
+        "gaba_G": 0.1,
+        "glutamato_E": 0.9,
+        "noradrenalina_N": 0.9,
+    })
+    assert r["flujo"]["ejecucion_permitida"] is True
+    assert r["guards"]["adrenalina_ok"] is False
+    assert r["ejecucion_permitida"] is False
+    assert r["razon_bloqueo"] == ["adrenalina_ok"]
+    assert r["circuit_breaker_alerta"] is True
 
 
 def test_evaluacion_alto_cortisol_bloquea():

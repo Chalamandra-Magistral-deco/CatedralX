@@ -113,7 +113,10 @@ def verificar_integridad_evidencia(report: Any) -> bool:
 def _finite_nonnegative(value: Any, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} debe ser un número finito no negativo.")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{name} debe ser un número finito no negativo.") from exc
     if not math.isfinite(number) or number < 0:
         raise ValueError(f"{name} debe ser un número finito no negativo.")
     return number

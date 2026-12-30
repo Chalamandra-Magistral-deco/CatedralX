@@ -92,3 +92,10 @@ def energy_budget_snapshot() -> dict[str, object]:
     """Return balances reconstructed from the verified durable ledger."""
     ledger = EnergyLedger()
     return _replay(ledger.read()).snapshot()
+
+def operational_reserve_ok() -> bool:
+    """True si el saldo operativo paga otro ciclo sin tocar la reserva."""
+    saldo = energy_budget_snapshot()["operational"].charge
+    reserva = _env_float("CATEDRALX_ENERGY_OPERATIONAL_RESERVE", "100")
+    costo = _env_float("CATEDRALX_ENERGY_CYCLE_COST", "1")
+    return saldo - reserva >= costo

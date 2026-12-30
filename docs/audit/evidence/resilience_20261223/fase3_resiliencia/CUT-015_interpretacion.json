@@ -1,0 +1,23 @@
+{
+  "cut_id": "CUT-015",
+  "nodo": "elite/REASON/orchestrator",
+  "veredicto_topologico": "CRITICO",
+  "veredicto_operativo": "NO_CONFIRMADO",
+  "impacto_topologico": {
+    "delta_componentes": 10,
+    "pares_perdidos": 159,
+    "huerfanos_count": 66
+  },
+  "no_afirma": [
+    "fallo runtime confirmado",
+    "SAFE ausente",
+    "módulos muertos",
+    "bloqueo ejecutivo"
+  ],
+  "afirma": [
+    "orchestrator es articulador topológico",
+    "su remoción fragmenta el grafo",
+    "se pierde reachability dirigida",
+    "falta auditar fallback/SAFE/RECONCILIAR"
+  ]
+}

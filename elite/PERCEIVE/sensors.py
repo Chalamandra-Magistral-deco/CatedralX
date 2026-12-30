@@ -36,14 +36,30 @@ def calcular_trpv1_hill(estres_estimulo: float) -> float:
     K_d = 0.05 # Constante de disociación (sensibilidad al dolor)
     n = 2.0    # Coeficiente de Hill (cooperatividad)
     
+    if not math.isfinite(estres_estimulo):
+        return 1.0
     S = max(0.0, estres_estimulo)
     
     # Fórmula de la imagen
     respuesta = (V_max * (S ** n)) / (K_d + (S ** n))
     return float(np.clip(respuesta, 0.0, 1.0))
 
-def calcular_bdnf(estres_acumulado: float) -> float:
-    return max(0.0, 1.0 - (estres_acumulado * 1.5))
+def calcular_bdnf(trpv1_value: float, *, umbral: float = 0.3) -> dict:
+    """Plasticidad BDNF desde respuesta TRPV1 (spec v3.0).
+
+    plasticidad = 1 - trpv1  (decrece con el dolor/estrés)
+    plasticidad_bloqueada = plasticidad < umbral (default 0.3)
+    """
+    t = max(0.0, min(1.0, _finite("trpv1_value", trpv1_value)))
+    plasticidad = max(0.0, 1.0 - t)
+    bloqueada = plasticidad < umbral
+    return {
+        "trpv1": round(t, 6),
+        "plasticidad": round(plasticidad, 6),
+        "umbral": umbral,
+        "plasticidad_bloqueada": bool(bloqueada),
+        "asimilacion_permitida": not bloqueada,
+    }
 
 def normalize_market_payload(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict): raise ValueError("payload must be object")
@@ -83,7 +99,8 @@ def normalize_market_payload(payload: dict[str, Any]) -> dict[str, Any]:
         volatilidad = 0.0
     
     trpv1 = calcular_trpv1_hill(volatilidad * 10.0) # Escalamos para el estímulo
-    plasticidad = calcular_bdnf(trpv1)
+    _bdnf = calcular_bdnf(trpv1)
+    plasticidad = _bdnf["plasticidad"]
 
     return {
         "historial_precios": prices, "precio": current,
@@ -93,6 +110,74 @@ def normalize_market_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "sensores_biologicos": {
             "trpv1_respuesta_hill": round(trpv1, 4),
             "bdnf_plasticidad": round(plasticidad, 4),
-            "plasticidad_bloqueada": plasticidad < 0.3
+            "plasticidad_bloqueada": _bdnf["plasticidad_bloqueada"]
         }
     }
+
+
+def calcular_piezo2_hill(presion_kPa: float) -> float:
+    """Ecuación de Hill para Piezo2 (mecanorreceptor de presión).
+
+    Misma forma que TRPV1 pero con umbral en kPa. Saturación 1.0.
+    """
+    V_max = 1.0
+    K_d = 2.0     # kPa umbral de activación
+    n = 2.0
+    if not math.isfinite(presion_kPa):
+        return 1.0
+    S = max(0.0, float(presion_kPa))
+    return float(np.clip((V_max * (S ** n)) / (K_d + (S ** n)), 0.0, 1.0))
+
+
+def leer_estimulo_bus(bus_hal) -> dict:
+    """Lee el bus físico y devuelve estimulos + saturaciones Hill.
+
+    No sustituye a normalize_market_payload (que sigue siendo la entrada
+    de mercado); es una fuente física opcional para cuando hay hardware.
+    """
+    stim = bus_hal.read_stimulus()
+    trpv1 = calcular_trpv1_hill(max(0.0, (stim.trpv1_temp_C - 25.0) / 18.0))
+    piezo2 = calcular_piezo2_hill(stim.piezo2_pressure_kPa)
+    return {
+        "raw": stim.to_dict(),
+        "trpv1_respuesta_hill": round(trpv1, 4),
+        "piezo2_respuesta_hill": round(piezo2, 4),
+        "bdnf_plasticidad": round(calcular_bdnf(trpv1)["plasticidad"], 4),
+        "plasticidad_bloqueada": calcular_bdnf(trpv1)["plasticidad_bloqueada"],
+    }
+
+
+TRPV1_VMAX = 1.0
+TRPV1_KD = 0.35
+TRPV1_N = 3.0
+
+
+
+import math as _math
+def _finite(name, value):
+    if isinstance(value, bool):
+        raise ValueError(f"{name} debe ser un número finito")
+    try:
+        v = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} debe ser un número finito") from exc
+    if not _math.isfinite(v):
+        raise ValueError(f"{name} debe ser un número finito")
+    return v
+
+
+
+def trpv1(volatilidad: float, *, Vmax: float = TRPV1_VMAX,
+          Kd: float = TRPV1_KD, n: float = TRPV1_N) -> float:
+    """Respuesta TRPV1 por ecuación de Hill (spec v3.0)."""
+    s = _finite("volatilidad", volatilidad)
+    if s < 0.0:
+        raise ValueError("volatilidad no puede ser negativa")
+    kd = _finite("Kd", Kd)
+    nn = _finite("n", n)
+    if kd <= 0.0 or nn <= 0.0:
+        raise ValueError("Kd>0 y n>0")
+    if s == 0.0:
+        return 0.0
+    sn = s ** nn
+    return float(Vmax * sn / (kd + sn))

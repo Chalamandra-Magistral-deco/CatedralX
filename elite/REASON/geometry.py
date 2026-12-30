@@ -33,10 +33,10 @@ def analyze_geometry(
 
     if phase == "TENDENCIA" and score_eliptico < umbral_tendencia:
         regimen = "HIPERBOLICO"
-    elif phase == "RANGO" and score_eliptico > umbral_rango:
+    elif phase == "REVERSION_MEDIA" and score_eliptico > umbral_rango:
         regimen = "ELIPTICO"
-    elif (phase == "CAOS" and score_eliptico > 0.4) or (
-        phase in ("TENDENCIA", "RANGO")
+    elif (phase in ("CAOS", "RUIDO", "PERSISTENCIA_DEBIL", "INDETERMINADO") and score_eliptico > 0.4) or (
+        phase in ("TENDENCIA", "REVERSION_MEDIA")
         and umbral_tendencia <= score_eliptico <= umbral_rango
     ):
         regimen = "PARABOLICO"

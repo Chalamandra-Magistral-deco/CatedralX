@@ -6,6 +6,7 @@ llegue al Cerebro (REASON).
 """
 from __future__ import annotations
 
+import math
 from copy import deepcopy
 from typing import Any
 
@@ -15,6 +16,8 @@ from .sensors import normalize_market_payload
 
 
 def construir_sensory_input(payload: dict[str, Any], free_energy_prev: float = 0.0) -> SensoryInput:
+    if not math.isfinite(free_energy_prev):
+        raise ValueError('free_energy_prev debe ser finito')
     data = normalize_market_payload(payload)
     
     # --- QUÍMICA: Extraemos la biología calculada en sensors.py ---
@@ -54,6 +57,9 @@ def validar_campos_gobernanza(snapshot: dict[str, Any]) -> tuple[dict[str, Any],
     unknown = sorted(set(central_dimensions_bp) - allowed_dimensions)
     if unknown:
         raise ValueError("CENTRAL_DIMENSIONS_BP contiene claves no canónicas: " + ", ".join(unknown))
+    if any(isinstance(v, float) and not math.isfinite(v)
+           for v in central_dimensions_bp.values()):
+        raise ValueError('CENTRAL_DIMENSIONS_BP no finito')
     return deepcopy(dynamic_constraints), deepcopy(central_dimensions_bp)
 
 

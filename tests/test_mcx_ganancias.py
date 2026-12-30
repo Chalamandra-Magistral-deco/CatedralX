@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from MCX.OPTIMIZE.ganancias import (
+from OPTIMIZE.ganancias import (
     factor_profit,
     maximo_drawdown,
     pnl,

@@ -40,3 +40,36 @@ def test_allocation_rates_must_sum_to_one():
 def test_currency_and_period_are_required():
     with pytest.raises(ValueError, match="currency"):
         evaluate_economic_cycle(revenue_received=100, operating_costs=0, obligations=0, fair_compensation=0, currency="", period="2026-10")
+
+
+def test_orchestrator_blocks_unauthenticated_economic_data() -> None:
+    from REASON.orchestrator import _build_economic_feedback
+
+    result = _build_economic_feedback({
+        "economic_data": {
+            "revenue_received": 1000,
+            "operating_costs": 300,
+            "obligations": 100,
+            "fair_compensation": 200,
+            "currency": "MXN",
+            "period": "2026-10",
+        },
+        "evidence_hash": "0" * 64,
+        "evidence_signature": "0" * 64,
+        "trace_id": "trace-test",
+    })
+    assert result == {
+        "status": "blocked",
+        "reason": "economic_data_unauthenticated",
+        "money_moved": False,
+        "payments_executed": False,
+    }
+
+def test_orchestrator_without_economic_data_not_evaluated() -> None:
+    from REASON.orchestrator import _build_economic_feedback
+
+    assert _build_economic_feedback({})["status"] == "not_evaluated"
+    assert (
+        _build_economic_feedback(None)["reason"]
+        == "verified_business_ledger_not_provided"
+    )

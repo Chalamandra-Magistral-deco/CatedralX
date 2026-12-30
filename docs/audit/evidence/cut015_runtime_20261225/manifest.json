@@ -1,0 +1,45 @@
+{
+  "cut_id": "CUT-015",
+  "puntos_checklist": [
+    9,
+    10
+  ],
+  "generado_utc": "2026-12-26T05:43:07.224895+00:00",
+  "branch": "audit/cut015-runtime-20261224",
+  "head": "d1f3aa7c819807e642ef13814ec4b3698639f03b",
+  "tree": "c1e704ddb34b0f119d98d06c09b9f0ad984dae66",
+  "rerun_stdout_mtime_local": "2026-12-25T23:41:55.680966-06:00",
+  "fuentes": {
+    "docs/audit/evidence/resilience_20261223/fase3_resiliencia/CUT-015_runtime_checklist.md": "f6b0c9c2adfc8bfcfd0223b4332dc4724e0aba91edeebe40ab11cb9ddf25770b",
+    "docs/audit/evidence/resilience_20261223/fase3_resiliencia/CUT-015_interpretacion.json": "2dc3adc4479e0d7f3a89680110311f288d65980ca343537cbe6e55eb8c2b271b",
+    "docs/audit/evidence/resilience_20261223/fase3_resiliencia/fase3_cortes_head_v3.py": "59a441f1385ab7eee386a6deea2d18d6f62f393e24d03a13f419261e3951172b",
+    "docs/audit/evidence/resilience_20261223/fase3_resiliencia/fase3_cortes_head_v3.json": "25fab743277e007962afd6e4d1314c5ef1ea145fd9263c3f1a5df6dc1c9bd26d",
+    "docs/audit/evidence/graph_certification_93e8508/graph_input.json": "5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0",
+    "docs/audit/evidence/cut015_runtime_20261225/fase3_cortes_head_v3_rerun.json": "7062e20a021be0a72aee929d3db02dd6dc72d6f26d5efb5e5e31c472925d9de7",
+    "docs/audit/evidence/cut015_runtime_20261225/v3_stdout.txt": "6e7f02bf1150b81308cc75bcdf4e39782f777fa06fdde0ef0144e48edabf5058"
+  },
+  "graph_meta": {
+    "branch": "audit/k1-merge-main-20261219",
+    "extractor": "v10_binding",
+    "head": "e7338fc37a89c882910947921d1b4868705607fb",
+    "repo": "CatedralX",
+    "semantics": "static AST binding graph; edge points to module providing the imported binding or loaded submodule; __init__ origins included; absolute imports resolved against importer directory (script-dir) when a physical sibling exists",
+    "universe": "elite/ + scripts/ physical .py"
+  },
+  "resultado": {
+    "severidad_topologica_cut015": "CRITICO",
+    "severidad_operativa": "NO_CONFIRMADA",
+    "contraste_safe_reconciliar_cut015_lineas": 0,
+    "no_afirma": [
+      "topologia actual recalculada",
+      "fallback real",
+      "SAFE confirmado",
+      "SAFE ausente",
+      "fallo runtime confirmado"
+    ]
+  },
+  "salvedad": "El rerun reutiliza graph_input.json historico. No recalcula la topologia del HEAD actual.",
+  "destino_final": "docs/audit/evidence/cut015_runtime_20261225",
+  "normalizado_utc": "2026-12-26T05:43:38.025581+00:00",
+  "nota_procedencia": "El JSON raw del rerun conserva grafo_usado absoluto de Termux; comparacion_v3.json usa ruta relativa del repo."
+}

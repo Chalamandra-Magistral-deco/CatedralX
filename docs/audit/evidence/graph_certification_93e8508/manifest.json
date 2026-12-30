@@ -1,0 +1,56 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "articulations_equals_networkx": true,
+    "bridges_equals_networkx": true,
+    "git_repository_identified": true,
+    "graph_has_111_nodes": true,
+    "graph_has_128_undirected_edges": true,
+    "graph_has_129_directed_edges": true,
+    "kosaraju_equals_networkx": true,
+    "script_exists": true,
+    "tarjan_equals_kosaraju": true,
+    "tarjan_equals_networkx": true
+  },
+  "execution": {
+    "networkx": "3.7",
+    "python": "3.14.11",
+    "script": "/data/data/com.termux/files/home/catedralx_certificacion_integral.py",
+    "script_sha256": "aaaf9a42a41c4b16cde7ae4312afc34415898363347bc2b7927e1356dbbc6170"
+  },
+  "git": {
+    "branch": "main",
+    "diff_head_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "head": "93e850868e6ae5d385f5bb26be5ffcec88e80ad0",
+    "repository": "/data/data/com.termux/files/home/chalamandra/repos/CatedralX",
+    "status_porcelain": "",
+    "tree": "e65c828e50471226ae3daf31b47a0de7f57d9759",
+    "working_tree_clean": true
+  },
+  "graph": {
+    "directed_edges": 129,
+    "file": "/data/data/com.termux/files/home/catedralx_ge_v10_canonical.json",
+    "nodes": 111,
+    "sha256": "5761a158450c2885b61fbe63d6ca89d916c5ccf60406c7354e8a2f3107401ac0",
+    "undirected_edges": 128
+  },
+  "scc": {
+    "kosaraju_count": 110,
+    "networkx_count": 110,
+    "nontrivial": [
+      [
+        "elite/REASON/orchestrator",
+        "elite/REASON/procesador"
+      ]
+    ],
+    "tarjan_count": 110
+  },
+  "undirected_structure": {
+    "articulations_equal": true,
+    "bridges_equal": true,
+    "custom_articulations": 19,
+    "custom_bridges": 39,
+    "networkx_articulations": 19,
+    "networkx_bridges": 39
+  }
+}

@@ -135,7 +135,9 @@ def cognitive_execution_guard(coherence: dict[str, Any],
             reasons.append("invalid_counterevidence")
         elif force > counterevidence_threshold:
             reasons.append("counterevidence_threshold_exceeded")
-    elif counterevidence.get("evidence_status") not in {"computed", "no_opposing_signal_observed"}:
+    elif counterevidence.get("evidence_status") not in {
+        "computed", "no_opposing_signal_observed", "non_directional_decision",
+    }:
         reasons.append("counterevidence_unavailable")
     blocked = bool(reasons)
     return {"allowed": not blocked, "blocked": blocked, "reasons": reasons,
@@ -232,4 +234,109 @@ def final_execution_guard(coherence: dict[str, Any], counterevidence: dict[str, 
 
 def inspect_request_guard(metadata: dict[str, Any]) -> dict[str, Any]:
     """Unified DSX/DEFENSE entry point integrating sandbox_deceptor, f_codec and fragmenter."""
-    return inspect_request(metadata)
+    result = dict(inspect_request(metadata))
+    if result.get("suspicious"):
+        raw_text = metadata.get("payload") or metadata.get("reason")
+        if isinstance(raw_text, str) and raw_text:
+            result["obfuscated_payload"] = encode_text(raw_text)
+            result["obfuscation_enabled"] = True
+        src = metadata.get("backup_source")
+        dst = metadata.get("backup_destination")
+        if isinstance(src, str) and isinstance(dst, str) and src and dst:
+            result["backup_path"] = str(backup_file(src, dst))
+    return result
+
+
+def vrfb_brake_guard(vrfb_semantic: dict | None, *, panic: bool = False) -> dict[str, Any]:
+    """GABA (freno) sobre el Corazon Dual VRFB.
+
+    Fail-closed: sin senal autoritativa se bloquea. Acepta v1
+    (brake_engaged + symptoms) y v2 (gates.EXECUTE_battery, con
+    fallback legacy gates.EXECUTE). Campos presentes malformados
+    bloquean; no se filtran ni se ignoran.
+    """
+    reasons: list[str] = []
+    if panic:
+        reasons.append("panic_active")
+    if not isinstance(vrfb_semantic, dict):
+        reasons.append("vrfb_semantic_missing")
+    else:
+        symptoms_raw = vrfb_semantic.get("symptoms", [])
+        if isinstance(symptoms_raw, (list, tuple)) and all(
+            isinstance(s, str) for s in symptoms_raw
+        ):
+            symptoms = list(symptoms_raw)
+        else:
+            reasons.append("vrfb_symptoms_invalid")
+            symptoms = (
+                [s for s in symptoms_raw if isinstance(s, str)]
+                if isinstance(symptoms_raw, (list, tuple))
+                else []
+            )
+
+        has_signal = False
+
+        if "brake_engaged" in vrfb_semantic:
+            brake = vrfb_semantic.get("brake_engaged")
+            if not isinstance(brake, bool):
+                reasons.append("vrfb_brake_engaged_invalid")
+            else:
+                has_signal = True
+                if brake:
+                    reasons.append("vrfb_brake_engaged")
+
+        if "gates" in vrfb_semantic:
+            gates = vrfb_semantic.get("gates")
+            if not isinstance(gates, dict):
+                reasons.append("vrfb_gates_invalid")
+            elif "EXECUTE_battery" in gates:
+                eb = gates.get("EXECUTE_battery")
+                if not isinstance(eb, bool):
+                    reasons.append("vrfb_execute_battery_invalid")
+                else:
+                    has_signal = True
+                    if eb is False:
+                        reasons.append("vrfb_execute_battery_false")
+                if "EXECUTE" in gates and not isinstance(gates.get("EXECUTE"), bool):
+                    reasons.append("vrfb_execute_invalid")
+            elif "EXECUTE" in gates:
+                ex = gates.get("EXECUTE")
+                if not isinstance(ex, bool):
+                    reasons.append("vrfb_execute_invalid")
+                else:
+                    has_signal = True
+                    if ex is False:
+                        reasons.append("vrfb_execute_false")
+            else:
+                reasons.append("vrfb_gates_invalid")
+        elif vrfb_semantic.get("schema") == "vrfb_semantic_v2":
+            reasons.append("vrfb_gates_invalid")
+
+        if not has_signal and not reasons:
+            reasons.append("vrfb_semantic_invalid")
+
+        if "mode" in vrfb_semantic:
+            mode = vrfb_semantic.get("mode")
+            if not isinstance(mode, str):
+                reasons.append("vrfb_mode_invalid")
+            elif mode.upper() == "FAULT":
+                reasons.append("vrfb_mode_fault")
+
+        CRITICAL = {
+            "agotamiento_reserva", "desbalance_hidrico", "reserva_baja",
+            "fuga_anolito", "sobretemperatura", "cortocircuito_hidraulico",
+            "energia_no_ok", "desbalance_soc", "flujo_insuficiente",
+            "electrochemical_fault",
+            "reposo_defensivo", "despolarizacion_umbral", "telemetria_invalida",
+            "fuga_tanques", "sin_flujo", "base_defensiva",
+        }
+        for s_ in symptoms:
+            if s_ in CRITICAL:
+                reasons.append(f"vrfb_{s_}")
+    blocked = bool(reasons)
+    return {
+        "allowed": not blocked,
+        "blocked": blocked,
+        "reasons": reasons,
+        "enforcement_vector": "DSX_VRFB",
+    }

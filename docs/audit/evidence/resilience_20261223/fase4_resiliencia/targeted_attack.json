@@ -1,0 +1,42 @@
+{
+  "fase": "4.3",
+  "descripcion": "Ataque dirigido por betweenness basal",
+  "orden": [
+    "elite/REASON/orchestrator",
+    "elite/PERCEIVE/data_feeder",
+    "elite/PERCEIVE/http_transport",
+    "elite/PERCEIVE/stream_altar",
+    "elite/bin/dispatch_agents",
+    "elite/FEX/FEEDBACK/feedback_loop",
+    "elite/REASON/razon",
+    "elite/DSX/DEFENSE/guards",
+    "elite/MCX/OPTIMIZE/ganancias",
+    "elite/FEX/GOVERNANCE/economic_cycle"
+  ],
+  "baseline": {
+    "nodos": 111,
+    "componentes": 27,
+    "giant": 83,
+    "alcance": 319
+  },
+  "secuencia": [
+    {"paso": 1, "nodo": "elite/REASON/orchestrator", "nodos_restantes": 110, "componentes": 37, "giant": 69, "perdida_giant": 14, "alcance": 160, "perdida_alcance": 159},
+    {"paso": 2, "nodo": "elite/PERCEIVE/data_feeder", "nodos_restantes": 109, "componentes": 38, "giant": 55, "perdida_giant": 28, "alcance": 142, "perdida_alcance": 177},
+    {"paso": 3, "nodo": "elite/PERCEIVE/http_transport", "nodos_restantes": 108, "componentes": 40, "giant": 55, "perdida_giant": 28, "alcance": 137, "perdida_alcance": 182},
+    {"paso": 4, "nodo": "elite/PERCEIVE/stream_altar", "nodos_restantes": 107, "componentes": 41, "giant": 55, "perdida_giant": 28, "alcance": 134, "perdida_alcance": 185},
+    {"paso": 5, "nodo": "elite/bin/dispatch_agents", "nodos_restantes": 106, "componentes": 41, "giant": 55, "perdida_giant": 28, "alcance": 131, "perdida_alcance": 188},
+    {"paso": 6, "nodo": "elite/FEX/FEEDBACK/feedback_loop", "nodos_restantes": 105, "componentes": 43, "giant": 52, "perdida_giant": 31, "alcance": 109, "perdida_alcance": 210},
+    {"paso": 7, "nodo": "elite/REASON/razon", "nodos_restantes": 104, "componentes": 44, "giant": 27, "perdida_giant": 56, "alcance": 97, "perdida_alcance": 222},
+    {"paso": 8, "nodo": "elite/DSX/DEFENSE/guards", "nodos_restantes": 103, "componentes": 48, "giant": 24, "perdida_giant": 59, "alcance": 88, "perdida_alcance": 231},
+    {"paso": 9, "nodo": "elite/MCX/OPTIMIZE/ganancias", "nodos_restantes": 102, "componentes": 53, "giant": 22, "perdida_giant": 61, "alcance": 73, "perdida_alcance": 246},
+    {"paso": 10, "nodo": "elite/FEX/GOVERNANCE/economic_cycle", "nodos_restantes": 101, "componentes": 56, "giant": 22, "perdida_giant": 61, "alcance": 66, "perdida_alcance": 253}
+  ],
+  "resultado_final": {
+    "retirados": 10,
+    "nodos_restantes": 101,
+    "componentes": 56,
+    "giant": 22,
+    "alcance": 66
+  },
+  "archivos_escritos_por_experimento": false
+}

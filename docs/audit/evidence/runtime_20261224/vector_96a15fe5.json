@@ -1,0 +1,60 @@
+{
+  "meta_data": {
+    "origen": "CatedralX",
+    "timestamp_ciclo": 1798091853,
+    "cycle_id": "96a15fe5-04ca-4e18-855f-66116885a91b"
+  },
+  "concentracion_actual": {
+    "oxitocina_O": 0.3651,
+    "dopamina_D": 0.042,
+    "serotonina_S": 0.1318,
+    "cortisol_C": 0.408,
+    "adrenalina_A": 0.8262,
+    "melatonina_M": 0.2
+  },
+  "derivadas_estado_dt": {
+    "dO_dt": -0.0056,
+    "dD_dt": -0.0526,
+    "dS_dt": -0.0376,
+    "dC_dt": 0.004,
+    "dA_dt": 0.033,
+    "dM_dt": 0.0
+  },
+  "macro_estados_sinteticos": {
+    "felicidad": null,
+    "ansiedad": null,
+    "motivacion": 0.161,
+    "estres_critico": false,
+    "fase_oscilacion": null
+  },
+  "percepcion_espacial": {
+    "hurst": 0.5582,
+    "gap_detectado": -2.0911367570874972e-07,
+    "inercia": 0.0011315141001169149,
+    "free_energy": 0.1725
+  },
+  "giroscopio": {
+    "fase": "TENDENCIA",
+    "orientacion": "NEUTRO",
+    "omega": 0.39364857856485,
+    "precesion": 0.2007915220854145,
+    "estabilidad": 0.5100781077819538,
+    "entropia": 0.48992189221804616,
+    "confianza": 0.30928658569653933
+  },
+  "razon_anarmonica": {
+    "cross_ratio": -9.781311004999925,
+    "señal": "buy",
+    "zona": "indefinido",
+    "score": 0.0011,
+    "señal_combinada": "lateral",
+    "dist_equilibrio_pct": 0.8781311004999924,
+    "pivots_usados": null
+  },
+  "historico_contextual": {
+    "market_phase": "NEURAL_INHIBITION_HOLD",
+    "geometry_regime": "HIPERBOLICO",
+    "señal_combinada": "lateral",
+    "last_decision": "hold"
+  }
+}

@@ -56,8 +56,8 @@ class BunkerDaemon:
                 continue
             nodo_local = NodoInfraestructura(
                 nodo_id="local_node",
-                uso_ram=ram_pct / 100.0,
-                uso_cpu=cpu_pct / 100.0,
+                uso_ram_fraccion=ram_pct / 100.0,
+                uso_cpu_fraccion=cpu_pct / 100.0,
             )
             reequilibrio = calcular_reequilibrio([nodo_local])
             
@@ -65,9 +65,6 @@ class BunkerDaemon:
                 logger.warning("Saturación crítica. Throttling local activado: %s", reequilibrio)
                 await asyncio.sleep(30)
                 continue
-            elif reequilibrio["accion"] == "MIGRAR":
-                logger.info("Reequilibrio: Migrando carga a %s", reequilibrio["nodo_destino"])
-                # (Aquí iría la lógica de red real)
             try:
                 self._ciclo()
             except asyncio.CancelledError:
