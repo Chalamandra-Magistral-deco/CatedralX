@@ -45,9 +45,9 @@ def _validate_decision_result(record: dict[str, Any]) -> None:
     required = {
         "result_id", "status", "engine", "decision", "evaluation_hash", "evaluation_gate", "cycle_id",
         "evidence", "assumptions", "risks", "provenance", "trace_id", "analysis_only",
-        "orders_created", "orders_executed", "contract_hash",
+        "orders_created", "orders_executed", "contract_hash", "evaluation",
     }
-    optional = {"tests", "next_action", "missing_inputs", "blocking_reasons", "evaluation_reason", "evaluation"}
+    optional = {"tests", "next_action", "missing_inputs", "blocking_reasons", "evaluation_reason"}
     allowed = required | optional
     missing = sorted(required - set(record))
     if missing:
@@ -95,8 +95,14 @@ def _validate_decision_result(record: dict[str, Any]) -> None:
         raise TypeError("DecisionResult.next_action debe ser texto")
     if "evaluation_reason" in record and record["evaluation_reason"] is not None and not isinstance(record["evaluation_reason"], str):
         raise TypeError("DecisionResult.evaluation_reason debe ser texto o null")
-    if "evaluation" in record and not isinstance(record["evaluation"], dict):
+    evaluation = record["evaluation"]
+    if not isinstance(evaluation, dict):
         raise TypeError("DecisionResult.evaluation debe ser un objeto")
+    evaluation_hash = evaluation.get("evaluation_hash")
+    if not isinstance(evaluation_hash, str) or not _SHA256_RE.fullmatch(evaluation_hash):
+        raise ValueError("DecisionResult.evaluation.evaluation_hash debe ser SHA-256")
+    if not hmac.compare_digest(evaluation_hash, record["evaluation_hash"]):
+        raise ValueError("DecisionResult.evaluation.evaluation_hash debe coincidir con evaluation_hash")
     if any(not isinstance(item, dict) for item in record["evidence"]):
         raise TypeError("DecisionResult.evidence debe contener objetos")
     if record["status"] == "ACCEPTED":

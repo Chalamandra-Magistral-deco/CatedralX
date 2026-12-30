@@ -213,6 +213,7 @@ def test_result_store_write_and_read_preserve_cycle_and_trace(tmp_path):
         "analysis_only": True,
         "orders_created": False,
         "orders_executed": False,
+        "evaluation": {"evaluation_hash": "c" * 64},
     }
     # El contrato resuelto (PR #40 sobre el envelope de main) exige
     # contract_hash con valor válido en todo DecisionResult.
